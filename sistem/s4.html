@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="id" data-sistem="s4" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoring Sampel dan KOL Gudang</title>
+<meta name="claude:search" content="Mockup interaktif berbahasa Indonesia untuk monitoring stok persediaan sampel, KOL, affiliate, dan gift di gudang. Bisa mencoba order, permintaan stok, persetujuan, transfer dengan scan, mengunduh surat transfer, serta melihat panduan, flowchart alur sistem, dan peta halaman. Tampilan putih dengan menu biru dan penanda alur status.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<script src="../js/jembatan.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#14161a,#eceef2);--soft:light-dark(#5a5f69,#a5abb6);--line:light-dark(#dcdde0,#2b303a);--fill:light-dark(#f4f4f2,#181c24);--blue:light-dark(#1238d6,#8ea6ff);--on:light-dark(#fff,#0e1116);--nav:light-dark(#1238d6,#13246f);--yellow:#ffc933}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+h1,h2,p,ol{margin:0}
+h1{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+h2{font-size:19px;line-height:1.25;font-weight:700}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+
+svg[hidden]{display:none}
+.shell{display:grid;grid-template-columns:276px minmax(0,1fr);min-height:100vh}
+nav{background:var(--nav);color:#fff;padding:24px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-size:20px;font-weight:800;padding:0 12px}
+.menu{display:flex;flex-direction:column;gap:4px}
+nav button{border:0;background:none;color:#fff;min-height:46px;padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:10px;text-align:left;line-height:1.25;cursor:pointer;font-weight:500;flex:none}
+nav button:hover{background:#ffffff24}
+nav button[aria-current=page]{background:#fff;color:#1238d6;font-weight:700}
+nav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+nav .tag{margin-left:auto}
+nav button:has(.todo){position:relative}
+.todo{position:absolute;left:4px;top:3px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#fff;color:#1238d6;font-size:12px;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--nav)}
+nav [aria-current=page] .todo{background:#1238d6;color:#fff;box-shadow:0 0 0 2px #fff}
+nav .reset{margin-top:auto;border:1px solid #ffffff80;justify-content:center}
+.tag{font-size:11px;line-height:1;font-weight:700;padding:5px 7px;border-radius:4px;background:#e4e5e8;color:#23262d;flex:none}
+.tag[data-t=BARU]{background:var(--yellow);color:#2b2000}
+.tag[data-t=DITAMBAH]{background:#ffe9ad;color:#4a3500}
+
+main{padding:32px clamp(16px,3vw,44px) 24px;display:flex;flex-direction:column;gap:20px;container-type:inline-size;max-width:1500px;width:100%}
+header{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:flex-end}
+header>div{flex:1 1 320px}
+header p{color:var(--soft);margin-top:6px}
+header label{flex:0 1 300px}
+.about{display:flex;gap:10px;align-items:center}
+
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+input,select{height:44px;width:100%;padding:0 12px;border:1px solid light-dark(#8b909b,#5d6573);border-radius:6px;background:var(--bg);font-size:16px;font-weight:400}
+input:hover,select:hover{border-color:var(--ink)}
+.go,.alt,.who button{min-height:44px;padding:0 16px;border-radius:6px;cursor:pointer;font-weight:600;border:1px solid var(--blue);white-space:nowrap}
+.go{background:var(--blue);color:var(--on)}
+.go:hover{background:color-mix(in oklab,var(--blue),var(--ink) 25%)}
+.alt,.who button{background:var(--bg);color:var(--ink);border-color:light-dark(#8b909b,#5d6573)}
+.alt:hover,.who button:hover{background:var(--fill);border-color:var(--ink)}
+.go:active,.alt:active{transform:translateY(1px)}
+
+details{border-block:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:13px 0}
+summary::marker{color:var(--blue)}
+details>p{margin-top:14px}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px}
+.steps li{counter-increment:s;padding-left:32px;position:relative;font-size:14px;line-height:1.45}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:22px;height:22px;border-radius:50%;background:var(--blue);color:var(--on);font-size:13px;font-weight:700;display:grid;place-items:center}
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px}
+.who button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.page{display:flex;flex-direction:column;gap:32px;margin-top:8px}
+.form{background:var(--fill);border-radius:10px;padding:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.form h2{flex-basis:100%}
+.w{flex:1 1 220px}.q{flex:0 0 104px}
+.flowbox{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end}
+.flow{flex:1 1 480px;list-style:none;padding:0;display:flex}
+.flow li{flex:1;padding:24px 14px 0 0;position:relative;font-weight:600;line-height:1.35}
+.flow li::before{content:"";position:absolute;left:0;right:0;top:6px;height:5px;background:var(--blue)}
+.flow li:last-child::before{right:auto;width:0}
+.flow li::after{content:"";position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--blue)}
+.flow li:last-child::after{background:var(--yellow)}
+
+.lines{flex:1 1 100%;display:grid;gap:12px;justify-items:start}
+.line{display:flex;gap:12px;align-items:flex-end;width:100%;max-width:640px}
+.line .w{flex-basis:140px}
+.goods{list-style:none;margin:0;padding:0;display:grid;gap:4px;min-width:172px;max-width:210px}
+.goods li{display:flex;justify-content:space-between;gap:16px}
+.seg{display:flex;align-self:flex-start;max-width:100%;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{min-height:46px;padding:0 20px;border:0;background:var(--bg);cursor:pointer;font-weight:700;font-size:16px;display:flex;gap:10px;align-items:center}
+.seg button:hover{background:var(--fill)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg span{font-weight:500;opacity:.75}
+.seg :focus-visible{outline-offset:-4px;box-shadow:none}
+.info{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--yellow);color:#2b2000;border-radius:10px;padding:14px 18px}
+.info strong{display:block;font-size:17px}
+.info .go{background:#14161a;border-color:#14161a;color:#fff}
+.from{display:block;font-weight:400;font-size:13px}
+.list h2{margin-bottom:12px}
+.scroll{overflow-x:auto}
+.scroll:has(tbody:empty)::after{content:attr(data-empty);display:block;padding:22px 0;color:var(--soft)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:13px;font-weight:600;color:var(--soft);border-bottom:2px solid var(--ink);padding-block:8px;vertical-align:bottom}
+tbody th{white-space:nowrap;font-weight:700}
+tbody tr:hover{background:var(--fill)}
+.n{text-align:right;padding-right:24px}
+.big{font-size:20px;font-weight:800;line-height:1.1}
+.soft{color:var(--soft)}.tiny{font-size:13px}
+.st{display:inline-block;font-weight:700;white-space:nowrap;color:light-dark(var(--c),color-mix(in oklab,var(--c),#fff 60%))}
+.track{display:block;height:5px;width:132px;max-width:100%;min-width:92px;margin-top:6px;background:linear-gradient(light-dark(var(--c),color-mix(in oklab,var(--c),#fff 45%)) 0 0) 0/calc(100%*var(--i)/var(--of) - 2px) 100% no-repeat var(--line);--i:0;--of:4;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--of) - 3px),#0000 0 calc(100%/var(--of)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--of) - 3px),#0000 0 calc(100%/var(--of)))}
+.three{--of:3}
+.track:is([data-s=Baru],[data-s="Menunggu Leader"],[data-s="Menunggu Leader Marketing"]){--i:1}
+.track:is([data-s=Picking],[data-s="Menunggu Tim"],[data-s="Menunggu Leader Gudang"]){--i:2}
+.track:is([data-s="Siap scan out"],[data-s="Siap discan"],[data-s="Dibuatkan transfer"]){--i:3}
+.track:is([data-s=Dikirim],[data-s=Selesai]){--i:4}
+.track[data-s=Ditolak]{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+td>.acts:first-child{margin-top:0}
+.bar{display:block;position:relative;height:12px;min-width:120px;margin:5px 0;background:repeating-linear-gradient(135deg,light-dark(#b9bcc4,#565d6a) 0 3px,var(--line) 3px 6px)}
+.bar i{position:absolute;inset:0 auto 0 0;width:clamp(0%,100%*var(--f)/max(1,var(--p)),100%);background:light-dark(var(--c),color-mix(in oklab,var(--c),#fff 45%))}
+.bar b{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);outline:1px solid var(--bg);left:clamp(0%,100%*var(--m)/max(1,var(--p)),100% - 3px)}
+.scan{background:var(--nav);color:#fff;border-radius:10px;padding:24px;display:grid;gap:18px}
+.scan p{color:#ffffffd9}
+.count{font-size:52px;font-weight:800;line-height:1.1;margin-top:6px}
+.scanrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.scan input{background:#fff;color:#14161a;border-color:#fff}
+.scan input::placeholder{color:#5a5f69}
+.scan .go{background:var(--yellow);border-color:var(--yellow);color:#2b2000}
+.scan .alt{background:none;color:#fff;border-color:#ffffffa0}
+.scan .alt:hover{background:#ffffff24}
+.people table{max-width:640px}
+.people tbody :is(th,td){vertical-align:middle}
+.rights :is(td,thead th+th){text-align:center;padding-inline:8px}
+.ya{font-weight:700;color:var(--blue)}.no{color:var(--soft)}
+.chart h2{margin-bottom:4px}.chart .scroll{margin-top:14px}
+.fc{display:block;width:100%;min-width:980px;height:auto}
+.fc text{fill:var(--ink);font:500 15px Figtree,system-ui,sans-serif}
+.fc.big .in{font-size:17px}
+.fc .role{font-weight:700;font-size:16px}
+.fc .lane{fill:var(--bg);stroke:var(--line)}.fc .odd{fill:var(--fill)}
+.fc .wire{fill:none;stroke:var(--soft);stroke-width:1.800;stroke-linejoin:round}.fc .tip{fill:var(--soft)}
+.fc .yes{font-weight:700;font-size:14px}
+.fc .do{fill:var(--bg);stroke:var(--ink);stroke-width:1.800}
+.fc .sys{fill:light-dark(#1238d6,#8ea6ff)}.fc .syst{fill:var(--on)}
+.fc .q{fill:var(--yellow)}.fc .qt{fill:#2b2000}
+.fc .ok{fill:light-dark(#166534,#8fd3a8)}.fc .okt{fill:var(--on)}
+.fc .no{fill:light-dark(#fbdcdc,#4a1f22);stroke:light-dark(#b91c1c,#f09a9a);stroke-width:1.800}
+.key{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.key li{display:flex;gap:8px;align-items:center}
+.key i{width:22px;height:15px;border-radius:3px}
+.k-do{border:2px solid var(--ink)}.k-sys{background:var(--blue)}.k-q{background:var(--yellow);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.k-ok{background:light-dark(#166534,#8fd3a8);border-radius:8px!important}.k-no{background:light-dark(#fbdcdc,#4a1f22);border:2px solid light-dark(#b91c1c,#f09a9a);border-radius:8px!important}
+.map{--w:2px solid var(--blue)}
+.root{width:max-content;margin:0 auto;padding:12px 24px;border-radius:8px;background:var(--blue);color:var(--on);font-weight:800;font-size:19px;position:relative}
+.root::after{content:"";position:absolute;left:50%;top:100%;height:24px;border-left:var(--w)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:24px}
+.col{position:relative;padding-top:24px;display:flex;flex-direction:column;gap:28px}
+.col::before{content:"";position:absolute;top:0;left:-14px;right:-14px;border-top:var(--w)}
+.col:first-child::before{left:50%}.col:last-child::before{right:50%}
+.col::after{content:"";position:absolute;top:0;left:50%;height:24px;border-left:var(--w)}
+.map section>h2{background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px;font-size:17px;text-align:center}
+.tree{list-style:none;margin:0 0 0 12px;padding:0;border-left:var(--w)}
+.tree>li{position:relative;padding:20px 0 20px 22px;border-bottom:1px solid var(--line)}
+.tree>li::before{content:"";position:absolute;left:0;top:32px;width:14px;border-top:var(--w)}
+.tree>li:last-child{border-bottom:0}
+.ph{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.ph h3{margin:0;font-size:17px;line-height:1.25}
+.parts{margin:8px 0;padding-left:18px}.tree p{font-size:14px;margin:2px 0}.tree .alt{margin-top:10px}
+.note{background:var(--fill);border-radius:10px;padding:14px 18px}
+.sep{padding:14px 12px 4px;font-size:13px;color:#ffffffd0;flex:none}
+.toast{position:fixed;top:14px;left:calc(50% + 138px);translate:-50% 0;width:max-content;max-width:min(440px,calc(100vw - 32px));background:var(--ink);color:var(--bg);font-weight:600;padding:13px 20px;border-radius:8px;z-index:5;pointer-events:none;box-shadow:0 0 0 3px var(--bg)}
+.toast:empty{visibility:hidden}
+
+@container (max-width:920px){
+.list:not(.people) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.list:not(.people) :is(table,tbody){display:block}
+.list:not(.people) tbody{border-top:2px solid var(--ink)}
+.list:not(.people) tbody:empty{border:0}
+.list:not(.people) tbody tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.list:not(.people) tbody tr:hover{background:none}
+.list:not(.people) tbody :is(th,td){display:block;border:0;padding:0;text-align:left;overflow-wrap:anywhere}
+.list:not(.people) tbody th{grid-column:1/-1;font-size:17px;white-space:normal}
+.list td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;line-height:1.4;color:var(--soft)}
+.people td::before{content:none}
+.list:not(.people):not(.rights) td:last-child{grid-column:span 2}
+.rights td::before{content:none}
+.rights td.no{display:none}
+.rights td.ya{font-size:0}
+.rights td.ya::after{content:attr(data-l);font-size:15px}
+.rights tbody tr{gap:4px 18px!important}
+}
+@container (max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}.col{padding-top:0}.col::before,.col::after,.root::after{display:none}.root{margin:0}}
+@media(max-width:860px){
+.sep{padding:14px 4px 0 10px}
+.shell{display:block}
+nav{position:static;height:auto;padding:12px 16px;gap:10px;display:grid;grid-template-columns:1fr auto;align-items:center}
+.brand{padding:0;font-size:18px}
+.menu{grid-column:1/-1;grid-row:2;flex-direction:row;margin:0 -16px;padding:3px 16px;scrollbar-width:none}
+nav button{min-height:44px;white-space:nowrap}
+nav .reset{margin:0;font-size:14px}
+main{padding-top:22px}
+h1{font-size:30px}
+.toast{left:50%}
+}
+@media(max-width:560px){
+.flow{flex-direction:column;flex-basis:100%}
+.flow li{padding:0 0 18px 30px}
+.flow li::before{left:6px;right:auto;top:4px;bottom:-4px;width:5px;height:auto}
+.flow li:last-child{padding-bottom:0}
+.flow li:last-child::before{display:none}
+.form .go{flex:1 1 100%}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.line .w{grid-column:1/-1}
+.line .alt{padding:0 10px}
+header label{flex-basis:100%}
+}
+</style>
+<link rel="stylesheet" href="../css/tema.css">
+</head>
+<body>
+<svg hidden><symbol id="i-order" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></symbol><symbol id="i-stock" viewBox="0 0 24 24"><path d="M4 20V5M20 20V5M4 11h16M4 19h16M7 11V7h4v4M13 19v-5h4v5"/></symbol><symbol id="i-req" viewBox="0 0 24 24"><path d="M6 4h12v16H6zM12 9v6M9 12h6"/></symbol><symbol id="i-transfer" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 11h4l3 3v3h-7M7 20a2 2 0 100-4 2 2 0 000 4M17 20a2 2 0 100-4 2 2 0 000 4"/></symbol><symbol id="i-master" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3.500 3.500 0 010 6M18 14c2 1 3 3 3 6"/></symbol><symbol id="i-flow" viewBox="0 0 24 24"><path d="M4 4h6v5H4zM14 15h6v5h-6zM7 9v8.500h7M10 6.500h7V15"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4h6v5H9zM3 15h6v5H3zM15 15h6v5h-6zM12 9v3M6 15v-3h12v3"/></symbol><symbol id="i-wms" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8v8M11 8v8M13.500 8v8M16 8v8"/></symbol></svg>
+<div id="app"></div>
+<template id="tpl">
+<div class="shell">
+<nav aria-label="Menu utama"><div class="brand">ERP Sampel &amp; KOL</div>
+<div class="menu scroll"><template data-for="menu" data-as="m"><template data-if="m.sep"><div class="sep">Dokumentasi usulan</div></template><button onClick="{{ m.pick }}" aria-current="{{ m.on }}"><svg aria-hidden="true"><use href="#i-{{ m.key }}"></use></svg><span>{{ m.label }}</span><template data-if="m.todo"><b class="todo" aria-label="{{ m.todo }} perlu diproses">{{ m.todo }}</b></template><span class="tag" data-t="{{ m.tag }}">{{ m.tag }}</span></button></template></div>
+<button class="reset" onClick="{{ reset }}">Reset data contoh</button></nav>
+<main>
+<header><div><h1>{{ title }}</h1><p>{{ roleInfo }}</p></div>
+<label class="">Simulasi login sebagai<select value="{{ me }}" onChange="{{ setMe }}"><template data-for="userOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label></header>
+<p class="about"><span class="tag" data-t="{{ tag }}">{{ tag }}</span><span>{{ tagNote }}</span></p>
+<template data-if="hasInfo"><div class="info"><div><strong>{{ info }}</strong><span>{{ infoSub }}</span></div><button class="go" onClick="{{ infoGo }}">{{ infoAct }}</button></div></template>
+<template data-if="isWork"><details open><summary>Panduan halaman ini: {{ g.goal }}</summary>
+<ol class="steps"><template data-for="g.steps" data-as="p"><li>{{ p }}</li></template></ol>
+<p><strong>Hasil yang diharapkan:</strong> {{ g.result }}</p>
+<div class="who"><span>Ganti pengguna:</span><template data-for="g.who" data-as="p"><button onClick="{{ p.pick }}" aria-pressed="{{ p.on }}">{{ p.name }}</button></template></div></details></template>
+<template data-if="isOrder"><div class="page"><template data-if="canInput"><div class="form"><h2>Input order baru</h2><label class="w">Nama penerima<input  value="{{ fName }}" onChange="{{ setName }}"></label><label class="w">Barang<select value="{{ fSku }}" onChange="{{ setSku }}"><template data-for="skuOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label><label class="q">Jumlah<input type="number" min="1" value="{{ fQty }}" onChange="{{ setQty }}"></label><button class="go" onClick="{{ saveOrder }}">Kirim ke gudang</button></div></template><template data-if="seesAll"><div class="seg" role="group" aria-label="Pilih data Sampel atau KOL"><template data-for="groups" data-as="p"><button onClick="{{ p.pick }}" aria-pressed="{{ p.on }}">{{ p.label }}<span>{{ p.n }}</span></button></template></div></template><section class="list "><h2>Order {{ grp }} yang sedang berjalan</h2>
+<div class="scroll" data-empty="Tidak ada order yang sedang berjalan."><table><thead><tr><th scope="col">No. order</th><th scope="col">Penerima</th><th scope="col">Barang</th><th scope="col" class="n">Qty</th><th scope="col">Diinput oleh</th><th scope="col">Diproses oleh</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead>
+<tbody><template data-for="ordersRun" data-as="r"><tr><th scope="row">{{ r.id }}</th><td>{{ r.name }}</td><td>{{ r.item }}</td><td class="n">{{ r.qty }}</td><td>{{ r.by }}</td><td>{{ r.proc }}</td><td><span class="st" style="--c: {{ r.color }}">{{ r.status }}</span><span class="track four" data-s="{{ r.status }}" style="--c: {{ r.color }}"></span></td><td><template data-if="r.canNext"><button class="go" onClick="{{ r.next }}">{{ r.action }}</button></template><template data-if="r.canOut"><div class="acts"><button class="alt" aria-label="Scan {{ r.id }} di WMS" onClick="{{ r.toWms }}">Scan di WMS</button></div></template><span class="soft">{{ r.note }}</span></td></tr></template></tbody></table></div></section><section class="list "><h2>Order {{ grp }} yang sudah dikirim</h2>
+<div class="scroll" data-empty="Belum ada order yang dikirim."><table><thead><tr><th scope="col">No. order</th><th scope="col">Penerima</th><th scope="col">Barang</th><th scope="col" class="n">Qty</th><th scope="col">Diinput oleh</th><th scope="col">Diproses oleh</th><th scope="col">Status</th><th scope="col">Waktu scan out</th></tr></thead>
+<tbody><template data-for="ordersSent" data-as="r"><tr><th scope="row">{{ r.id }}</th><td>{{ r.name }}</td><td>{{ r.item }}</td><td class="n">{{ r.qty }}</td><td>{{ r.by }}</td><td>{{ r.proc }}</td><td><span class="st" style="--c: {{ r.color }}">{{ r.status }}</span><span class="track four" data-s="{{ r.status }}" style="--c: {{ r.color }}"></span></td><td><template data-if="r.canNext"><button class="go" onClick="{{ r.next }}">{{ r.action }}</button></template><template data-if="r.canOut"><div class="acts"><button class="alt" aria-label="Scan {{ r.id }} di WMS" onClick="{{ r.toWms }}">Scan di WMS</button></div></template><span class="soft">{{ r.note }}</span></td></tr></template></tbody></table></div></section></div></template>
+<template data-if="isStock"><div class="page"><template data-if="seesAll"><div class="seg" role="group" aria-label="Pilih data Sampel atau KOL"><template data-for="groups" data-as="p"><button onClick="{{ p.pick }}" aria-pressed="{{ p.on }}">{{ p.label }}<span>{{ p.n }}</span></button></template></div></template><section class="list "><h2>Stok {{ grpFull }}</h2>
+<div class="scroll" data-empty="Belum ada stok."><table><thead><tr><th scope="col">SKU</th><th scope="col">Barang</th><th scope="col">Kanal</th><th scope="col" class="n">Stok fisik</th><th scope="col" class="n">Dipesan</th><th scope="col" class="n">Tersedia</th><th scope="col">Perbandingan</th><th scope="col" class="n">Stok gudang utama</th><th scope="col">Kondisi</th></tr></thead>
+<tbody><template data-for="stock" data-as="r"><tr><th scope="row">{{ r.sku }}</th><td>{{ r.name }}</td><td>{{ r.ch }}</td><td class="n">{{ r.phys }}</td><td class="n">{{ r.held }}</td><td class="n big">{{ r.free }}</td><td><span class="bar" role="img" aria-label="Tersedia {{ r.free }} dari {{ r.phys }}, batas minimum {{ r.min }}" style="--p: {{ r.phys }}; --f: {{ r.free }}; --m: {{ r.min }}; --c: {{ r.color }}"><i></i><b></b></span><span class="soft tiny">Batas minimum {{ r.min }}</span></td><td class="n">{{ r.main }}</td><td><span class="st" style="--c: {{ r.color }}">{{ r.state }}</span></td></tr></template></tbody></table></div></section></div></template>
+<template data-if="isReq"><div class="page"><div class="flowbox"><ol class="flow"><li>Tim Sampel/KOL mengajukan</li><li>{{ modeText }}</li><li>Leader Gudang menyetujui</li><li>Transfer otomatis masuk ke Tim Gudang</li></ol><template data-if="isMaster"><label>Peran Leader Marketing<select value="{{ reqMode }}" onChange="{{ setMode }}"><option value="approve">Harus menyetujui</option><option value="know">Mengetahui saja</option></select></label></template></div><template data-if="canRequest"><div class="form ask"><h2>Minta tambah stok ke gudang</h2>
+<div class="lines"><template data-for="askLines" data-as="l"><div class="line"><label class="w">Produk {{ l.no }}<select value="{{ l.sku }}" onChange="{{ l.setSku }}"><template data-for="l.options" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label><label class="q">Jumlah<input type="number" min="1" value="{{ l.qty }}" onChange="{{ l.setQty }}"></label><template data-if="canDrop"><button class="alt" aria-label="Hapus produk {{ l.no }}" onClick="{{ l.drop }}">Hapus</button></template></div></template>
+<template data-if="canAdd"><button class="alt add" onClick="{{ addLine }}">+ Tambah produk</button></template><template data-if="allAdded"><span class="soft">Semua produk di kanal Anda sudah dimasukkan.</span></template></div>
+<label class="w">Keperluan<input value="{{ rNote }}" onChange="{{ setRNote }}"></label>
+<button class="go" onClick="{{ saveReq }}">{{ askLabel }}</button></div></template><section class="list "><h2>Permintaan penambahan stok</h2>
+<div class="scroll" data-empty="Belum ada permintaan stok."><table><thead><tr><th scope="col">No.</th><th scope="col">Produk dan qty</th><th scope="col">Keperluan</th><th scope="col">Diminta oleh</th><th scope="col">Leader Marketing</th><th scope="col">Leader Gudang</th><th scope="col">Status / aksi</th></tr></thead>
+<tbody><template data-for="reqs" data-as="r"><tr><th scope="row">{{ r.id }}</th><td><ul class="goods"><template data-for="r.goods" data-as="x"><li><span>{{ x.item }}</span><strong>{{ x.qty }}</strong></li></template></ul></td><td>{{ r.note }}</td><td>{{ r.by }}</td><td>{{ r.leadText }}<template data-if="r.canLead"><div class="acts"><button class="go" onClick="{{ r.leadOk }}">Setujui</button><button class="alt" onClick="{{ r.leadNo }}">Tolak</button></div></template><template data-if="r.canKnow"><div class="acts"><button class="alt" onClick="{{ r.know }}">Tandai diketahui</button></div></template></td><td>{{ r.proc }}</td><td><span class="st" style="--c: {{ r.color }}">{{ r.status }}</span><span class="track four" data-s="{{ r.status }}" style="--c: {{ r.color }}"></span><template data-if="r.canAct"><div class="acts"><button class="go" onClick="{{ r.approve }}">Setujui</button><button class="alt" onClick="{{ r.reject }}">Tolak</button></div></template></td></tr></template></tbody></table></div></section></div></template>
+<template data-if="isTransfer"><div class="page"><div class="flowbox"><ol class="flow"><li>Tim Gudang buat transfer</li><li>Leader Gudang setuju</li><li>Tim Sampel/KOL setuju</li><li>Gudang scan di WMS, stok berubah</li></ol><p class="soft">Alur ini untuk transfer yang dibuat manual. Transfer dari permintaan stok masuk otomatis dan langsung siap discan di WMS karena sudah disetujui di tahap permintaan.</p></div><template data-if="isGudang"><div class="form"><h2>Buat transfer / penambahan stok (khusus Tim Gudang)</h2><label class="w">Jenis<select value="{{ tType }}" onChange="{{ setTType }}"><template data-for="typeOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label><label class="w">Barang<select value="{{ tSku }}" onChange="{{ setTSku }}"><template data-for="skuOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label><label class="q">Jumlah<input type="number" min="1" value="{{ tQty }}" onChange="{{ setTQty }}"></label><button class="go" onClick="{{ saveTransfer }}">Ajukan ke Leader</button></div></template><section class="list "><h2>Daftar transfer</h2>
+<div class="scroll" data-empty="Belum ada transfer."><table><thead><tr><th scope="col">No.</th><th scope="col">Jenis</th><th scope="col">Barang</th><th scope="col" class="n">Qty</th><th scope="col">Dibuat</th><th scope="col">Leader</th><th scope="col">Tim</th><th scope="col" class="n">Scan</th><th scope="col">Status / aksi</th></tr></thead>
+<tbody><template data-for="transfers" data-as="r"><tr><th scope="row">{{ r.id }}<span class="soft from">{{ r.from }}</span></th><td>{{ r.type }}</td><td>{{ r.item }}</td><td class="n">{{ r.qty }}</td><td>{{ r.by }}</td><td>{{ r.leader }}</td><td>{{ r.team }}</td><td class="n">{{ r.progress }}</td><td><span class="st" style="--c: {{ r.color }}">{{ r.status }}</span><span class="track four" data-s="{{ r.status }}" style="--c: {{ r.color }}"></span><template data-if="r.canApprove"><div class="acts"><button class="go" onClick="{{ r.approve }}">Setujui</button><button class="alt" onClick="{{ r.reject }}">Tolak</button></div></template><template data-if="r.canScan"><div class="acts"><button class="go" aria-label="Scan {{ r.id }} di WMS" onClick="{{ r.open }}">Scan di WMS</button></div></template><div class="acts"><button class="alt" aria-label="Unduh surat {{ r.id }}" onClick="{{ r.doc }}">Unduh surat</button></div></td></tr></template></tbody></table></div></section><section class="list "><h2>Riwayat scan perpindahan</h2>
+<div class="scroll" data-empty="Belum ada hasil scan dari WMS."><table><thead><tr><th scope="col">Waktu</th><th scope="col">Transfer</th><th scope="col">Barang</th><th scope="col" class="n">Jumlah</th><th scope="col">Discan oleh</th><th scope="col">Hasil</th></tr></thead>
+<tbody><template data-for="moveScans" data-as="r"><tr><th scope="row">{{ r.time }}</th><td>{{ r.tid }}</td><td>{{ r.item }}</td><td class="n">{{ r.n }}</td><td>{{ r.by }}</td><td>{{ r.result }}</td></tr></template></tbody></table></div></section></div></template>
+<template data-if="isWms"><div class="page"><template data-if="isGudang"><template data-if="scanOpen"><div class="scan"><div><h2>Scan perpindahan {{ scanTitle }}</h2><div class="count">{{ scanCount }}</div></div>
+<div class="scanrow"><label class="w">Barcode barang ({{ scanSku }})<input value="{{ code }}" onChange="{{ setCode }}" onKeyDown="{{ keyCode }}" placeholder="Scan di sini lalu Enter"></label><button class="go" onClick="{{ scanTyped }}">Proses scan</button><button class="alt" onClick="{{ sim1 }}">Simulasi scan 1</button><button class="alt" onClick="{{ simAll }}">Simulasi scan sisa</button></div></div></template><div class="scan"><h2>Scan out order</h2><div class="scanrow"><label class="w">No. order di label paket<input value="{{ outCode }}" onChange="{{ setOut }}" onKeyDown="{{ keyOut }}" placeholder="Scan di sini lalu Enter"></label><button class="go" onClick="{{ scanOut }}">Proses scan out</button></div><p>{{ outReady }} order siap scan out. Stok berkurang setelah paket discan.</p></div><section class="list "><h2>Order siap scan out</h2>
+<div class="scroll" data-empty="Tidak ada order yang menunggu scan out."><table><thead><tr><th scope="col">No. order</th><th scope="col">Penerima</th><th scope="col">Barang</th><th scope="col" class="n">Qty</th><th scope="col">Aksi</th></tr></thead>
+<tbody><template data-for="wmsOrders" data-as="r"><tr><th scope="row">{{ r.id }}</th><td>{{ r.name }}</td><td>{{ r.item }}</td><td class="n">{{ r.qty }}</td><td><button class="alt" aria-label="Simulasi scan out {{ r.id }}" onClick="{{ r.scanOut }}">Simulasi scan out</button></td></tr></template></tbody></table></div></section><section class="list "><h2>Transfer siap discan</h2>
+<div class="scroll" data-empty="Tidak ada transfer yang menunggu scan."><table><thead><tr><th scope="col">No. transfer</th><th scope="col">Jenis</th><th scope="col">Barang</th><th scope="col" class="n">Sudah discan</th><th scope="col">Aksi</th></tr></thead>
+<tbody><template data-for="wmsMoves" data-as="r"><tr><th scope="row">{{ r.id }}<span class="soft from">{{ r.from }}</span></th><td>{{ r.type }}</td><td>{{ r.item }}</td><td class="n">{{ r.progress }}</td><td><button class="alt" aria-label="Pilih {{ r.id }}" onClick="{{ r.open }}">Pilih untuk scan</button></td></tr></template></tbody></table></div></section></template><template data-if="notGudang"><p class="note">Scan hanya dilakukan oleh Tim Gudang. Role lain bisa melihat riwayatnya di sini.</p></template><section class="list "><h2>Riwayat scan WMS</h2>
+<div class="scroll" data-empty="Belum ada scan."><table><thead><tr><th scope="col">Waktu</th><th scope="col">No. referensi</th><th scope="col">Barang</th><th scope="col" class="n">Jumlah</th><th scope="col">Discan oleh</th><th scope="col">Hasil</th></tr></thead>
+<tbody><template data-for="scans" data-as="r"><tr><th scope="row">{{ r.time }}</th><td>{{ r.tid }}</td><td>{{ r.item }}</td><td class="n">{{ r.n }}</td><td>{{ r.by }}</td><td>{{ r.result }}</td></tr></template></tbody></table></div></section></div></template>
+<template data-if="isOut"><div class="page"><template data-if="seesAll"><div class="seg" role="group" aria-label="Pilih data Sampel atau KOL"><template data-for="groups" data-as="p"><button onClick="{{ p.pick }}" aria-pressed="{{ p.on }}">{{ p.label }}<span>{{ p.n }}</span></button></template></div></template><section class="list "><h2>Pengeluaran order {{ grp }}</h2>
+<div class="scroll" data-empty="Belum ada pengeluaran. Data muncul setelah order discan out oleh Tim Gudang."><table><thead><tr><th scope="col">No. referensi</th><th scope="col">Jenis</th><th scope="col">Barang</th><th scope="col" class="n">Qty</th><th scope="col">Diinput oleh</th><th scope="col">Diproses gudang</th><th scope="col">Waktu scan out</th></tr></thead>
+<tbody><template data-for="outOrders" data-as="r"><tr><th scope="row">{{ r.ref }}</th><td>{{ r.type }}</td><td>{{ r.item }}</td><td class="n">{{ r.qty }}</td><td>{{ r.by }}</td><td>{{ r.proc }}</td><td>{{ r.dest }}</td></tr></template></tbody></table></div></section><section class="list "><h2>Transfer ke stok {{ grp }}</h2>
+<div class="scroll" data-empty="Belum ada transfer. Data muncul setelah transfer dari gudang utama selesai discan."><table><thead><tr><th scope="col">No. referensi</th><th scope="col">Jenis</th><th scope="col">Barang</th><th scope="col" class="n">Qty</th><th scope="col">Diinput oleh</th><th scope="col">Diproses gudang</th><th scope="col">Tujuan</th><th scope="col">Dokumen</th></tr></thead>
+<tbody><template data-for="outMoves" data-as="r"><tr><th scope="row">{{ r.ref }}</th><td>{{ r.type }}</td><td>{{ r.item }}</td><td class="n">{{ r.qty }}</td><td>{{ r.by }}</td><td>{{ r.proc }}</td><td>{{ r.dest }}</td><td><button class="alt" aria-label="Unduh surat {{ r.ref }}" onClick="{{ r.doc }}">Unduh surat</button></td></tr></template></tbody></table></div></section></div></template>
+<template data-if="isMasterTab"><div class="page"><section class="list people"><h2>Master pengguna</h2>
+<div class="scroll" data-empty="Belum ada pengguna."><table><thead><tr><th scope="col">Nama</th><th scope="col">Role</th></tr></thead>
+<tbody><template data-for="users" data-as="r"><tr><th scope="row">{{ r.name }}</th><td><template data-if="isMaster"><select aria-label="Role pengguna" value="{{ r.role }}" onChange="{{ r.setRole }}"><template data-for="roleOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></template><template data-if="notMaster">{{ r.role }}</template></td></tr></template></tbody></table></div></section><template data-if="isMaster"><div class="form"><h2>Tambah pengguna</h2><label class="w">Nama pengguna baru<input  value="{{ uName }}" onChange="{{ setUName }}"></label><label class="w">Role<select value="{{ uRole }}" onChange="{{ setURole }}"><template data-for="roleOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label><button class="go" onClick="{{ addUser }}">Tambah</button></div></template><section class="list rights"><h2>Hak akses per role</h2><div class="scroll"><table><thead><tr><th scope="col">Aktivitas</th><th scope="col">Admin Sampel</th><th scope="col">Admin KOL</th><th scope="col">Tim Gudang</th><th scope="col">Leader Gudang</th><th scope="col">Admin Master</th><th scope="col">Leader Marketing</th></tr></thead><tbody><tr><th scope="row">Input order Sampel</th><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Input order KOL, Affiliate, Gift</th><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Ajukan tambah stok</th><td class="ya">Ya</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Picking &amp; packing order</th><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Setuju permintaan stok (tahap gudang)</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Buat transfer stok manual</th><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Setuju transfer (tahap Leader)</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Setuju transfer (tahap Tim)</th><td class="ya">Ya</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Scan out order &amp; scan transfer di WMS</th><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Kelola pengguna &amp; role</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td></tr><tr><th scope="row">Setuju / mengetahui permintaan stok (tahap marketing)</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td></tr></tbody></table></div></section></div></template>
+<template data-if="isFlow"><div class="page"><ul class="key"><li><i class="k-do"></i>Dikerjakan orang</li><li><i class="k-sys"></i>Otomatis oleh sistem</li><li><i class="k-q"></i>Keputusan</li><li><i class="k-ok"></i>Selesai</li><li><i class="k-no"></i>Ditolak atau dialihkan</li></ul><section class="chart"><h2>1. Order sampai barang keluar</h2><p class="soft">Admin hanya input order, tanpa nomor resi. Stok berkurang saat Tim Gudang scan out.</p><div class="scroll" tabindex="0" role="group" aria-label="1. Order sampai barang keluar"><svg class="fc" role="img" aria-label="Alur order: admin input order, sistem cek stok, Tim Gudang picking, packing, lalu scan out, stok berkurang dan tercatat di Barang Keluar" viewBox="0 0 1102 296"><defs><marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0L8 4L0 8Z"/></marker></defs><rect class="lane" x="0" y="1" width="1102" height="98"/><text class="role" x="12" y="46">Admin</text><text class="role" x="12" y="66">Sampel/KOL</text><rect class="lane odd" x="0" y="99" width="1102" height="98"/><text class="role" x="12" y="154">Sistem</text><rect class="lane" x="0" y="197" width="1102" height="98"/><text class="role" x="12" y="252">Tim Gudang</text><path class="wire" d="M222 82V148H310" marker-end="url(#fa)"/><path class="wire" d="M382 116V83" marker-end="url(#fa)"/><text class="yes" x="391" y="106" text-anchor="start">Tidak</text><path class="wire" d="M453 148H542V213" marker-end="url(#fa)"/><text class="yes" x="465" y="141" text-anchor="start">Ya</text><path class="wire" d="M613 246H630" marker-end="url(#fa)"/><path class="wire" d="M773 246H862V181" marker-end="url(#fa)"/><path class="wire" d="M933 148H950" marker-end="url(#fa)"/><rect class="do" x="151" y="18" width="142" height="64" rx="6"/><text class="in dot" x="222" y="55" text-anchor="middle">Input order</text><path class="q" d="M311 148L382 110L453 148L382 186Z"/><text class="in qt" x="382" y="153" text-anchor="middle">Stok cukup?</text><rect class="no" x="311" y="18" width="142" height="64" rx="32"/><text class="in not" x="382" y="46" text-anchor="middle">Minta stok</text><text class="in not" x="382" y="64" text-anchor="middle">(alur 2)</text><rect class="do" x="471" y="214" width="142" height="64" rx="6"/><text class="in dot" x="542" y="242" text-anchor="middle">Picking</text><text class="in dot" x="542" y="260" text-anchor="middle">dan packing</text><rect class="do" x="631" y="214" width="142" height="64" rx="6"/><text class="in dot" x="702" y="251" text-anchor="middle">Scan out WMS</text><rect class="sys" x="791" y="116" width="142" height="64" rx="6"/><text class="in syst" x="862" y="144" text-anchor="middle">Stok kanal</text><text class="in syst" x="862" y="162" text-anchor="middle">berkurang</text><rect class="ok" x="951" y="116" width="142" height="64" rx="32"/><text class="in okt" x="1022" y="144" text-anchor="middle">Masuk</text><text class="in okt" x="1022" y="162" text-anchor="middle">Barang Keluar</text></svg></div></section><section class="chart"><h2>2. Permintaan stok sampai stok bertambah</h2><p class="soft">Tiap produk menjadi satu transfer. Jika Leader Marketing diatur mengetahui saja, permintaan langsung ke Leader Gudang. Leader Gudang baru bisa menyetujui jika stok gudang utama cukup.</p><div class="scroll" tabindex="0" role="group" aria-label="2. Permintaan stok sampai stok bertambah"><svg class="fc big" role="img" aria-label="Alur permintaan stok: admin mengajukan, Leader Marketing dan Leader Gudang menyetujui, sistem membuat transfer otomatis, Tim Gudang scan, stok bertambah" viewBox="0 0 1262 492"><defs><marker id="fb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0L8 4L0 8Z"/></marker></defs><rect class="lane" x="0" y="1" width="1262" height="98"/><text class="role" x="12" y="46">Admin</text><text class="role" x="12" y="66">Sampel/KOL</text><rect class="lane odd" x="0" y="99" width="1262" height="98"/><text class="role" x="12" y="144">Leader</text><text class="role" x="12" y="164">Marketing</text><rect class="lane" x="0" y="197" width="1262" height="98"/><text class="role" x="12" y="242">Leader</text><text class="role" x="12" y="262">Gudang</text><rect class="lane odd" x="0" y="295" width="1262" height="98"/><text class="role" x="12" y="350">Tim Gudang</text><rect class="lane" x="0" y="393" width="1262" height="98"/><text class="role" x="12" y="448">Sistem</text><path class="wire" d="M222 82V148H310" marker-end="url(#fb)"/><path class="wire" d="M382 116V83" marker-end="url(#fb)"/><text class="yes" x="391" y="106" text-anchor="start">Tidak</text><path class="wire" d="M453 148H542V207" marker-end="url(#fb)"/><text class="yes" x="465" y="141" text-anchor="start">Ya</text><path class="wire" d="M613 246H702V83" marker-end="url(#fb)"/><text class="yes" x="625" y="239" text-anchor="start">Tidak</text><path class="wire" d="M542 278V409" marker-end="url(#fb)"/><text class="yes" x="551" y="300" text-anchor="start">Ya</text><path class="wire" d="M613 442H702V377" marker-end="url(#fb)"/><path class="wire" d="M773 344H790" marker-end="url(#fb)"/><path class="wire" d="M933 344H1022V403" marker-end="url(#fb)"/><path class="wire" d="M951 442H862V377" marker-end="url(#fb)"/><text class="yes" x="939" y="435" text-anchor="end">Belum</text><path class="wire" d="M1093 442H1110" marker-end="url(#fb)"/><text class="yes" x="1102" y="435" text-anchor="middle">Ya</text><rect class="do" x="151" y="18" width="142" height="64" rx="6"/><text class="in dot" x="222" y="46" text-anchor="middle">Ajukan</text><text class="in dot" x="222" y="64" text-anchor="middle">beberapa produk</text><path class="q" d="M311 148L382 110L453 148L382 186Z"/><text class="in qt" x="382" y="153" text-anchor="middle">Setuju?</text><rect class="no" x="311" y="18" width="142" height="64" rx="32"/><text class="in not" x="382" y="55" text-anchor="middle">Ditolak</text><path class="q" d="M471 246L542 208L613 246L542 284Z"/><text class="in qt" x="542" y="251" text-anchor="middle">Setuju?</text><rect class="no" x="631" y="18" width="142" height="64" rx="32"/><text class="in not" x="702" y="55" text-anchor="middle">Ditolak</text><rect class="sys" x="471" y="410" width="142" height="64" rx="6"/><text class="in syst" x="542" y="438" text-anchor="middle">Transfer dibuat</text><text class="in syst" x="542" y="456" text-anchor="middle">otomatis</text><rect class="do" x="631" y="312" width="142" height="64" rx="6"/><text class="in dot" x="702" y="340" text-anchor="middle">Terima info</text><text class="in dot" x="702" y="358" text-anchor="middle">transfer</text><rect class="do" x="791" y="312" width="142" height="64" rx="6"/><text class="in dot" x="862" y="349" text-anchor="middle">Scan di WMS</text><path class="q" d="M951 442L1022 404L1093 442L1022 480Z"/><text class="in qt" x="1022" y="447" text-anchor="middle">Semua benar?</text><rect class="ok" x="1111" y="410" width="142" height="64" rx="32"/><text class="in okt" x="1182" y="438" text-anchor="middle">Stok</text><text class="in okt" x="1182" y="456" text-anchor="middle">bertambah</text></svg></div></section><section class="chart"><h2>3. Transfer manual oleh gudang</h2><p class="soft">Untuk memindahkan stok tanpa permintaan, mengembalikan stok, atau mengisi stok gudang utama.</p><div class="scroll" tabindex="0" role="group" aria-label="3. Transfer manual oleh gudang"><svg class="fc" role="img" aria-label="Alur transfer manual: Tim Gudang membuat transfer, Leader Gudang dan Admin menyetujui, Tim Gudang scan, stok berubah" viewBox="0 0 1102 394"><defs><marker id="fc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0L8 4L0 8Z"/></marker></defs><rect class="lane" x="0" y="1" width="1102" height="98"/><text class="role" x="12" y="56">Tim Gudang</text><rect class="lane odd" x="0" y="99" width="1102" height="98"/><text class="role" x="12" y="144">Leader</text><text class="role" x="12" y="164">Gudang</text><rect class="lane" x="0" y="197" width="1102" height="98"/><text class="role" x="12" y="242">Admin</text><text class="role" x="12" y="262">Sampel/KOL</text><rect class="lane odd" x="0" y="295" width="1102" height="98"/><text class="role" x="12" y="350">Sistem</text><path class="wire" d="M222 82V148H310" marker-end="url(#fc)"/><path class="wire" d="M382 116V83" marker-end="url(#fc)"/><text class="yes" x="391" y="106" text-anchor="start">Tidak</text><path class="wire" d="M453 148H542V207" marker-end="url(#fc)"/><text class="yes" x="465" y="141" text-anchor="start">Ya</text><path class="wire" d="M613 246H702V83" marker-end="url(#fc)"/><text class="yes" x="625" y="239" text-anchor="start">Tidak</text><path class="wire" d="M542 278V311" marker-end="url(#fc)"/><text class="yes" x="551" y="300" text-anchor="start">Ya</text><path class="wire" d="M613 344H862V83" marker-end="url(#fc)"/><path class="wire" d="M933 50H1022V311" marker-end="url(#fc)"/><rect class="do" x="151" y="18" width="142" height="64" rx="6"/><text class="in dot" x="222" y="46" text-anchor="middle">Buat transfer</text><text class="in dot" x="222" y="64" text-anchor="middle">manual</text><path class="q" d="M311 148L382 110L453 148L382 186Z"/><text class="in qt" x="382" y="153" text-anchor="middle">Setuju?</text><rect class="no" x="311" y="18" width="142" height="64" rx="32"/><text class="in not" x="382" y="55" text-anchor="middle">Ditolak</text><path class="q" d="M471 246L542 208L613 246L542 284Z"/><text class="in qt" x="542" y="251" text-anchor="middle">Setuju?</text><rect class="no" x="631" y="18" width="142" height="64" rx="32"/><text class="in not" x="702" y="55" text-anchor="middle">Ditolak</text><rect class="sys" x="471" y="312" width="142" height="64" rx="6"/><text class="in syst" x="542" y="349" text-anchor="middle">Siap discan</text><rect class="do" x="791" y="18" width="142" height="64" rx="6"/><text class="in dot" x="862" y="55" text-anchor="middle">Scan di WMS</text><rect class="ok" x="951" y="312" width="142" height="64" rx="32"/><text class="in okt" x="1022" y="349" text-anchor="middle">Stok berubah</text></svg></div></section></div></template>
+<template data-if="isMap"><div class="page"><div class="map"><div class="root">ERP Sampel &amp; KOL</div><div class="cols"><template data-for="mapCols" data-as="c"><div class="col"><template data-for="c" data-as="k"><section><h2>{{ k.name }}</h2><ul class="tree"><template data-for="k.pages" data-as="p"><li><div class="ph"><h3>{{ p.name }}</h3><span class="tag" data-t="{{ p.tag }}">{{ p.tag }}</span></div>
+<ul class="parts"><template data-for="p.parts" data-as="x"><li>{{ x }}</li></template></ul>
+<p class="soft">Dipakai oleh: {{ p.roles }}</p><template data-if="p.next"><p class="soft">Lanjut ke: {{ p.next }}</p></template>
+<button class="alt" aria-label="Buka {{ p.name }}" onClick="{{ p.go }}">Buka halaman</button></li></template></ul></section></template></div></template></div></div></div></template>
+<div role="status" class="toast">{{ msg }}</div>
+</main></div>
+</template>
+<script>
+class DCLogic {
+  constructor(props) { this.props = props; }
+  setState(o) { Object.assign(this.state, o); render(); }
+}
+
+const KEY = 'gudang-sampel-kol-v4';
+const ROLES = ['Admin Sampel', 'Admin KOL', 'Tim Gudang', 'Leader Gudang', 'Leader Marketing', 'Admin Master'];
+const SCOPE = { 'Admin Sampel': ['Sampel'], 'Admin KOL': ['KOL', 'Affiliate', 'Gift'] };
+const INFO = {
+  'Admin Sampel': 'Input order Sampel, serta minta tambah stok.',
+  'Admin KOL': 'Input order KOL, Affiliate, Gift, serta minta tambah stok.',
+  'Tim Gudang': 'Picking, packing, membuat transfer manual, serta scan order dan transfer di WMS.',
+  'Leader Gudang': 'Menyetujui permintaan stok dari tim Sampel/KOL dan transfer stok manual.',
+  'Leader Marketing': 'Menyetujui atau mengetahui permintaan stok dari tim Sampel/KOL.',
+  'Admin Master': 'Melihat semua data dan mengatur pengguna serta role.'
+};
+const fresh = () => ({
+  users: [
+    { id: 'u1', name: 'Admin Sampel 1', role: 'Admin Sampel' },
+    { id: 'u2', name: 'Admin KOL 1', role: 'Admin KOL' },
+    { id: 'u3', name: 'Petugas Gudang 1', role: 'Tim Gudang' },
+    { id: 'u4', name: 'Master 1', role: 'Admin Master' },
+    { id: 'u5', name: 'Leader Gudang 1', role: 'Leader Gudang' },
+    { id: 'u6', name: 'Leader Marketing 1', role: 'Leader Marketing' }
+  ],
+  items: [
+    { sku: 'SMP-001', name: 'Produk A', ch: 'Sampel', phys: 75, min: 20, main: 500 },
+    { sku: 'KOL-001', name: 'Produk A', ch: 'KOL', phys: 120, min: 30, main: 500 },
+    { sku: 'KOL-002', name: 'Produk C', ch: 'KOL', phys: 18, min: 25, main: 140 },
+    { sku: 'AFF-001', name: 'Produk B', ch: 'Affiliate', phys: 64, min: 20, main: 300 },
+    { sku: 'GFT-001', name: 'Pouch', ch: 'Gift', phys: 200, min: 50, main: 80 }
+  ],
+  orders: [
+    { id: 'KOL-0142', name: 'KOL Contoh', sku: 'KOL-001', qty: 3, step: 0, by: 'Admin KOL 1', proc: '' },
+    { id: 'SMP-0210', name: 'Penerima Contoh', sku: 'SMP-001', qty: 1, step: 2, by: 'Admin Sampel 1', proc: 'Petugas Gudang 1' }
+  ],
+  reqs: [
+    { id: 'REQ-001', sku: 'KOL-002', qty: 40, note: 'Campaign contoh', by: 'Admin KOL 1', proc: '', lead: '', mode: 'approve', status: 'Menunggu Leader Marketing' }
+  ],
+  reqMode: 'approve',
+  outs: [],
+  transfers: [
+    { id: 'TRF-001', type: 'in', sku: 'GFT-001', qty: 10, by: 'Petugas Gudang 1', leader: '', team: '', scanned: 0, state: 'leader', req: '' }
+  ],
+  scans: [],
+  seq: 300
+});
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let data = fresh();
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      if (saved && saved.users) data = saved;
+    } catch (e) {}
+    this.state = { data, me: 'u2', tab: 'order', msg: '', f: {} };
+  }
+  save(data, msg) {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    this.setState({ data, msg: msg || '' });
+  }
+  renderVals() {
+    const s = this.state, d = s.data, f = s.f;
+    const me = d.users.find((u) => u.id === s.me) || d.users[0];
+    const scope = SCOPE[me.role];
+    const bySku = {};
+    d.items.forEach((i) => { bySku[i.sku] = i; });
+    const see = (sku) => !scope || scope.includes(bySku[sku].ch);
+    const label = (sku) => bySku[sku].ch + ' · ' + bySku[sku].name;
+    const held = (sku) => d.orders.filter((o) => o.sku === sku && o.step < 3).reduce((a, o) => a + o.qty, 0);
+    const skuOptions = d.items.filter((i) => see(i.sku)).map((i) => ({ value: i.sku, label: label(i.sku) }));
+    const pick = (v) => (skuOptions.some((o) => o.value === v) ? v : (skuOptions[0] || {}).value);
+    const fSku = pick(f.sku);
+    // Permintaan stok: satu pengajuan bisa berisi beberapa produk. Data lama hanya punya sku dan qty.
+    const linesOf = (r) => r.items || [{ sku: r.sku, qty: r.qty }];
+    let ask = (f.ask || []).filter((l) => skuOptions.some((o) => o.value === l.sku));
+    if (!ask.length && skuOptions.length) ask = [{ sku: skuOptions[0].value, qty: '10' }];
+    const unused = skuOptions.filter((o) => !ask.some((l) => l.sku === o.value));
+    const setAsk = (next) => this.setState({ f: { ...this.state.f, ask: next } });
+    const set = (k) => (e) => this.setState({ f: { ...this.state.f, [k]: e.target.value } });
+    const isGudang = me.role === 'Tim Gudang', isMaster = me.role === 'Admin Master';
+    const now = () => new Date().toLocaleString('id-ID');
+    const doc = (id) => () => {
+      const t = d.transfers.find((x) => x.id === id);
+      if (t) unduhSurat(t, bySku[t.sku], d);
+    };
+    const groupOf = (sku) => (bySku[sku].ch === 'Sampel' ? 'Sampel' : 'KOL');
+    const grp = scope ? (scope.includes('Sampel') ? 'Sampel' : 'KOL') : s.grp || 'Sampel';
+    const inGrp = (x) => groupOf(x.sku) === grp;
+    const asUser = (id) => {
+      const mine = SCOPE[(d.users.find((u) => u.id === id) || {}).role];
+      this.setState({ me: id, msg: '', ...(mine ? { grp: mine.includes('Sampel') ? 'Sampel' : 'KOL' } : scope ? { grp } : {}) });
+    };
+    const names = { order: 'Order & Fulfillment', stock: 'Stok Persediaan', req: 'Permintaan Stok', transfer: 'Transfer Stok', wms: 'Scan WMS', out: 'Barang Keluar', master: 'Master Data & Role', flow: 'Alur Sistem', map: 'Peta Halaman' };
+    const patchOrder = (id, change) => d.orders.map((o) => (o.id === id ? { ...o, ...change } : o));
+    const steps = [['Baru', '#1d4ed8', 'Mulai picking'], ['Picking', '#92400e', 'Selesai packing'], ['Siap scan out', '#6d28d9', ''], ['Dikirim', '#166534', '']];
+    // Stok kanal berkurang hanya di sini: saat paket discan out oleh Tim Gudang.
+    const scanOut = (code) => {
+      const id = code.trim().toUpperCase(), o = d.orders.find((x) => x.id === id);
+      if (!isGudang || !id) return this.setState({ msg: 'Scan nomor order di label paket dulu.' });
+      const fail = !o ? 'Order ' + id + ' tidak ditemukan. Stok tidak berubah.'
+        : o.step === 3 ? id + ' sudah discan out. Stok tidak berubah.'
+          : o.step < 2 ? id + ' belum selesai packing. Stok tidak berubah.' : '';
+      this.setState({ f: { ...this.state.f, out: '' } });
+      if (fail) return this.setState({ msg: fail });
+      const at = now();
+      this.setState({ grp: groupOf(o.sku) });
+      this.save({
+        ...d,
+        orders: patchOrder(id, { step: 3, outAt: at, outBy: me.name }),
+        items: d.items.map((i) => (i.sku === o.sku ? { ...i, phys: i.phys - o.qty } : i)),
+        outs: [{ ref: id, type: 'Kirim order', sku: o.sku, qty: o.qty, by: o.by, proc: me.name, dest: at }, ...d.outs],
+        scans: [{ time: at, tid: id, sku: o.sku, n: o.qty, by: me.name, result: 'Scan out' }, ...d.scans]
+      }, id + ' sudah scan out. Stok ' + bySku[o.sku].ch + ' berkurang ' + o.qty + '.');
+    };
+    const orders = d.orders.filter((o) => see(o.sku)).map((o) => {
+      const canNext = isGudang && o.step < 2, canOut = isGudang && o.step === 2;
+      return {
+        ...o, item: label(o.sku), proc: o.proc || '-', status: steps[o.step][0], color: steps[o.step][1], action: steps[o.step][2],
+        canNext, canOut,
+        note: o.step === 3 ? o.outAt || 'Tidak tercatat' : canNext || canOut ? '' : o.step < 2 ? 'Menunggu gudang' : 'Menunggu scan out WMS',
+        next: () => this.save({ ...d, orders: patchOrder(o.id, { step: o.step + 1, proc: me.name }) }),
+        scanOut: () => scanOut(o.id),
+        toWms: () => this.setState({ tab: 'wms', msg: '', f: { ...this.state.f, out: o.id } })
+      };
+    });
+    const reqs = d.reqs.filter((r) => linesOf(r).some((l) => see(l.sku))).map((r) => {
+      const update = (status) => d.reqs.map((x) => (x.id === r.id ? { ...x, status, proc: me.name } : x));
+      // Data lama memakai nama tahap 'Menunggu gudang'.
+      const own = d.transfers.filter((t) => t.req === r.id);
+      const status = r.status === 'Menunggu gudang' ? 'Menunggu Leader Gudang'
+        : r.status === 'Dibuatkan transfer' && own.length && own.every((t) => t.state === 'done' || t.state === 'no') ? 'Selesai' : r.status;
+      const isLead = me.role === 'Leader Marketing';
+      const leadUpdate = (change, msg) => this.save({ ...d, reqs: d.reqs.map((x) => (x.id === r.id ? { ...x, ...change } : x)) }, msg);
+      return {
+        ...r, goods: linesOf(r).map((l) => ({ item: label(l.sku), qty: l.qty })), status, proc: r.proc || '-',
+        leadText: r.lead || (r.mode === 'approve' ? 'Menunggu persetujuan' : 'Belum dilihat'),
+        canLead: isLead && r.status === 'Menunggu Leader Marketing',
+        canKnow: isLead && r.mode === 'know' && !r.lead,
+        leadOk: () => leadUpdate({ lead: 'Disetujui ' + me.name, leadAt: now(), status: 'Menunggu Leader Gudang' }, r.id + ' disetujui, diteruskan ke Leader Gudang.'),
+        leadNo: () => leadUpdate({ lead: 'Ditolak ' + me.name, status: 'Ditolak' }, r.id + ' ditolak.'),
+        know: () => leadUpdate({ lead: 'Diketahui ' + me.name, leadAt: now() }, r.id + ' sudah diketahui.'),
+        color: status === 'Dibuatkan transfer' ? '#1d4ed8' : status === 'Selesai' ? '#166534' : r.status === 'Ditolak' ? '#b91c1c' : '#92400e',
+        canAct: me.role === 'Leader Gudang' && status === 'Menunggu Leader Gudang',
+        approve: () => {
+          const need = {};
+          linesOf(r).forEach((l) => { const n = bySku[l.sku].name; need[n] = (need[n] || 0) + l.qty; });
+          const short = d.items.find((i) => need[i.name] > i.main);
+          if (short) return this.setState({ msg: 'Stok gudang utama ' + short.name + ' hanya ' + short.main + '. Isi stok gudang utama dulu.' });
+          const made = linesOf(r).map((l, i) => ({ id: 'TRF-' + (d.seq + 1 + i), type: 'add', sku: l.sku, qty: l.qty, by: r.by, leader: me.name, team: 'Tidak perlu', scanned: 0, state: 'scan', at: now(), leaderAt: now(), req: r.id }));
+          this.save({
+            ...d, seq: d.seq + made.length, reqs: update('Dibuatkan transfer'),
+            transfers: [...made, ...d.transfers]
+          }, made.map((t) => t.id).join(', ') + ' otomatis dibuat dari ' + r.id + '. Tim Gudang bisa langsung scan di WMS.');
+        },
+        reject: () => this.save({ ...d, reqs: update('Ditolak') }, r.id + ' ditolak.')
+      };
+    });
+    const TYPES = { add: 'Gudang utama → kanal', back: 'Kanal → gudang utama', in: 'Isi stok gudang utama' };
+    const tType = f.tType || 'add', tSku = pick(f.tSku);
+    const problem = (t) => {
+      if (t.type === 'add' && t.qty > bySku[t.sku].main) return 'Stok gudang utama tidak cukup.';
+      if (t.type === 'back' && t.qty > bySku[t.sku].phys - held(t.sku)) return 'Stok kanal tersedia tidak cukup.';
+      return '';
+    };
+    const active = d.transfers.find((t) => t.id === s.scanId && t.state === 'scan' && isGudang);
+    const scan = (code, n) => {
+      if (!active) return;
+      const log = (count, result) => ({ time: new Date().toLocaleString('id-ID'), tid: active.id, sku: active.sku, n: count, by: me.name, result });
+      if (code.trim().toUpperCase() !== active.sku) {
+        this.setState({ code: '' });
+        return this.save({ ...d, scans: [log(0, 'Ditolak: barcode salah'), ...d.scans] }, 'Barcode tidak sesuai. Stok tidak berubah.');
+      }
+      const bad = problem(active);
+      if (bad) return this.setState({ msg: bad });
+      const add = Math.min(n, active.qty - active.scanned), scanned = active.scanned + add, done = scanned === active.qty;
+      let items = d.items, outs = d.outs;
+      if (done) {
+        const q = active.qty, name = bySku[active.sku].name;
+        const dm = active.type === 'add' ? -q : q, dp = active.type === 'add' ? q : active.type === 'back' ? -q : 0;
+        items = d.items.map((i) => (i.name !== name ? i : { ...i, main: i.main + dm, phys: i.sku === active.sku ? i.phys + dp : i.phys }));
+        if (active.type === 'add') outs = [{ ref: active.id, type: 'Transfer ke kanal', sku: active.sku, qty: q, by: active.by, proc: me.name, dest: 'Stok ' + bySku[active.sku].ch }, ...d.outs];
+      }
+      this.setState({ code: '' });
+      this.save({
+        ...d, items, outs, scans: [log(add, done ? 'Selesai' : 'OK'), ...d.scans],
+        transfers: d.transfers.map((t) => (t.id === active.id ? { ...t, scanned, state: done ? 'done' : 'scan' } : t))
+      }, done ? active.id + ' selesai discan. Stok sudah berubah.' : scanned + ' dari ' + active.qty + ' sudah discan.');
+    };
+    const STATE = { leader: ['Menunggu Leader', '#92400e'], team: ['Menunggu Tim', '#6d28d9'], scan: ['Siap discan', '#1d4ed8'], done: ['Selesai', '#166534'], no: ['Ditolak', '#b91c1c'] };
+    const transfers = d.transfers.filter((t) => see(t.sku)).map((t) => {
+      const update = (change, msg) => this.save({
+        ...d,
+        transfers: d.transfers.map((x) => (x.id === t.id ? { ...x, ...change } : x)),
+        reqs: change.state === 'no' && !d.transfers.some((x) => x.req === t.req && x.id !== t.id && x.state !== 'no') ? d.reqs.map((x) => (x.id === t.req ? { ...x, status: 'Ditolak' } : x)) : d.reqs
+      }, msg);
+      const lead = t.state === 'leader' && me.role === 'Leader Gudang';
+      const team = t.state === 'team' && !!scope;
+      return {
+        ...t, doc: doc(t.id), from: t.req ? 'Otomatis dari ' + t.req : 'Manual', type: TYPES[t.type], item: label(t.sku), leader: t.leader || '-', team: t.team || '-',
+        progress: t.scanned + '/' + t.qty, status: STATE[t.state][0], color: STATE[t.state][1],
+        canApprove: lead || team, canScan: t.state === 'scan' && isGudang,
+        approve: () => update(lead ? { leader: me.name, leaderAt: now(), state: 'team' } : { team: me.name, teamAt: now(), state: 'scan' }, t.id + ' disetujui.'),
+        reject: () => update(lead ? { leader: me.name + ' (tolak)', leaderAt: now(), state: 'no' } : { team: me.name + ' (tolak)', teamAt: now(), state: 'no' }, t.id + ' ditolak.'),
+        open: () => this.setState({ tab: 'wms', scanId: t.id, code: '', msg: '' })
+      };
+    });
+    const NEW = ['BARU', '#bbf7d0', '#14532d'], SAME = ['TETAP', '#e5e7eb', '#1f2937'], MORE = ['DITAMBAH', '#fde68a', '#78350f'];
+    const TAGS = {
+      order: [SAME, 'Fulfillment Tim Gudang tetap. Admin tidak perlu input resi, stok berkurang setelah scan out di WMS.'],
+      stock: [NEW, 'Monitoring stok persediaan untuk tim gudang, terpisah antara Sampel dan KOL.'],
+      req: [NEW, 'Tim Sampel/KOL meminta tambah stok. Setelah kedua leader setuju, transfer otomatis masuk ke Tim Gudang.'],
+      transfer: [NEW, 'Transfer stok oleh gudang, persetujuan Leader dan Tim, lalu scan di WMS.'],
+      wms: [SAME, 'Simulasi halaman WMS yang sudah ada. Semua scan dilakukan di sini, halaman lain hanya menerima hasilnya.'],
+      out: [NEW, 'Riwayat barang keluar, terpisah antara Sampel dan KOL.'],
+      master: [MORE, 'Master pengguna ditambah role Leader Gudang, Leader Marketing, dan hak akses transfer.'],
+      flow: [['USULAN', '', ''], 'Flowchart alur sistem dari awal sampai selesai, dibaca per role dari kiri ke kanan.'],
+      map: [['USULAN', '', ''], 'Susunan menu dan isi tiap halaman yang diusulkan.']
+    };
+    const GUIDE = {
+      order: { goal: 'input order sampai dikirim', who: ['u2', 'u1', 'u3'], steps: [
+        'Login Admin KOL 1 (atau Admin Sampel 1 untuk barang Sampel).',
+        'Isi nama penerima, pilih barang, isi jumlah, lalu klik Kirim ke gudang. Status menjadi Baru.',
+        'Ganti ke Petugas Gudang 1, klik Mulai picking, lalu Selesai packing. Status menjadi Siap scan out.',
+        'Klik Scan di WMS. Di halaman Scan WMS, scan atau ketik nomor order, lalu klik Proses scan out.',
+        'Coba juga: isi jumlah 999. Order harus ditolak karena stok tidak cukup.'
+      ], result: 'Status Dikirim, stok kanal berkurang, dan tercatat di Barang Keluar.' },
+      stock: { goal: 'memantau stok persediaan', who: ['u3', 'u2', 'u1'], steps: [
+        'Login Petugas Gudang 1, lalu pilih Sampel atau KOL. Admin hanya melihat stoknya sendiri.',
+        'Stok fisik adalah barang yang ada. Dipesan adalah order yang belum dikirim.',
+        'Tersedia = stok fisik dikurangi dipesan.',
+        'Kondisi Menipis muncul jika tersedia sama dengan atau di bawah batas minimum, contoh KOL-002.'
+      ], result: 'Angka berubah mengikuti order, pengiriman, dan transfer.' },
+      req: { goal: 'meminta tambah stok', who: ['u2', 'u1', 'u6', 'u5', 'u3', 'u4'], steps: [
+        'Login Admin KOL 1, pilih produk dan isi jumlahnya. Klik Tambah produk untuk memasukkan produk lain.',
+        'Isi keperluan, lalu klik tombol Ajukan. Semua produk terkirim sebagai satu permintaan.',
+        'Ganti ke Leader Marketing 1, klik Setujui atau Tolak. Keputusan berlaku untuk semua produk di permintaan itu.',
+        'Ganti ke Leader Gudang 1, klik Setujui atau Tolak. Jika disetujui, transfer dibuat otomatis, satu untuk tiap produk.',
+        'Ganti ke Petugas Gudang 1. Info transfer masuk muncul di atas halaman, klik Buka Scan WMS untuk scan.',
+        'Untuk mencoba mode mengetahui: login Master 1, ubah Peran Leader Marketing menjadi Mengetahui saja, lalu ajukan permintaan baru.'
+      ], result: 'Transfer muncul otomatis di Transfer Stok dengan status Siap discan. Setelah semua discan, permintaan berstatus Selesai.' },
+      transfer: { goal: 'transfer stok dengan persetujuan', who: ['u3', 'u5', 'u2', 'u1'], steps: [
+        'Transfer dari permintaan stok masuk otomatis dan langsung bisa discan di WMS (langkah 5).',
+        'Untuk transfer manual: login Petugas Gudang 1, pilih jenis, barang, jumlah, lalu klik Ajukan ke Leader.',
+        'Ganti ke Leader Gudang 1, klik Setujui.',
+        'Ganti ke admin pemilik barang: Admin KOL 1 (KOL, Affiliate, Gift) atau Admin Sampel 1 (Sampel). Klik Setujui.',
+        'Ganti ke Petugas Gudang 1, klik Scan di WMS. Halaman Scan WMS terbuka untuk transfer itu.',
+        'Setelah selesai discan, kembali ke halaman ini. Status dan riwayat scan sudah berubah.'
+      ], result: 'Stok baru berubah setelah semua unit discan. Hasil scan dari WMS tercatat di riwayat, dan surat keterangan tiap transfer bisa diunduh dengan tombol Unduh surat.' },
+      wms: { goal: 'scan out order dan scan transfer', who: ['u3'], steps: [
+        'Login Petugas Gudang 1. Order yang selesai packing dan transfer yang disetujui muncul otomatis.',
+        'Scan out order: scan atau ketik nomor order di label paket lalu tekan Enter, atau klik Simulasi scan out.',
+        'Scan transfer: klik Pilih untuk scan, lalu scan kode SKU barang sampai jumlahnya lengkap.',
+        'Coba juga kode yang salah. Scan ditolak dan stok tidak berubah.'
+      ], result: 'Order menjadi Dikirim dan stok berkurang. Transfer menjadi Selesai dan stok berpindah. Keduanya tercatat di riwayat scan.' },
+      out: { goal: 'melihat riwayat barang keluar', who: ['u3', 'u2', 'u1'], steps: [
+        'Halaman ini terisi otomatis. Tim gudang memilih data Sampel atau KOL.',
+        'Pengeluaran order dan transfer ke stok ditampilkan di tabel yang berbeda.',
+        'Jika masih kosong, jalankan dulu panduan di halaman Order & Fulfillment.'
+      ], result: 'Terlihat jenis, barang, jumlah, penginput, pemroses, dan waktu scan out atau tujuan.' },
+      master: { goal: 'mengatur pengguna dan role', who: ['u4'], steps: [
+        'Login Master 1.',
+        'Ganti role pengguna lewat pilihan di tabel. Role akun yang sedang dipakai tidak bisa diubah.',
+        'Tambah pengguna: isi nama, pilih role, lalu klik Tambah.',
+        'Lihat tabel Hak akses per role untuk mengetahui tugas tiap role.'
+      ], result: 'Pengguna baru muncul di pilihan Simulasi login.' }
+    };
+    const todo = {
+      order: orders.filter((o) => o.canNext).length,
+      req: reqs.filter((x) => x.canLead || x.canKnow || x.canAct).length,
+      transfer: transfers.filter((t) => t.canApprove).length,
+      wms: orders.filter((o) => o.canOut).length + transfers.filter((t) => t.canScan).length
+    };
+    const incoming = isGudang ? transfers.filter((t) => t.canScan && t.req) : [];
+    const asks = [...new Set(incoming.map((t) => t.req))];
+    const pg = (k, parts, roles, next) => ({ name: names[k], tag: TAGS[k][0][0], parts, roles, next, go: () => this.setState({ tab: k, msg: '' }) });
+    const mapCols = [
+      [{ name: 'Operasional', pages: [
+        pg('order', ['Input order baru', 'Order yang sedang berjalan', 'Order yang sudah dikirim'], 'Admin Sampel, Admin KOL, Tim Gudang', 'Scan WMS'),
+        pg('req', ['Minta stok, beberapa produk sekaligus', 'Daftar permintaan dan persetujuan', 'Pengaturan peran Leader Marketing'], 'Admin Sampel, Admin KOL, Leader Marketing, Leader Gudang, Admin Master', 'Transfer Stok'),
+        pg('transfer', ['Info transfer masuk', 'Buat transfer manual', 'Daftar transfer dan surat PDF', 'Hasil scan dari WMS'], 'Tim Gudang, Leader Gudang, Admin Sampel, Admin KOL', 'Scan WMS'),
+        pg('wms', ['Scan out order', 'Scan transfer stok', 'Riwayat scan'], 'Tim Gudang', 'Stok Persediaan, Barang Keluar')
+      ] }],
+      [{ name: 'Monitoring', pages: [
+        pg('stock', ['Pilihan data Sampel atau KOL', 'Stok fisik, dipesan, dan tersedia', 'Peringatan stok menipis'], 'Tim Gudang, Admin Sampel, Admin KOL', 'Permintaan Stok, jika menipis'),
+        pg('out', ['Pilihan data Sampel atau KOL', 'Pengeluaran order', 'Transfer ke stok dan surat PDF'], 'Tim Gudang, Admin Sampel, Admin KOL', '')
+      ] }],
+      [{ name: 'Pengaturan', pages: [
+        pg('master', ['Daftar pengguna dan role', 'Tambah pengguna', 'Hak akses per role'], 'Admin Master', '')
+      ] }, { name: 'Dokumentasi usulan', pages: [
+        pg('flow', ['Order sampai barang keluar', 'Permintaan stok sampai stok bertambah', 'Transfer manual'], 'Semua role', '')
+      ] }]
+    ];
+    const isWork = s.tab !== 'flow' && s.tab !== 'map';
+    const G = GUIDE[s.tab] || GUIDE.order;
+    const g = { goal: G.goal, steps: G.steps, result: G.result, who: G.who.map((id) => d.users.find((u) => u.id === id)).filter(Boolean).map((u) => ({
+      on: u.id === me.id, name: u.name, bg: u.id === me.id ? '#1d4ed8' : '#ffffff', fg: u.id === me.id ? '#ffffff' : '#1d4ed8',
+      pick: () => asUser(u.id)
+    })) };
+    return {
+      outCode: f.out || '', setOut: set('out'), keyOut: (e) => { if (e.key === 'Enter') scanOut(e.target.value); }, scanOut: () => scanOut(f.out || ''),
+      outReady: d.orders.filter((o) => o.step === 2).length,
+      isWms: s.tab === 'wms', notGudang: !isGudang, wmsOrders: orders.filter((o) => o.canOut), wmsMoves: transfers.filter((t) => t.canScan),
+      moveScans: d.scans.filter((x) => see(x.sku) && x.tid.startsWith('TRF-')).map((x) => ({ ...x, item: label(x.sku) })),
+      isWork, isFlow: s.tab === 'flow', isMap: s.tab === 'map', mapCols,
+      seesAll: !scope, grp, grpFull: grp === 'Sampel' ? 'Sampel' : 'KOL, Affiliate, dan Gift',
+      groups: ['Sampel', 'KOL'].map((k) => {
+        const mine = (x) => groupOf(x.sku) === k;
+        const n = s.tab === 'order' ? d.orders.filter((o) => o.step < 3 && mine(o)).length : s.tab === 'stock' ? d.items.filter(mine).length : d.outs.filter(mine).length;
+        return { label: k, n, on: grp === k, pick: () => this.setState({ grp: k, msg: '' }) };
+      }),
+      hasInfo: incoming.length > 0 && !active,
+      info: incoming.length + ' transfer dari permintaan stok siap discan',
+      infoSub: 'Dari ' + asks.join(', ') + '. Sudah disetujui Leader Gudang.',
+      infoAct: s.tab === 'wms' ? 'Scan ' + (incoming[0] || {}).id : 'Buka Scan WMS',
+      infoGo: () => (s.tab === 'wms' ? incoming[0].open() : this.setState({ tab: 'wms', msg: '' })),
+      g, transfers, isTransfer: s.tab === 'transfer', isGudang, tType, tSku, tQty: f.tQty ?? '10',
+      typeOptions: Object.keys(TYPES).map((value) => ({ value, label: TYPES[value] })),
+      setTType: set('tType'), setTSku: set('tSku'), setTQty: set('tQty'),
+      saveTransfer: () => {
+        const t = { type: tType, sku: tSku, qty: Math.floor(Number(f.tQty ?? 10)) };
+        if (!(t.qty > 0)) return this.setState({ msg: 'Jumlah harus lebih dari 0.' });
+        if (problem(t)) return this.setState({ msg: problem(t) });
+        const id = 'TRF-' + (d.seq + 1);
+        this.setState({ f: {} });
+        this.save({ ...d, seq: d.seq + 1, transfers: [{ ...t, id, by: me.name, leader: '', team: '', scanned: 0, state: 'leader', at: now(), req: '' }, ...d.transfers] }, id + ' menunggu persetujuan Leader Gudang.');
+      },
+      scanOpen: !!active, scanTitle: active ? active.id + ' · ' + label(active.sku) : '', scanSku: active ? active.sku : '',
+      scanCount: active ? active.scanned + ' / ' + active.qty : '', code: s.code || '',
+      setCode: (e) => this.setState({ code: e.target.value }),
+      keyCode: (e) => { if (e.key === 'Enter') scan(e.target.value, 1); },
+      scanTyped: () => scan(s.code || '', 1),
+      sim1: () => scan(active.sku, 1),
+      simAll: () => scan(active.sku, active.qty),
+      scans: d.scans.filter((x) => see(x.sku)).map((x) => ({ ...x, item: label(x.sku) })),
+      tag: TAGS[s.tab][0][0], tagBg: TAGS[s.tab][0][1], tagFg: TAGS[s.tab][0][2], tagNote: TAGS[s.tab][1],
+      me: me.id, reqMode: d.reqMode,
+      modeText: d.reqMode === 'approve' ? 'Leader Marketing menyetujui' : 'Leader Marketing mengetahui (tidak menahan proses)',
+      setMode: (e) => this.save({ ...d, reqMode: e.target.value }, 'Aturan berlaku untuk permintaan baru.'), title: names[s.tab], roleInfo: me.role + ': ' + INFO[me.role], msg: s.msg,
+      setMe: (e) => asUser(e.target.value),
+      userOptions: d.users.map((u) => ({ value: u.id, label: u.name + ' (' + u.role + ')' })),
+      menu: Object.keys(names).map((k) => ({ key: k, sep: k === 'flow', todo: todo[k] || 0, on: s.tab === k ? 'page' : 'false', label: names[k], tag: TAGS[k][0][0], tagBg: TAGS[k][0][1], tagFg: TAGS[k][0][2], bg: s.tab === k ? '#1d4ed8' : '#111827', pick: () => this.setState({ tab: k, msg: '' }) })),
+      reset: () => { this.setState({ f: {}, me: 'u2' }); this.save(fresh(), 'Data contoh dikembalikan.'); },
+      isOrder: s.tab === 'order', isStock: s.tab === 'stock', isReq: s.tab === 'req', isOut: s.tab === 'out', isMasterTab: s.tab === 'master',
+      canInput: !!scope, canRequest: !!scope, isMaster, notMaster: !isMaster,
+      skuOptions, fSku, fName: f.name || '', fQty: f.qty ?? '1', rNote: f.rNote || '',
+      setName: set('name'), setSku: set('sku'), setQty: set('qty'), setRNote: set('rNote'),
+      saveOrder: () => {
+        const qty = Math.floor(Number(f.qty ?? 1)), name = (f.name || '').trim();
+        if (!name || !(qty > 0)) return this.setState({ msg: 'Isi nama penerima dan jumlah.' });
+        const free = bySku[fSku].phys - held(fSku);
+        if (qty > free) return this.setState({ msg: 'Stok tersedia hanya ' + free + '. Ajukan tambah stok.' });
+        const id = fSku.slice(0, 3) + '-' + (d.seq + 1);
+        this.setState({ f: {} });
+        this.save({ ...d, seq: d.seq + 1, orders: [{ id, name, sku: fSku, qty, step: 0, by: me.name, proc: '' }, ...d.orders] }, id + ' terkirim ke gudang.');
+      },
+      askLines: ask.map((l, i) => ({
+        no: i + 1, sku: l.sku, qty: l.qty,
+        options: skuOptions.filter((o) => o.value === l.sku || unused.includes(o)),
+        setSku: (e) => setAsk(ask.map((x, n) => (n === i ? { ...x, sku: e.target.value } : x))),
+        setQty: (e) => setAsk(ask.map((x, n) => (n === i ? { ...x, qty: e.target.value } : x))),
+        drop: () => setAsk(ask.filter((x, n) => n !== i))
+      })),
+      canDrop: ask.length > 1, canAdd: unused.length > 0, allAdded: !unused.length,
+      addLine: () => setAsk([...ask, { sku: unused[0].value, qty: '10' }]),
+      askLabel: 'Ajukan ' + ask.length + ' produk',
+      saveReq: () => {
+        const items = ask.map((l) => ({ sku: l.sku, qty: Math.floor(Number(l.qty)) }));
+        if (!items.every((l) => l.qty > 0)) return this.setState({ msg: 'Jumlah permintaan harus lebih dari 0.' });
+        const id = 'REQ-' + (d.seq + 1);
+        this.setState({ f: {} });
+        this.save({ ...d, seq: d.seq + 1, reqs: [{ id, at: now(), items, note: (f.rNote || '').trim() || '-', by: me.name, proc: '', lead: '', mode: d.reqMode, status: d.reqMode === 'approve' ? 'Menunggu Leader Marketing' : 'Menunggu Leader Gudang' }, ...d.reqs] }, id + (d.reqMode === 'approve' ? ' menunggu persetujuan Leader Marketing.' : ' diajukan ke Leader Gudang. Leader Marketing mengetahui.'));
+      },
+      ordersRun: orders.filter((o) => inGrp(o) && o.step < 3), ordersSent: orders.filter((o) => inGrp(o) && o.step === 3), reqs,
+      stock: d.items.filter(inGrp).map((i) => {
+        const h = held(i.sku), free = i.phys - h, low = free <= i.min;
+        return { ...i, held: h, free, state: low ? 'Menipis' : 'Aman', color: low ? '#b91c1c' : '#166534' };
+      }),
+      outOrders: d.outs.filter((o) => inGrp(o) && o.type === 'Kirim order').map((o) => ({ ...o, item: label(o.sku) })),
+      outMoves: d.outs.filter((o) => inGrp(o) && o.type !== 'Kirim order').map((o) => ({ ...o, doc: doc(o.ref), item: label(o.sku) })),
+      users: d.users.map((u) => ({
+        ...u,
+        setRole: (e) => {
+          if (u.id === me.id) return this.setState({ msg: 'Role akun yang sedang dipakai tidak bisa diubah.' });
+          this.save({ ...d, users: d.users.map((x) => (x.id === u.id ? { ...x, role: e.target.value } : x)) });
+        }
+      })),
+      roleOptions: ROLES.map((r) => ({ value: r, label: r })),
+      uName: f.uName || '', uRole: f.uRole || ROLES[0], setUName: set('uName'), setURole: set('uRole'),
+      addUser: () => {
+        const name = (f.uName || '').trim();
+        if (!name) return this.setState({ msg: 'Isi nama pengguna.' });
+        this.setState({ f: {} });
+        this.save({ ...d, seq: d.seq + 1, users: [...d.users, { id: 'u' + (d.seq + 1), name, role: f.uRole || ROLES[0] }] }, name + ' ditambahkan.');
+      }
+    };
+  }
+}
+
+
+/* Surat keterangan transfer, PDF tanpa pustaka luar */
+function pdfTxt(s){return String(s==null?"":s).replace(/[^\x20-\x7E\xA0-\xFF]/g,function(ch){return{"\u2013":"-","\u2014":"-","\u2019":"'","\u2018":"'","\u201C":'"',"\u201D":'"',"\u2026":"..."}[ch]||"?"}).replace(/[\\()]/g,"\\$&")}
+const ukur = document.createElement('canvas').getContext('2d');
+function pdfW(s, sz, b) { ukur.font = (b ? 'bold ' : '') + '100px Helvetica, Arial, "Liberation Sans", sans-serif'; return ukur.measureText(String(s)).width * sz / 100; }
+function pdfWrap(s,max,sz){var out=[],cur="";String(s||"").split(/\s+/).forEach(function(w){var t=cur?cur+" "+w:w;if(pdfW(t,sz)>max&&cur){out.push(cur);cur=w}else cur=t});if(cur)out.push(cur);return out}
+function pdfPage(){var o=[];return{o:o,
+  t:function(x,y,s,sz,b,al){sz=sz||10;if(al==="r")x-=pdfW(s,sz,b);if(al==="c")x-=pdfW(s,sz,b)/2;o.push("BT /"+(b?"F2":"F1")+" "+sz+" Tf "+x.toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfTxt(s)+") Tj ET")},
+  l:function(x1,y1,x2,y2,w){o.push((w||.6)+" w "+x1+" "+y1+" m "+x2+" "+y2+" l S")},
+  r:function(x,y,w,h,g){o.push(g+" g "+x+" "+y+" "+w+" "+h+" re f 0 g")}}}
+function pdfBuild(pages){var obj=[],out="%PDF-1.4\n",off=[],kids=pages.map(function(p,i){return(5+i*2)+" 0 R"});
+  obj[1]="<< /Type /Catalog /Pages 2 0 R >>";obj[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+pages.length+" >>";
+  obj[3]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";obj[4]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  pages.forEach(function(p,i){var n=5+i*2,c=p.o.join("\n");obj[n]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "+(n+1)+" 0 R >>";obj[n+1]="<< /Length "+c.length+" >>\nstream\n"+c+"\nendstream"});
+  for(var i=1;i<obj.length;i++){off[i]=out.length;out+=i+" 0 obj\n"+obj[i]+"\nendobj\n"}
+  var xr=out.length;out+="xref\n0 "+obj.length+"\n0000000000 65535 f \n";for(var j=1;j<obj.length;j++)out+=String(off[j]).padStart(10,"0")+" 00000 n \n";
+  out+="trailer\n<< /Size "+obj.length+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF";
+  var u=new Uint8Array(out.length);for(var k=0;k<out.length;k++)u[k]=out.charCodeAt(k)&255;return u}
+const KOP = { nama: 'NaturaNest Group', unit: 'Gudang Pusat GD-01' };
+function suratPdf(t, item, d) {
+  const P = pdfPage(), L = 40, R = 555, dash = 'Tidak tercatat';
+  const req = d.reqs.find((x) => x.id === t.req);
+  const scans = d.scans.filter((x) => x.tid === t.id && x.n > 0), last = scans[0];
+  const canal = 'Stok ' + item.ch, main = 'Gudang utama';
+  const [from, to] = t.type === 'add' ? [main, canal] : t.type === 'back' ? [canal, main] : ['Barang masuk', main];
+  const status = { leader: 'Menunggu Leader Gudang', team: 'Menunggu Tim Sampel/KOL', scan: 'Disetujui, menunggu scan', done: 'Selesai', no: 'Ditolak' }[t.state];
+  P.t(L, 800, KOP.nama, 16, 1); P.t(L, 785, KOP.unit, 9);
+  P.t(R, 800, 'SURAT KETERANGAN TRANSFER', 14, 1, 'r');
+  P.t(R, 785, 'No. ' + t.id, 10, 1, 'r'); P.t(R, 772, 'Dibuat: ' + (t.at || dash), 9, 0, 'r');
+  P.l(L, 760, R, 760, 1.5); P.l(L, 757, R, 757, .5);
+  let y = 736;
+  const row = (k, v, b) => { P.t(L, y, k, 10); pdfWrap(v, 380, 10).forEach((line) => { P.t(165, y, line, 10, b); y -= 14; }); y -= 2; };
+  row('Status', status, 1);
+  row('Dari', from); row('Ke', to);
+  row('Asal transfer', req ? 'Permintaan stok ' + req.id + ' oleh ' + req.by : 'Dibuat manual oleh Tim Gudang');
+  if (req && req.note && req.note !== '-') row('Keperluan', req.note);
+  y -= 10;
+  const what = t.state === 'done' ? 'telah dipindahkan dan selesai discan' : t.state === 'no' ? 'tidak dipindahkan karena transfer ditolak' : 'akan dipindahkan setelah semua tahap selesai';
+  P.t(L, y, 'Surat ini menerangkan bahwa barang berikut ' + what + ':', 10); y -= 24;
+  P.r(L, y - 6, R - L, 20, .9);
+  P.t(L + 6, y, 'Kode', 9, 1); P.t(130, y, 'Nama barang', 9, 1); P.t(320, y, 'Kanal', 9, 1); P.t(470, y, 'Jumlah', 9, 1, 'r'); P.t(R - 6, y, 'Sudah discan', 9, 1, 'r'); y -= 21;
+  P.t(L + 6, y, t.sku, 10); P.t(130, y, item.name, 10); P.t(320, y, item.ch, 10); P.t(470, y, String(t.qty), 10, 1, 'r'); P.t(R - 6, y, String(t.scanned), 10, 0, 'r'); y -= 10;
+  P.l(L, y, R, y, .8); y -= 28;
+  P.t(L, y, 'Riwayat proses', 11, 1); y -= 18;
+  const step = (k, who, at) => { P.t(L, y, k, 9); P.t(200, y, who, 9); P.t(R, y, at, 9, 0, 'r'); P.l(L, y - 5, R, y - 5, .2); y -= 18; };
+  if (req) { step('Permintaan diajukan', req.by, req.at || dash); step('Leader Marketing', req.lead || 'Belum dilihat', req.lead ? req.leadAt || dash : '-'); }
+  else step('Transfer dibuat', t.by, t.at || dash);
+  step('Persetujuan Leader Gudang', t.leader || 'Belum', t.leader ? t.leaderAt || dash : '-');
+  if (t.team !== 'Tidak perlu') step('Persetujuan Tim Sampel/KOL', t.team || 'Belum', t.team ? t.teamAt || dash : '-');
+  step('Scan barang', last ? last.by + ' (' + t.scanned + ' dari ' + t.qty + ')' : 'Belum', last ? last.time : '-');
+  y -= 26;
+  const plain = (v) => (v || '').replace(' (tolak)', '');
+  const sign = (x, k, who, role) => { P.t(x, y, k, 10); P.l(x, y - 62, x + 145, y - 62, .8); P.t(x, y - 75, who || '(nama jelas)', 10, 1); P.t(x, y - 87, role, 9); };
+  const gudang = [last ? last.by : '', 'Tim Gudang'], tim = [req ? req.by : plain(t.team), 'Tim Sampel/KOL'];
+  const [giver, taker] = t.type === 'add' ? [gudang, tim] : t.type === 'back' ? [tim, gudang] : [['', 'Pengirim barang'], gudang];
+  sign(L, 'Diserahkan oleh,', ...giver);
+  sign(225, 'Mengetahui,', plain(t.leader), 'Leader Gudang');
+  sign(410, 'Diterima oleh,', ...taker);
+  P.t(L, 40, 'Dicetak ' + new Date().toLocaleString('id-ID'), 8); P.t(R, 40, 'Halaman 1 dari 1, ' + t.id, 8, 0, 'r');
+  return pdfBuild([P]);
+}
+let downloads = null;
+if (window.jembatan?.use) window.jembatan.use('downloads').then((x) => { downloads = x; }, () => {});
+async function unduhSurat(t, item, d) {
+  const filename = 'Surat Transfer ' + t.id + '.pdf', data = new Blob([suratPdf(t, item, d)], { type: 'application/pdf' });
+  try {
+    if (downloads) await downloads.save({ filename, data });
+    else if (window.jembatan?.use) return app.setState({ msg: 'Unduhan belum tersedia di tampilan ini. Coba lagi sebentar.' });
+    else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(data); a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+    app.setState({ msg: filename + ' diunduh.' });
+  } catch (e) { app.setState({ msg: 'Surat belum terunduh. Klik Unduh surat lagi dan izinkan unduhannya.' }); }
+}
+
+const root = document.getElementById('app');
+const tpl = document.getElementById('tpl');
+const app = new Component({});
+const get = (scope, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), scope);
+const fill = (text, scope) => text.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, p) => get(scope, p) ?? '');
+function build(node, scope, parent) {
+  if (node.nodeType === 3) return parent.appendChild(document.createTextNode(fill(node.nodeValue, scope)));
+  if (node.nodeType !== 1) return;
+  if (node.tagName === 'TEMPLATE') {
+    const list = node.dataset.for ? get(scope, node.dataset.for) || [] : get(scope, node.dataset.if) ? [null] : [];
+    list.forEach((item) => {
+      const inner = node.dataset.for ? { ...scope, [node.dataset.as]: item } : scope;
+      node.content.childNodes.forEach((c) => build(c, inner, parent));
+    });
+    return;
+  }
+  const el = document.createElementNS(node.namespaceURI, node.localName);
+  let value = null;
+  for (const a of node.attributes) {
+    if (a.name.startsWith('on')) {
+      const fn = get(scope, a.value.replace(/[{}\s]/g, ''));
+      let type = a.name.slice(2);
+      if (type === 'change' && node.localName === 'input') type = 'input';
+      if (typeof fn === 'function') el.addEventListener(type, fn);
+    } else if (a.name === 'value') value = fill(a.value, scope);
+    else el.setAttribute(a.name, fill(a.value, scope));
+  }
+  node.childNodes.forEach((c) => build(c, scope, el));
+  if (value !== null) el.value = value;
+  parent.appendChild(el);
+}
+let open = true, lastTab = null;
+function render() {
+  const fields = () => [...root.querySelectorAll('input, select, button, summary')];
+  const at = fields().indexOf(document.activeElement);
+  let caret = null;
+  try { caret = document.activeElement.selectionStart; } catch (e) {}
+  const details = root.querySelector('details');
+  if (details) open = details.open;
+  const frag = document.createDocumentFragment();
+  const vals = app.renderVals();
+  tpl.content.childNodes.forEach((c) => build(c, vals, frag));
+  frag.querySelectorAll('table').forEach((t) => {
+    const heads = [...t.tHead.rows[0].cells].map((c) => c.textContent);
+    for (const row of t.tBodies[0].rows) [...row.cells].forEach((c, i) => { c.dataset.l = heads[i]; });
+  });
+  const lefts = [...root.querySelectorAll('.scroll')].map((e) => e.scrollLeft);
+  const d = frag.querySelector('details');
+  if (d) d.open = open;
+  const y = window.scrollY;
+  root.replaceChildren(frag);
+  if (lastTab === app.state.tab) root.querySelectorAll('.scroll').forEach((e, i) => { e.scrollLeft = lefts[i] || 0; });
+  else root.querySelector('[aria-current=page]').scrollIntoView({ block: 'nearest', inline: 'center' });
+  lastTab = app.state.tab;
+  window.scrollTo(0, y);
+  const next = fields()[at];
+  if (next) {
+    next.focus({ preventScroll: true });
+    try { if (caret !== null) next.setSelectionRange(caret, caret); } catch (e) {}
+  }
+}
+const hot = window.jembatan?.hot;
+function start(saved) {
+  Object.assign(app.state, saved);
+  hot?.snapshot?.(() => { const { me, tab, grp, f, scanId, code } = app.state; return { me, tab, grp, f, scanId, code }; });
+  render();
+}
+if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+</script>
+</body>
+</html>

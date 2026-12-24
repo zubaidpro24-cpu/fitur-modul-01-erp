@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rangkuman sistem 241226</title>
+<meta name="claude:search" content="Mockup ERP gudang yang menyatukan empat sistem dalam satu halaman: barang datang, order, monitoring gudang, serta sampel dan KOL. Pengguna berpindah sistem lewat tab bernomor S1 sampai S4, mencari halaman lewat kodenya, mencoba alur dengan data contoh, dan membaca panduan. Tampilan putih dengan bilah hitam dan satu warna penanda untuk tiap sistem.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#101418;--mut:#596069;--line:#dedfdc;--fill:#f5f5f2;--k1:#13743a;--k2:#bf4410;--k3:#0b6478;--k4:#1238d6;--kon:#fff;--kuning:#ffd84a;--bilah:#101418}
+:root[data-gelap]{color-scheme:dark;--bg:#101418;--ink:#edf0f2;--mut:#a4adb6;--line:#303840;--fill:#191f25;--k1:#5fd08b;--k2:#f08a57;--k3:#6bc9de;--k4:#93aaff;--kon:#101418;--bilah:#0a0d10}
+[data-k=s1]{--k:var(--k1)}[data-k=s2]{--k:var(--k2)}[data-k=s3]{--k:var(--k3)}[data-k=s4]{--k:var(--k4)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;font-weight:800}
+h3{font-size:18px;line-height:1.3;font-weight:700}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--kuning);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.kode{display:inline-block;flex:none;background:var(--k);color:var(--kon);font-weight:800;border-radius:5px;padding:1px 7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* bilah sistem */
+#bilah{flex:none;display:flex;align-items:center;gap:6px;background:var(--bilah);color:#fff;padding:8px 12px}
+#bilah button{border:0;background:none;color:#fff;min-height:44px;padding:0 13px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:8px;flex:none}
+#bilah button:hover{background:#ffffff22}
+#tab{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;padding:3px}
+#tab .kode{font-size:14px}
+#tab button[aria-current]{background:#fff;color:#101418}
+#tab button:not([data-k])[aria-current]{background:var(--kuning)}
+#bilah :focus-visible{box-shadow:none;outline-offset:-2px}
+
+/* pita penanda */
+#pita{flex:none;display:flex;align-items:center;gap:10px 14px;background:var(--k);color:var(--kon);padding:6px 16px}
+#pita strong{font-size:22px;font-weight:800;line-height:1}
+#pita .nama{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pita label{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;font-weight:600;flex:0 1 auto}
+#pita select{height:44px;border:0;border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font-weight:600;width:300px;max-width:100%;font-size:16px}
+#pita button{height:44px;border:1.5px solid currentColor;border-radius:8px;background:none;font-weight:700;padding:0 14px;white-space:nowrap;flex:none}
+#pita button:hover,#pita button[aria-expanded=true]{background:var(--bg);color:var(--ink)}
+
+#isi{flex:1;min-height:0;position:relative}
+#isi>section{position:absolute;inset:0;overflow-y:auto}
+#isi>section:focus-visible{outline:0;box-shadow:none}
+#isi iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+#isi iframe.sembunyi{visibility:hidden}
+.muat{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:var(--bg)}
+
+/* halaman awal dan panduan */
+.lebar{max-width:1240px;margin:0 auto;padding:clamp(24px,3.5vw,44px) clamp(16px,3vw,36px) 56px;display:grid;gap:clamp(28px,4vw,48px)}
+.buka{display:grid;gap:12px}.buka p{color:var(--mut);max-width:66ch}
+.peta{display:grid;grid-template-columns:minmax(0,1.05fr) 34px minmax(0,1fr) 34px minmax(0,1.35fr);grid-template-rows:auto auto;align-items:stretch}
+.blok{background:var(--k);color:var(--kon);border:0;border-radius:12px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:4px;line-height:1.4;font-size:15px}
+.blok b{font-size:34px;font-weight:800;line-height:1}
+.blok strong{font-size:19px;line-height:1.2;margin-top:6px}
+.blok em{font-style:normal;font-weight:700;margin-top:auto;padding-top:14px;text-decoration:underline;text-underline-offset:4px}
+.blok:hover{background:color-mix(in oklab,var(--k),var(--ink) 18%)}
+.stok{border:2px solid var(--ink);border-radius:12px;padding:18px;display:grid;align-content:center;text-align:center;gap:4px;background:var(--fill)}
+.stok strong{font-size:22px;line-height:1.15}
+.pan{align-self:center;height:3px;background:var(--ink);position:relative}
+.pan::after{content:"";position:absolute;right:1px;top:-4.5px;width:9px;height:9px;border:solid var(--ink);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.dua{display:grid;gap:12px}
+.pantau{grid-column:1/-1;margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 18px;align-items:center}
+.pantau strong{margin:0}.pantau span{grid-column:2}.pantau b{grid-row:1/3}.pantau em{grid-column:3;grid-row:1/3;margin:0;padding:0}
+.kepala{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.kepala label{font-weight:600;font-size:14px;display:grid;gap:4px;flex:0 1 340px}
+.kepala input{height:46px;border:1px solid light-dark(#8b909b,#5d6573);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px;font-weight:400;width:100%}
+.daftar{display:grid;gap:26px}
+.grup h3{display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--k);padding-bottom:8px}
+.grup ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));column-gap:20px}
+.grup li button{width:100%;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;display:flex;gap:10px;align-items:center;padding:6px 4px;line-height:1.3}
+.grup li button:hover{background:var(--fill)}
+.grup li b{color:var(--k);font-variant-numeric:tabular-nums;flex:none;font-size:14px}
+.kecil{font-size:14px;color:var(--mut)}
+.langkah{padding-left:22px;display:grid;gap:8px}.langkah li::marker{font-weight:800;color:var(--k,var(--ink))}
+.tanda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 32px;margin-top:18px}
+.tanda>div{border-top:2px solid var(--ink);padding-top:12px;display:grid;gap:8px;align-content:start}
+.coba{display:grid;gap:12px;margin-top:18px}
+details{border:1px solid var(--line);border-radius:12px;overflow:clip}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;display:flex;gap:12px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-right:4px}
+details[open] summary::after{transform:rotate(225deg)}
+summary:hover{background:var(--fill)}
+details>div{padding:4px 16px 18px;display:grid;gap:14px;max-width:80ch}
+.utama{justify-self:start;min-height:46px;border:0;border-radius:8px;background:var(--k,var(--ink));color:var(--kon);font-weight:700;padding:0 18px}
+.utama:hover{background:color-mix(in oklab,var(--k,var(--ink)),var(--ink) 25%)}
+.ingat{background:var(--kuning);color:#101418;border-radius:12px;padding:22px clamp(16px,2.5vw,28px)}
+.ingat ul{padding-left:20px;display:grid;gap:8px;margin-top:12px}
+
+/* laci panduan */
+#laci{position:absolute;inset:0 0 0 auto;width:min(420px,100%);background:var(--bg);border-left:4px solid var(--k);overflow-y:auto;padding:20px;display:grid;gap:22px;align-content:start;z-index:3;box-shadow:-10px 0 30px #0003}
+#laci .atas{display:flex;justify-content:space-between;gap:12px;align-items:start}
+#laci .atas button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:600;padding:0 14px;flex:none}
+#laci section{display:grid;gap:8px}
+#laci .sini{background:var(--fill);border-radius:10px;padding:14px}
+#laci .grup ul{grid-template-columns:minmax(0,1fr)}
+#laci li button[aria-current]{background:var(--fill);font-weight:700}
+#pesan{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 18px;font-weight:600;max-width:min(520px,92vw);z-index:9}
+#pesan:empty{display:none}
+
+@media(max-width:860px){
+.peta{grid-template-columns:minmax(0,1fr)}
+.pan{width:3px;height:26px;justify-self:center}.pan::after{right:-4.5px;top:auto;bottom:1px;transform:rotate(135deg)}
+.stok{padding:14px}
+.pantau{grid-template-columns:auto minmax(0,1fr)}.pantau em{grid-column:2;grid-row:auto;padding-top:8px}
+#pita{padding:6px 12px;gap:8px}#pita .nama,#pita label span{display:none}#pita label{flex:1;margin:0}#pita select{width:100%}
+}
+@media(max-width:480px){#bilah{padding:6px 8px}#tema{font-size:14px!important;padding:0 9px!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="bilah">
+<nav id="tab" aria-label="Pilih sistem"></nav>
+<button id="tema">Gelap</button>
+</header>
+<div id="pita" hidden>
+<strong id="p-kode"></strong><span class="nama" id="p-nama"></span>
+<label><span>Halaman</span><select id="p-hal" aria-label="Pindah halaman di sistem ini"></select></label>
+<button id="p-panduan" aria-expanded="false" aria-controls="laci">Panduan</button>
+</div>
+<main id="isi">
+<section id="beranda">
+<div class="lebar">
+<div class="buka"><h1>Rangkuman sistem 241226</h1>
+<p>Empat sistem gudang dalam satu mockup. Tekan satu blok untuk membukanya. Nomor dan warna S1 sampai S4 selalu tampil di bagian atas, jadi Anda tahu sedang berada di sistem mana.</p></div>
+<div class="peta" id="peta"></div>
+<div>
+<div class="kepala"><h2>Semua halaman</h2><label>Cari halaman atau kode<input id="cari" type="search" placeholder="Contoh: retur, S2-14, scan" autocomplete="off"></label></div>
+<div class="daftar" id="daftar"></div>
+</div>
+</div>
+</section>
+<section id="panduan" hidden>
+<div class="lebar">
+<div class="buka"><h1>Panduan memakai rangkuman</h1><p>Mulai dari lima langkah ini. Panduan rinci tiap sistem ada di tombol Panduan pada pita warna saat sistemnya terbuka.</p></div>
+<div>
+<h2>Cara memakai</h2>
+<ol class="langkah" style="margin-top:14px;max-width:75ch">
+<li>Pilih sistem lewat tab S1 sampai S4 di bilah hitam, atau lewat peta di Beranda.</li>
+<li>Pindah halaman lewat menu asli sistem itu, atau lewat pilihan <b>Halaman</b> di pita warna.</li>
+<li>Ganti peran di <b>Masuk sebagai</b> (S1, S2) atau <b>Simulasi login sebagai</b> (S4). Tombol yang muncul mengikuti peran.</li>
+<li>Buka halaman flowchart di tiap sistem kalau ingin melihat seluruh alurnya dulu, atau peta halaman untuk melihat susunan menunya.</li>
+<li>Coba alurnya dengan data contoh. Kalau ingin mengulang dari awal, pakai tombol reset milik sistem itu.</li>
+</ol>
+</div>
+<div>
+<h2>Arti penanda</h2>
+<div class="tanda">
+<div><h3>Kode sistem</h3><p><span class="kode" data-k="s1">S1</span> <span class="kode" data-k="s2">S2</span> <span class="kode" data-k="s3">S3</span> <span class="kode" data-k="s4">S4</span></p><p>Satu nomor dan satu warna untuk tiap artifact asal.</p></div>
+<div><h3>Kode halaman</h3><p><span class="kode" data-k="s2">S2-14</span></p><p>Sistem kedua, halaman ke-14. Pakai kode ini saat memberi masukan supaya semua orang membuka halaman yang sama.</p></div>
+<div><h3>Label di dalam sistem</h3><p>Baru, Ubah, Tetap, Ditambah, dan Usulan adalah label dari artifact asli. Artinya dibandingkan dengan ERP yang dipakai sekarang.</p></div>
+</div>
+</div>
+<div>
+<h2>Alur yang bisa dicoba</h2>
+<div class="coba" id="coba"></div>
+</div>
+<div class="ingat">
+<h2>Yang perlu diketahui</h2>
+<ul>
+<li>Keempat sistem belum saling terhubung. Barang yang diterima di S1 tidak menambah stok di S2, S3, atau S4, karena tiap sistem memakai data contohnya sendiri.</li>
+<li>Perubahan data tersimpan di browser yang Anda pakai. Orang lain atau perangkat lain tidak melihatnya.</li>
+<li>S3 berjalan sebagai simulasi dan belum tersambung ke ERP.</li>
+<li>Keempat artifact asli tetap ada dan tidak diubah. Perubahan yang dibuat di artifact asli setelah rangkuman ini tidak otomatis ikut masuk.</li>
+</ul>
+</div>
+</div>
+</section>
+<aside id="laci" aria-label="Panduan sistem" hidden></aside>
+</main>
+<div id="pesan" role="status"></div>
+<script src="js/isi.js"></script>
+<script src="js/kerangka.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* Tampilan bersama untuk keempat sistem: satu huruf, satu warna dasar, satu bentuk tombol.
+   Warna aksen tiap sistem sama dengan warna penandanya di kerangka. */
+:root[data-sistem]{--f:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-sistem] body{font-family:var(--f)}
+:root[data-sistem] :is(button,input,select){font-family:inherit}
+
+/* S1 Barang Datang */
+:root[data-sistem=s1]{--bg:#f5f5f2;--panel:#fff;--panel2:#fff;--ink:#101418;--mut:#596069;--line:#dedfdc;--edge:#b9bdbf;--acc:#13743a;--accink:#fff;--accbg:#e3f3e8;color-scheme:light}
+:root[data-sistem=s1][data-theme=dark]{--bg:#101418;--panel:#191f25;--panel2:#12171c;--ink:#edf0f2;--mut:#a4adb6;--line:#303840;--edge:#59636d;--acc:#5fd08b;--accink:#0b1a11;--accbg:#183425;color-scheme:dark}
+[data-sistem=s1] body{font-size:15px}
+[data-sistem=s1] :is(.btn,.brand,.brand .logo,.chip,.ib,.ava,input,select,textarea,.cell,.pl,.note,.alertbox,.demo,.po-btn,.steps .no){border-radius:8px!important}
+[data-sistem=s1] :is(.card,.tile,.dlg,.phone){border-radius:12px!important}
+[data-sistem=s1] .phone{overflow:hidden}
+[data-sistem=s1] :is(.badge,.tg,.nitem .c){border-radius:5px!important}
+[data-sistem=s1] .seg{border-radius:9px!important;overflow:hidden;max-width:100%;overflow-x:auto}
+[data-sistem=s1] :is(.btn,.btn.pri,.btn.bad,.btn.sm,.card.pop,.dlg,.phone){box-shadow:none}
+[data-sistem=s1] :is(.btn,.seg button,.badge){text-transform:none;letter-spacing:0}
+[data-sistem=s1] .btn{font-size:14px;min-height:42px}[data-sistem=s1] .btn.sm{font-size:13px;min-height:34px;padding:5px 11px}
+[data-sistem=s1] .btn:hover:not(:disabled){border-color:var(--ink)}
+[data-sistem=s1] .btn.pri:hover:not(:disabled){background:color-mix(in oklab,var(--acc),var(--ink) 22%)}
+[data-sistem=s1] .seg button{font-size:14px;min-height:42px;white-space:nowrap}
+[data-sistem=s1] :is(.badge,.tg){font-size:12px;padding:2px 8px}[data-sistem=s1] .tg{font-size:11px;padding:2px 6px}
+[data-sistem=s1] :is(.hint,.demo,label.f,.rolebox){font-size:13px}
+[data-sistem=s1] .phead{border-left:0;padding-left:0}[data-sistem=s1] .phead h1{font-size:30px;line-height:1.1}[data-sistem=s1] .phead p{margin-top:6px}
+[data-sistem=s1] .card>h2{font-size:17px}
+[data-sistem=s1] th{background:none;color:var(--mut);font-size:13px;border-bottom:2px solid var(--ink)}
+[data-sistem=s1] tbody tr:hover td{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+[data-sistem=s1] .tile{padding:14px 16px}[data-sistem=s1] .tile .v{font-size:28px}
+[data-sistem=s1] .topbar{background:var(--panel)}
+[data-sistem=s1] main{max-width:1240px}
+[data-sistem=s1] .brand{border-color:var(--line)}[data-sistem=s1] .grp{letter-spacing:0;font-size:13px}
+[data-sistem=s1] .nitem{border-left:0;margin:1px 8px;width:calc(100% - 16px);border-radius:8px!important;padding:9px 10px;opacity:1}
+[data-sistem=s1] .nitem.on{color:var(--acc);font-weight:700}[data-sistem=s1] .ngrp{padding-left:18px}
+@media(max-width:600px){[data-sistem=s1] :is(input,select,textarea){font-size:16px}}
+
+/* S2 Order */
+:root[data-sistem=s2]{--bg:#f5f5f2;--ink:#101418;--mut:#596069;--line:#dedfdc;--rail:#101418}
+:root[data-sistem=s2][data-theme=dark]{--bg:#101418;--card:#191f25;--ink:#edf0f2;--mut:#a4adb6;--line:#303840;--rail:#0a0d10}
+[data-sistem=s2] .title h2{font-weight:700}
+
+/* S3 Monitoring gudang */
+:root[data-sistem=s3]{--bg:#f5f5f2;--ink:#101418;--mute:#596069;--line:#dedfdc;--acc:#0b6478;--soft:#e0f0f4;color-scheme:light}
+:root[data-sistem=s3][data-theme=dark]{--bg:#101418;--card:#191f25;--ink:#edf0f2;--mute:#a4adb6;--line:#303840;--acc:#6bc9de;--acc-ink:#06181d;--soft:#16333c;color-scheme:dark}
+[data-sistem=s3] h1{font-size:30px;line-height:1.1}[data-sistem=s3] .sub{margin-top:6px}
+[data-sistem=s3] :is(.kpi,.panel,.box,details,dialog){border-radius:12px}
+[data-sistem=s3] :is(.btn,.chip,input,select,textarea){border-radius:8px}
+[data-sistem=s3] small,[data-sistem=s3] .bar label,[data-sistem=s3] .pill{font-size:13px}
+[data-sistem=s3] .btn:hover{background:var(--soft)}
+
+/* S4 Sampel dan KOL */
+[data-sistem=s4] nav{background:light-dark(#fff,#191f25);color:var(--ink);border-right:1px solid var(--line)}
+:root[data-sistem=s4]{--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#edf0f2);--soft:light-dark(#596069,#a4adb6);--line:light-dark(#dedfdc,#303840);--fill:light-dark(#f5f5f2,#191f25)}
+[data-sistem=s4] nav button{color:var(--ink)}
+[data-sistem=s4] nav button:hover{background:var(--fill)}
+[data-sistem=s4] nav button[aria-current=page]{background:light-dark(#e6ebff,#22305f);color:light-dark(#1238d6,#c3d0ff)}
+[data-sistem=s4] nav .reset{border-color:light-dark(#8b909b,#5d6573)}
+[data-sistem=s4] nav :is(.todo,[aria-current=page] .todo){background:light-dark(#1238d6,#8ea6ff);color:light-dark(#fff,#101418);box-shadow:0 0 0 2px light-dark(#fff,#191f25)}
+[data-sistem=s4] h1{font-size:30px;font-weight:700;letter-spacing:-.01em}
+[data-sistem=s4] :is(.go,.alt,.who button,input,select){border-radius:8px}
+[data-sistem=s4] .form{border-radius:12px}
+@media(max-width:860px){[data-sistem=s4] nav{border-right:0;border-bottom:1px solid var(--line)}}
+[data-sistem=s1][data-theme=light] .tg.u{color:#fff}
+[data-sistem=s4] .sep{color:var(--soft)}
+[data-sistem=s4] .fc text{font-family:var(--f)}
