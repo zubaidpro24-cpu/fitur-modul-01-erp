@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Prototipe ERP untuk modul order yang bisa diklik dengan data contoh. Tata letaknya mengikuti ERP dengan menu samping per modul. Pengguna memilih peran, membuat order CRM, reseller, mitra, atau retail, lalu memprosesnya sampai scan out, lengkap dengan stok, dokumen, laporan, dan panduan di setiap halaman, termasuk flowchart alur dan peta halaman. Mockup sistem manajemen order dan gudang.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <script src="../js/jembatan.js"></script>
+<script src="../js/gerak.js"></script>
 <style>
 :root{color-scheme:light;--bg:#f4f4f2;--card:#fff;--ink:#17202a;--mut:#5b636d;--line:#dcdedf;--ac:#bf4410;--ac2:#9f370b;--on:#fff;--soft:#fdeee6;--rail:#17212c;--railink:#b9c3ce;--info:#1c56a8;--infobg:#e5effb;--warn:#805200;--warnbg:#fdf0cf;--bad:#a82424;--badbg:#fbe4e2;--good:#1b6a34;--goodbg:#def2e3;--neu:#edeeee}
 :root[data-theme=dark]{color-scheme:dark;--bg:#14181d;--card:#1d232a;--ink:#eceff2;--mut:#a3adb8;--line:#343c46;--ac:#f08a57;--ac2:#f7a47a;--on:#26110a;--soft:#3b271e;--rail:#0d1115;--railink:#a3adb8;--info:#93c0f7;--infobg:#1d3350;--warn:#f0c46a;--warnbg:#3f3419;--bad:#f59f98;--badbg:#47211f;--good:#8fd39c;--goodbg:#1c3a25;--neu:#2c343d}
@@ -14,7 +15,6 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 h1{font-size:15px;margin:0;font-weight:600}h2{font-size:18px;line-height:1.3;margin:0 0 10px}h3{font-size:15px;margin:24px 0 8px}
 p{margin:0 0 10px}small{font-size:13px}
-/* tombol: oranye penuh = langkah berikutnya, garis oranye = tambahan, garis abu = biasa */
 button,select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;max-width:100%}
 select,input,textarea{padding:8px 10px;min-height:42px;border-color:color-mix(in srgb,var(--mut) 55%,var(--line))}
 input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--ac)}
@@ -33,7 +33,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--info);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sb{justify-content:space-between}
 .mut{color:var(--mut)}
-/* kerangka */
 .app{display:grid;grid-template-columns:86px 232px minmax(0,1fr);min-height:100vh}
 #rail{background:var(--rail);display:flex;flex-direction:column;gap:6px;padding:12px 6px;position:sticky;top:0;height:100vh}
 #rail button{display:grid;justify-items:center;gap:3px;padding:9px 2px;border-color:transparent;background:none;font-size:13px;color:var(--railink)}
@@ -53,7 +52,6 @@ header button,header select{font-size:14px;padding-inline:10px}header{font-size:
 main{max-width:1240px;margin:0 auto;padding:22px 24px 48px}
 .title{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:end;margin:0 0 16px}
 .title h2{font-size:30px;line-height:1.1;letter-spacing:-.01em;margin:0}.title p{margin:6px 0 0;color:var(--mut)}
-/* panduan */
 .guide{background:var(--infobg);border-radius:12px;margin-bottom:18px}
 .guide>summary{cursor:pointer;padding:11px 16px;font-weight:700;color:var(--info);list-style-position:inside}
 .guide>div{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:6px 32px;padding:2px 16px 16px}
@@ -61,7 +59,6 @@ main{max-width:1240px;margin:0 auto;padding:22px 24px 48px}
 .guide .who{grid-column:1/-1;margin:4px 0 0}
 .guide details{grid-column:1/-1;margin-top:6px}.guide details summary{cursor:pointer;font-weight:600;padding:6px 0}
 .guide dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px 28px;margin:6px 0 0}.guide dd{margin:3px 0 0}
-/* isi */
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
 .kpi{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-weight:400}
@@ -91,7 +88,6 @@ td .lk[data-who]{min-width:112px}td .lk[data-open]{min-width:92px}td.n{white-spa
 .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px;margin-bottom:6px}
 .pick button{text-align:left;padding:12px 14px;display:grid;align-content:start;gap:2px}.pick b{font-size:16px}.pick small{color:var(--mut);font-weight:400}
 .sum{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.sum>p{flex:1 1 280px;margin:0;color:var(--mut)}.sum b{font-size:20px}
-/* panel detail */
 dialog{border:0;background:var(--card);color:var(--ink);width:min(760px,100vw);max-width:none;height:100vh;height:100dvh;max-height:none;margin:0 0 0 auto;padding:0 24px 32px}
 dialog::backdrop{background:rgba(10,15,20,.55)}
 .dh{position:sticky;top:0;z-index:2;background:var(--card);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:14px 0;margin-bottom:12px;border-bottom:1px solid var(--line)}.dh h2{margin:0;font-size:21px}
@@ -117,7 +113,6 @@ ol.steps{margin:10px 0 0;padding-left:20px}ol.steps li{margin-bottom:6px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 20px;display:none;max-width:90vw;z-index:9;font-weight:600}
 @container (max-width:540px){.stack thead{display:none}.stack tbody{display:block}.stack{display:block}.stack tbody tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px 24px;padding:12px 0;border-bottom:1px solid var(--line)}.stack tbody tr:last-child{border:0}.stack td{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:center;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px}.stack td>*{justify-self:start;grid-column:2}}
 @container (max-width:800px){.stack.wide thead{display:none}.stack.wide tbody{display:block}.stack.wide{display:block}.stack.wide tbody tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px 24px;padding:12px 0;border-bottom:1px solid var(--line)}.stack.wide tbody tr:last-child{border:0}.stack.wide td{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:center;border:0;padding:4px 0}.stack.wide td::before{content:attr(data-l);color:var(--mut);font-size:13px}.stack.wide td>*{justify-self:start;grid-column:2}}
-/* flowchart dan peta halaman */
 .fc{position:relative;width:876px;height:1364px;margin:0 auto}.fc svg{position:absolute;inset:0;width:880px;height:1364px;overflow:visible}
 .fc path{fill:none;stroke:var(--mut);stroke-width:2}.fc path.dim{opacity:.15}.fc marker path{fill:var(--mut);stroke:none}
 .fc polygon{fill:var(--warnbg);stroke:var(--warn);stroke-width:1.5}
@@ -156,7 +151,7 @@ input,select,textarea{font-size:16px}
 <div style="min-width:0">
 <header>
   <div><h1><span id="crumb"></span><span class="tag">Data contoh</span></h1></div>
-  <div class="row"><label for="role">Masuk sebagai</label><select id="role"></select><button id="gbtn">Panduan</button><button id="theme">Terang / gelap</button><button id="reset">Ulang data</button></div>
+  <div class="row"><label for="role">Masuk sebagai</label><select id="role"></select><button id="gbtn">Panduan</button><button id="theme">Ganti tema</button><button id="reset">Kembalikan data contoh</button></div>
 </header>
 <main id="view"></main>
 </div>
@@ -201,11 +196,11 @@ const bal=sku=>S.ledger.filter(l=>l.sku===sku).reduce((a,l)=>({f:a.f+l.fisik,p:a
 const who=r=>ROLES[r||S.role][0];
 function log(o,status,note,r){o.hist.push({t:now(),ts:Date.now(),from:o.status||'-',to:status,by:who(r),note:note||''});o.status=status;}
 function doc(o,jenis,pre){if(S.docs.some(d=>d.order===o.no&&d.jenis===jenis))return;S.docs.push({no:pre+'-'+String(++S.docSeq).padStart(4,'0'),jenis,order:o.no,t:now()});}
-/* lampiran bisa lebih dari satu per order, misalnya bukti transfer cicilan */
+
 function lampir(o,jenis,pre,x){const d={no:pre+'-'+String(++S.docSeq).padStart(4,'0'),jenis,order:o.no,t:now(),...x};S.docs.push(d);return d.no}
 const total=o=>o.items.reduce((a,i)=>a+i.qty*i.harga,0)+o.ongkir;
 function stock(o,f,p,ref,r){for(const i of o.items)S.ledger.push({t:now(),sku:i.sku,fisik:f*i.qty,pesan:p*i.qty,ref,by:who(r)});}
-/* data dummy: order di berbagai tahap dan status tagihan */
+
 function dummy(){
   const role0=S.role,n=S.buyers;
   const act=(o,l,v)=>{const a=actions(o).find(x=>l?x.l.startsWith(l):x.c==='p');if(!a)return false;S.role=a.roles[0];a.fn(v?.note||'',{...Object.fromEntries((a.fields||[]).map(f=>[f[0],f[2]])),...v});S.role=role0;return true};
@@ -215,7 +210,7 @@ function dummy(){
   const mk=(ch,buyer,bayar,items,st,x={})=>{const dr=ch==='dropship';
     const o=create({ch,buyer,bayar,items:items.map(([sku,qty])=>({sku,qty})),ongkir:ch==='retail'&&!x.kirim?0:ch==='mitra'?150000:15000,penerima:dr?'Penerima Contoh '+(S.seq+1):undefined,alamat:dr?'Jl. Contoh Penerima No. '+(S.seq+1)+', Semarang':undefined,...x},'cs');
     if(st)to(o,st);return o};
-  /* CRM */
+  
   mk('wa','CRM-002','transfer',[['SUN-05',2]],'Menunggu Validasi');
   mundur(mk('wa','CRM-003','transfer',[['FCW-06',3],['TNR-04',1]],'Siap Diambil'),1);
   mundur(mk('wa','CRM-004','transfer',[['SRM-01',1]],'Dikirim'),2);
@@ -223,22 +218,22 @@ function dummy(){
   mundur(mk('wa','CRM-003','cod',[['SUN-05',1]],'Dikirim'),2);
   const c=mk('wa','CRM-004','cod',[['TNR-04',2]],'Selesai');act(c,'Catat setoran');mundur(c,8);
   mk('wa','CRM-002','cod',[['KRM-03',20]]);
-  /* Retail */
+  
   mundur(mk('retail','RTL-000','tunai',[['FCW-06',2]],'Selesai'),1);
   mk('retail','RTL-000','tunai',[['SBN-02',1],['SUN-05',1]]);
   mk('retail','CRM-003','transfer',[['SRM-01',1]],'Menunggu Validasi',{kirim:true});
   mk('retail','CRM-004','cod',[['TNR-04',3]],'Siap Dikemas',{kirim:true});
-  /* Reseller */
+  
   mk('reseller','RSL-002','deposit',[['SBN-02',12],['FCW-06',12]],'Siap Scan');
   mk('reseller','RSL-003','transfer',[['SUN-05',10]]);
   mundur(mk('reseller','RSL-001','transfer',[['SRM-01',10]],'Selesai'),10);
-  /* Dropship */
+  
   mk('dropship','DRS-002','tempo',[['SUN-05',1]],null,{tempo:7});
   mundur(mk('dropship','DRS-003','tempo',[['SRM-01',3]],'Selesai',{tempo:30}),5);
   mundur(mk('dropship','DRS-002','tempo',[['SBN-02',5]],'Selesai',{tempo:7}),12);
   const d2=mk('dropship','DRS-001','tempo',[['TNR-04',4]],'Selesai');mundur(d2,18);act(d2,'Buat tagihan');act(d2,'Catat pembayaran');
   const d3=mk('dropship','DRS-003','tempo',[['FCW-06',6]],'Selesai');mundur(d3,25);act(d3,'Buat tagihan');act(d3,'Catat pembayaran');act(d3,'Validasi pembayaran');
-  /* PO Mitra / Agen */
+  
   mk('mitra','AGN-002','termin',[['SBN-02',60],['SUN-05',24]],null,{tempo:30});
   mk('mitra','AGN-003','transfer',[['SRM-01',30]],'Review Finance');
   mk('mitra','AGN-001','rekon',[['FCW-06',40]],'Menunggu Persetujuan');
@@ -249,7 +244,7 @@ function dummy(){
   const m=mk('mitra','AGN-001','termin',[['SRM-01',20],['TNR-04',30]],'Selesai');mundur(m,24);act(m,'Buat tagihan');act(m,'Catat pembayaran',{jumlah:'1000000'});act(m,'Validasi pembayaran');
   mundur(mk('mitra','AGN-002','rekon',[['SBN-02',40],['FCW-06',30]],'Selesai'),15);
   const k=mk('mitra','AGN-003','rekon',[['SRM-01',24],['SUN-05',24]],'Selesai');mundur(k,30);act(k,'Catat barang terjual',{q0:'10',q1:'8'});
-  /* retur dan batal */
+  
   const rt=mk('wa','CRM-004','transfer',[['SUN-05',1]],'Selesai');act(rt,'Catat retur',{note:'Contoh: kemasan penyok'});mundur(rt,7);
   act(mk('reseller','RSL-003','transfer',[['SBN-02',24]]),'Batalkan',{note:'Contoh: pembeli membatalkan'});
   receive('KRM-03',5,'PT Supplier Contoh',60000);
@@ -277,7 +272,7 @@ function create(d,r){
   else log(o,'Belum Dibayar','Menunggu bukti transfer',r);
   return o;
 }
-/* tagihan: dropship (tempo), mitra termin, mitra konsinyasi */
+
 const DAY=864e5,today=()=>Date.now()+(S.offset||0)*DAY,tgl=t=>new Date(t).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
 const TEMPO=['tempo','termin','rekon'];
 const isPiutang=o=>TEMPO.includes(o.bayar)&&!['Dibatalkan','Diretur'].includes(o.status);
@@ -295,17 +290,17 @@ function tagihSt(o){
 const payBadge=o=>badge(o.lunas?'Lunas':o.bayar==='cod'?'COD':TEMPO.includes(o.bayar)?tagihSt(o):'Belum Bayar');
 const METODE={transfer:'Transfer',cod:'COD',tunai:'Tunai / QRIS',deposit:'Deposit',tempo:'Tagih saat jatuh tempo',termin:'Termin',rekon:'Konsinyasi'};
 const bayarTeks=o=>o.bayar==='termin'?'Termin '+o.tempo+' hari'+(o.due?', jatuh tempo '+tgl(o.due):''):METODE[o.bayar];
-/* invoice PO mitra terbit saat PO disetujui, sebelum gudang memproses */
+
 function terbitInvoice(o){if(o.bayar==='termin'&&!o.due)o.due=today()+o.tempo*DAY;doc(o,'Invoice','INV');return S.docs.find(d=>d.order===o.no&&d.jenis==='Invoice').no}
-/* aksi per status: [label, peran yang boleh, fungsi, gaya] */
+
 function actions(o){
   const a=[],add=(l,roles,fn,c,ex)=>a.push({l,roles,fn,c:c??'p',...ex});
   const st=o.status,mitra=o.ch==='mitra';
   if(st==='Belum Dibayar'||st==='Bukti Ditolak')add('Unggah bukti bayar (simulasi)',['cs'],()=>log(o,'Menunggu Validasi','Bukti bayar '+lampir(o,'Bukti transfer','BTF',{jumlah:total(o)})+' diunggah'));
-  if(st==='Menunggu Validasi'){add('Bayar valid',['fin'],()=>paid(o,null,'Pembayaran tervalidasi'));add('Tolak bukti',['fin'],n=>log(o,'Bukti Ditolak','Ditolak: '+n),'d',{note:true})}
+  if(st==='Menunggu Validasi'){add('Terima bukti',['fin'],()=>paid(o,null,'Pembayaran tervalidasi'));add('Tolak bukti',['fin'],n=>log(o,'Bukti Ditolak','Ditolak: '+n),'d',{note:true})}
   if(st==='Cek Qty')add('Konfirmasi qty tersedia',['adm2'],()=>{const k=o.items.filter(i=>{const x=bal(i.sku);return x.f-x.p<i.qty});log(o,'Review Finance',k.length?'Catatan: stok kurang untuk '+k.map(i=>i.sku).join(', '):'Semua qty tersedia')});
-  if(st==='Review Finance')add('Simpan pengaturan bayar, terbitkan proforma',['fin'],(n,v)=>{o.bayar=v.bayar;o.tempo=Math.floor(+v.tempo)||o.tempo;o.due=o.bayar==='termin'?today()+o.tempo*DAY:null;doc(o,'Proforma invoice','PRO');log(o,'Menunggu Persetujuan','Diatur Finance: '+bayarTeks(o)+'. Proforma terbit')},'p',{fields:[['bayar','Cara bayar',o.bayar,'select',['transfer','termin','rekon'].map(k=>[k,METODE[k]])],['tempo','Termin (hari)',String(o.tempo||14),'number']],check:v=>v.bayar!=='termin'||(Number.isInteger(+v.tempo)&&+v.tempo>0)?'':'Termin harus angka hari, minimal 1.'});
-  if(st==='Menunggu Persetujuan'){add('Setujui PO, terbitkan invoice',['mgr'],()=>{const inv=terbitInvoice(o);if(o.bayar==='transfer')log(o,'Belum Dibayar','PO disetujui, invoice '+inv+' terbit, menunggu transfer');else{log(o,'Disetujui','PO disetujui, invoice '+inv+' terbit, '+bayarTeks(o));allocate(o)}});add('Minta revisi',['mgr'],n=>{o.due=null;log(o,'Cek Qty','Revisi: '+n)},'',{note:true})}
+  if(st==='Review Finance')add('Simpan dan terbitkan proforma',['fin'],(n,v)=>{o.bayar=v.bayar;o.tempo=Math.floor(+v.tempo)||o.tempo;o.due=o.bayar==='termin'?today()+o.tempo*DAY:null;doc(o,'Proforma invoice','PRO');log(o,'Menunggu Persetujuan','Diatur Finance: '+bayarTeks(o)+'. Proforma terbit')},'p',{fields:[['bayar','Cara bayar',o.bayar,'select',['transfer','termin','rekon'].map(k=>[k,METODE[k]])],['tempo','Termin (hari)',String(o.tempo||14),'number']],check:v=>v.bayar!=='termin'||(Number.isInteger(+v.tempo)&&+v.tempo>0)?'':'Termin harus angka hari, minimal 1.'});
+  if(st==='Menunggu Persetujuan'){add('Setujui PO dan terbitkan invoice',['mgr'],()=>{const inv=terbitInvoice(o);if(o.bayar==='transfer')log(o,'Belum Dibayar','PO disetujui, invoice '+inv+' terbit, menunggu transfer');else{log(o,'Disetujui','PO disetujui, invoice '+inv+' terbit, '+bayarTeks(o));allocate(o)}});add('Minta revisi',['mgr'],n=>{o.due=null;log(o,'Cek Qty','Revisi: '+n)},'',{note:true})}
   if(st==='Menunggu Stok')add('Cek ulang stok',['adm2'],()=>allocate(o));
   if(st==='Verifikasi Admin'){
     if(mitra)add('Buat surat jalan',['adm1'],(n,v)=>{o.sj={sopir:v.sopir,mobil:v.mobil,koli:v.koli};doc(o,'Surat jalan','SJ');log(o,'Siap Diambil','Surat jalan dibuat: '+v.sopir+', '+v.mobil+', '+v.koli+' koli')},'p',{fields:[['sopir','Nama sopir / ekspedisi','Sopir contoh'],['mobil','No. kendaraan','H 0000 XX'],['koli','Jumlah koli','4','number']]});
@@ -317,7 +312,7 @@ function actions(o){
   if(st==='Siap Scan')add(mitra?'Scan out sesuai surat jalan':o.kirim?'Scan out paket':'Scan out, diambil pembeli',['packer'],()=>{stock(o,-1,-1,o.no+' scan out');o.alloc=false;if(!mitra&&o.kirim)o.resi='RESI'+o.no.slice(4)+'X';doc(o,'Manifes','MNF');const mnf=', manifes '+S.docs.find(d=>d.order===o.no&&d.jenis==='Manifes').no;if(o.kirim)log(o,'Dikirim',(mitra?'Scan out, berangkat dengan surat jalan':'Scan out')+mnf);else log(o,'Selesai','Scan out, diambil pembeli di tempat'+mnf)});
   if(st==='Dikirim'){
     if(mitra)add('Surat jalan sudah ditandatangani',['cs'],(n,v)=>{o.diterima=v.penerima;doc(o,'Surat jalan bertanda tangan','SJT');log(o,'Selesai','Diterima oleh '+v.penerima)},'p',{fields:[['penerima','Nama penerima di surat jalan','Penerima gudang mitra']]});
-    else add('Kirim resi ke pembeli, selesai',['cs'],()=>log(o,'Selesai','Resi '+o.resi+' dikirim'));
+    else add('Kirim resi dan selesaikan order',['cs'],()=>log(o,'Selesai','Resi '+o.resi+' dikirim'));
   }
   const catat=(to,note)=>o.hist.push({t:now(),ts:Date.now(),from:o.status,to,by:who(),note});
   if(o.bayar==='cod'&&!o.lunas&&(st==='Dikirim'||st==='Selesai'))add('Catat setoran COD',['fin'],()=>{o.lunas=true;o.dibayar=total(o);doc(o,'Bukti setoran COD','STC');doc(o,'Kwitansi','KW');catat('Lunas','Setoran COD diterima')},'sec');
@@ -341,11 +336,11 @@ const stCls=s=>/[Tt]olak|[Bb]atal|Kurang|^Jatuh Tempo/.test(s)?'b':/^(COD|Dicata
 const badge=s=>`<span class="st ${stCls(s)}"${STI[s]?` title="${STI[s]}"`:''}>${s}</span>`;
 const lab=(h,r)=>{let i=0;return r.replace(/<td(?=[ >])/g,()=>`<td data-l="${esc(h[i++]||'')}"`)};
 const tbl=(h,rows,empty,flat)=>rows.length?`<div class="scroll"><table class="${flat?'':h.length>5?'stack wide':'stack'}"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>lab(h,r)).join('')}</tbody></table></div>`:`<p class="empty">${empty||'Belum ada data.'}</p>`;
-const orderRows=list=>list.map(o=>`<tr><td>${noBtn(o)}</td><td>${CH[o.ch][0]}</td><td>${esc(B(o.buyer).nama)}</td><td class="n">${seePrice()?rp(total(o)):'–'}</td><td>${stCell(o)}</td><td>${nextCell(o)}</td></tr>`);
+const orderRows=list=>list.map(o=>`<tr><td>${noBtn(o)}</td><td>${CH[o.ch][0]}</td><td>${esc(B(o.buyer).nama)}</td><td class="n">${seePrice()?rp(total(o)):'-'}</td><td>${stCell(o)}</td><td>${nextCell(o)}</td></tr>`);
 const OH=['No. order','Jenis','Pembeli','Total','Status','Langkah berikutnya'];
 const mine=()=>S.orders.filter(o=>actions(o).some(x=>x.c!=='d'&&!x.l.startsWith('Catat retur')&&can(x)));
 
-/* ===== Tampilan: arti status, penjelasan tombol, dan panduan. Tidak mengubah alur. ===== */
+
 const STI={
 'Dicatat':'Order baru tersimpan.',
 'Belum Dibayar':'Menunggu bukti transfer dari pembeli.',
@@ -361,14 +356,14 @@ const STI={
 'Siap Dikemas':'Barang sudah diambil dan siap dikemas Packer.',
 'Siap Scan':'Paket sudah dikemas dan menunggu scan out.',
 'Dikirim':'Sudah scan out dan masuk manifes. Stok fisik sudah berkurang.',
-'Selesai':'Proses order selesai. Tagihan bisa saja masih berjalan.',
+'Selesai':'Proses order selesai. Tagihannya mungkin belum lunas.',
 'Dibatalkan':'Order dihentikan. Stok yang sudah dipesan dilepas lagi.',
 'Diretur':'Barang kembali dan stok fisik ditambah lagi.'};
 const LOGI={'Lunas':'Setoran COD sudah diterima Finance.','Konsinyasi':'Qty titipan yang terjual dicatat.','Ditagih':'Dokumen tagihan dibuat.','Pembayaran valid':'Pembayaran tagihan diterima Finance.','Pembayaran ditolak':'Pembayaran tagihan ditolak beserta alasannya.','Catatan':'Catatan manual pada order.'};
-const HINT=[['Unggah bukti','Order diteruskan ke Finance untuk validasi.'],['Bayar valid','Invoice dan kwitansi dibuat, lalu stok dicek otomatis.'],['Konfirmasi qty','Hasil cek stok dicatat, lalu PO diteruskan ke Finance.'],['Simpan pengaturan bayar','Tentukan cara bayar dan termin. Proforma dibuat, lalu PO diteruskan ke Manajemen.'],['Setujui PO','Invoice terbit sebelum gudang memproses. PO transfer lanjut menunggu pembayaran. Termin dan konsinyasi langsung ke cek stok.'],['Cek ulang stok','Kalau stok sudah cukup, order lanjut ke Atur Kirim.'],['Buat surat jalan','Isi data kendaraan. Surat jalan dibuat, lalu Picker mengambil barang.'],['Atur kirim','Label dan resi dicetak di WMS, lalu Picker mengambil barang.'],['Barang sudah diambil','Order lanjut ke Pengemasan.'],['Selesai dikemas','Order lanjut ke Scan.'],['Siapkan untuk','Tanpa label kirim. Picker mengambil barang dari rak.'],['Scan out, diambil','Barang diserahkan ke pembeli. Manifes dibuat, stok fisik berkurang, dan order selesai.'],['Scan out','Manifes dibuat otomatis, stok fisik berkurang, dan order menjadi Dikirim.'],['Surat jalan sudah','Order selesai. Tagihan mengikuti jatuh tempo di invoice.'],['Kirim resi','Order ditandai selesai.'],['Catat setoran','Order ditandai lunas dan kwitansi dibuat.'],['Catat barang terjual','Isi qty yang terjual. Hanya qty itu, ditambah ongkir, yang ditagih.'],['Buat tagihan','Dokumen tagihan dibuat untuk pembeli.'],['Catat pembayaran','Boleh sebagian. Pembayaran masuk ke Validasi Pembayaran.'],['Validasi pembayaran','Sisa tagihan berkurang dan kwitansi dibuat.']];
+const HINT=[['Unggah bukti','Order diteruskan ke Finance untuk validasi.'],['Terima bukti','Invoice dan kwitansi dibuat, lalu stok dicek otomatis.'],['Konfirmasi qty','Hasil cek stok dicatat, lalu PO diteruskan ke Finance.'],['Simpan dan terbitkan proforma','Tentukan cara bayar dan termin. Proforma dibuat, lalu PO diteruskan ke Manajemen.'],['Setujui PO','Invoice terbit sebelum gudang memproses. PO transfer lanjut menunggu pembayaran. Termin dan konsinyasi langsung ke cek stok.'],['Cek ulang stok','Kalau stok sudah cukup, order lanjut ke Atur Kirim.'],['Buat surat jalan','Isi data kendaraan. Surat jalan dibuat, lalu Picker mengambil barang.'],['Atur kirim','Label dan resi dicetak di WMS, lalu Picker mengambil barang.'],['Barang sudah diambil','Order lanjut ke Pengemasan.'],['Selesai dikemas','Order lanjut ke Scan.'],['Siapkan untuk','Tanpa label kirim. Picker mengambil barang dari rak.'],['Scan out, diambil','Barang diserahkan ke pembeli. Manifes dibuat, stok fisik berkurang, dan order selesai.'],['Scan out','Manifes dibuat otomatis, stok fisik berkurang, dan order menjadi Dikirim.'],['Surat jalan sudah','Order selesai. Tagihan mengikuti jatuh tempo di invoice.'],['Kirim resi','Order ditandai selesai.'],['Catat setoran','Order ditandai lunas dan kwitansi dibuat.'],['Catat barang terjual','Isi qty yang terjual. Hanya qty itu, ditambah ongkir, yang ditagih.'],['Buat tagihan','Dokumen tagihan dibuat untuk pembeli.'],['Catat pembayaran','Boleh sebagian. Pembayaran masuk ke Validasi Pembayaran.'],['Validasi pembayaran','Sisa tagihan berkurang dan kwitansi dibuat.']];
 const hint=l=>HINT.find(h=>l.startsWith(h[0]))?.[1]||'';
 const LOGST='Setiap pindah status dicatat: waktu, status baru, peran, dan keterangan.';
-/* panduan per halaman: langkah, isi log, siapa yang mengerjakan */
+
 const GUIDE={
 alur:[['Pilih jenis order untuk menyorot jalurnya saja.','Ikuti panah dari atas ke bawah.','Tekan kotak untuk membuka halaman yang mengerjakannya.','Deposit yang tidak cukup masuk ke Belum Dibayar.'],['Hampir setiap kotak berwarna adalah status yang tercatat di riwayat order.','Angka di kotak dihitung dari data order saat ini.'],'Semua tim, hanya untuk melihat'],
 peta:[['Tekan Baru, Diubah, atau Tetap untuk menyaring halaman.','Baca <b>Lanjut ke</b> untuk melihat halaman berikutnya dalam alur.','Tekan kartu untuk membuka halamannya.'],['Halaman ini tidak mencatat log.','Riwayat semua order ada di <b>Riwayat Order</b>.'],'Semua tim, hanya untuk melihat'],
@@ -387,25 +382,25 @@ impor:[['Pilih jenis data: produk atau pembeli.','Tempel tabel beserta judul kol
 buyers:[['Pilih tab klasifikasi pembeli.','Tekan <b>… order</b> untuk menyaring order pembeli itu.','Tekan <b>Catatan</b> untuk membaca atau menambah catatan.','Tambah pembeli baru lewat formulir di bawah.'],['Catatan pembeli menyimpan waktu, peran, dan isi, terpisah dari catatan order.'],'Admin order (CS) dan Admin 1 menambah data'],
 stock:[['Cek kolom <b>Tersedia</b>: stok fisik dikurangi yang sudah dipesan.','Catat barang masuk di <b>Terima barang</b> setelah lolos QC.','Buka order Menunggu Stok, lalu tekan <b>Cek ulang stok</b>.'],['Fisik: barang masuk (+) atau keluar (-) dari gudang.','Dipesan: stok disisihkan (+) atau dilepas (-) untuk order.','Acuan: nomor order atau penerimaan penyebabnya.'],'Admin 2 dan Leader mencatat penerimaan'],
 tagihan:[['Pilih tab Dropship, Termin, atau Konsinyasi.','Saat jatuh tempo, tekan <b>Buat tagihan</b>.','Setelah pembeli membayar, tekan <b>Catat pembayaran</b>. Boleh sebagian.','Finance memvalidasi pembayarannya.','Konsinyasi: tekan <b>Catat barang terjual</b> dulu. Hanya yang terjual yang ditagih.'],['Nilai tagihan, pembayaran, dan sisanya masuk ke riwayat order.','Pembayaran yang ditolak menyimpan alasannya.'],'Finance. CS juga bisa mencatat pembayaran'],
-report:[['<b>Order per modul</b> membandingkan jumlah order dan nilai lunas.','<b>Posisi order</b> menunjukkan di status mana order menumpuk.'],['Angka dihitung dari status order terbaru, bukan dari catatan terpisah.'],'Finance dan Manajemen'],
+report:[['<b>Order per modul</b> membandingkan jumlah order dan nilai lunas.','<b>Posisi order</b> menunjukkan di status mana order menumpuk.'],['Angka dihitung dari status order terbaru.'],'Finance dan Manajemen'],
 qty:[['Buka PO dan bandingkan qty dengan stok tersedia.','Tekan <b>Konfirmasi qty tersedia</b>.','PO pindah ke Review PO Mitra.'],['Hasil cek dicatat, termasuk SKU yang stoknya kurang.'],'Admin 2 (stok)'],
 kirim:[['Cek alamat penerima di detail order.','Order biasa: tekan <b>Atur kirim dan cetak label</b>. Label dan resi dicetak dari WMS.','PO mitra: isi sopir, kendaraan, dan koli untuk <b>surat jalan</b>.','Diambil di tempat: tekan <b>Siapkan untuk diambil</b>.','Order pindah ke Pengambilan.'],['Cetak label atau data surat jalan tercatat di riwayat order.'],'Admin 1'],
 ambil:[['Buka order dan lihat barang serta qty-nya.','Ambil barang sesuai picking list dari WMS.','Tekan <b>Barang sudah diambil</b>.','Order pindah ke Pengemasan.'],['Tercatat "Picking selesai" beserta waktu dan peran.'],'Picker'],
 kemas:[['Cocokkan barang dengan isi order.','Kemas barang.','Tekan <b>Selesai dikemas</b>.','Order pindah ke Scan.'],['Jumlah koli yang dikemas tercatat.'],'Packer'],
 scan:[['Scan paket. Untuk PO mitra, cocokkan muatan dengan surat jalan.','Tekan tombol <b>Scan out</b> saat barang keluar.','Manifes dibuat otomatis. Status menjadi Dikirim, atau Selesai kalau diambil di tempat.','Tidak perlu persetujuan Leader.'],['Tercatat "Scan out" beserta nomor manifes, waktu, dan peran.','Stok fisik berkurang dan tampil di Mutasi stok.'],'Packer'],
-pantau:[['Lihat <b>Order masuk gudang</b> untuk order yang sedang diproses.','Lihat <b>Manifes scan out</b> untuk barang yang sudah keluar.','Tekan nomor order untuk detailnya, atau nomor manifes untuk isinya.'],['Halaman ini tidak mencatat log karena tidak ada persetujuan.','Waktu keluar diambil dari log scan out.'],'Leader gudang, hanya untuk mengetahui'],
-bayar:[['Buka order dan cocokkan nominal dengan mutasi rekening.','Benar: tekan <b>Bayar valid</b>, atau <b>Validasi pembayaran</b> untuk tagihan.','Salah: buka detail, isi alasan, lalu tolak.'],['Pembayaran yang valid dan yang ditolak sama-sama tercatat.','Alasan penolakan terlihat oleh CS.'],'Staf Finance'],
-review:[['Buka PO dan periksa harga serta qty-nya.','Pilih cara bayar: transfer, termin, atau konsinyasi.','Untuk termin, isi jumlah hari. Tanggal jatuh tempo langsung terlihat.','Tekan <b>Simpan pengaturan bayar</b>. PO pindah ke Persetujuan PO Mitra.'],['Cara bayar, termin, dan tanggal jatuh tempo tercatat di riwayat order.','Proforma invoice dibuat.'],'Staf Finance'],
-mgr:[['Buka PO, lalu baca hasil cek qty dan pengaturan bayar dari Finance.','Tekan <b>Setujui PO</b>. Invoice langsung terbit.','Perlu perubahan: isi alasan, lalu tekan <b>Minta revisi</b>. PO kembali ke Cek Qty.'],['Persetujuan beserta nomor invoice, atau alasan revisi, tercatat di riwayat order.'],'Manajemen']};
+pantau:[['Lihat <b>Order masuk gudang</b> untuk order yang sedang diproses.','Lihat <b>Manifes scan out</b> untuk barang yang sudah keluar.','Tekan nomor order untuk detailnya, atau nomor manifes untuk isinya.'],['Halaman ini tidak mencatat log karena tidak ada persetujuan.','Waktu keluar diambil dari log scan out.'],'Leader gudang, hanya melihat'],
+bayar:[['Buka order dan cocokkan nominal dengan mutasi rekening.','Benar: tekan <b>Terima bukti</b>, atau <b>Validasi pembayaran</b> untuk tagihan.','Salah: buka detail, isi alasan, lalu tolak.'],['Pembayaran yang valid dan yang ditolak sama-sama tercatat.','Alasan penolakan terlihat oleh CS.'],'Staf Finance'],
+review:[['Buka PO dan periksa harga serta qty-nya.','Pilih cara bayar: transfer, termin, atau konsinyasi.','Untuk termin, isi jumlah hari. Tanggal jatuh tempo langsung terlihat.','Tekan <b>Simpan dan terbitkan proforma</b>. PO pindah ke Persetujuan PO Mitra.'],['Cara bayar, termin, dan tanggal jatuh tempo tercatat di riwayat order.','Proforma invoice dibuat.'],'Staf Finance'],
+mgr:[['Buka PO, lalu baca hasil cek qty dan pengaturan bayar dari Finance.','Tekan <b>Setujui PO dan terbitkan invoice</b>. Invoice dibuat saat itu juga.','Perlu perubahan: isi alasan, lalu tekan <b>Minta revisi</b>. PO kembali ke Cek Qty.'],['Persetujuan beserta nomor invoice, atau alasan revisi, tercatat di riwayat order.'],'Manajemen']};
 const UIKEY='proto-order-ui';let ui={};try{ui=JSON.parse(localStorage.getItem(UIKEY))||{}}catch(e){}
-const guideOpen=t=>ui[t]??innerWidth>640;
+const guideOpen=t=>ui[t]??false;
 function guide(t){const g=GUIDE[t];return `<details class="guide" data-guide="${t}" ${guideOpen(t)?'open':''}><summary>Panduan halaman ini</summary><div>
   <div><b class="h">Cara pakai</b><ol>${g[0].map(x=>`<li>${x}</li>`).join('')}</ol></div>
   <div><b class="h">Yang tercatat di log</b><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <p class="who"><b>Dikerjakan oleh:</b> ${g[2]}</p>
   ${t==='riwayat'?`<details><summary>Arti setiap status dan catatan log</summary><dl>${Object.entries({...STI,...LOGI}).map(([k,v])=>`<div><dt>${badge(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></details>`:''}</div></details>`}
 document.addEventListener('toggle',e=>{const t=e.target.dataset?.guide;if(!t||!e.target.isConnected)return;ui[t]=e.target.open;try{localStorage.setItem(UIKEY,JSON.stringify(ui))}catch(x){}},true);
-/* giliran, tombol langkah berikutnya, dan posisi tahap */
+
 const turnAct=o=>actions(o).find(x=>x.c!=='d'&&x.l!=='Minta revisi'&&!x.l.startsWith('Catat retur'));
 const turn=o=>turnAct(o)?.roles.map(r=>ROLES[r][0]).join(' / ')||'';
 function nextCell(o){
@@ -413,7 +408,7 @@ function nextCell(o){
   const s=!a&&(val||mineA.find(x=>x.c==='sec'&&!x.l.startsWith('Catat retur')));
   if(a)return `<div><button class="p go" data-next="${o.no}">${a.l}</button><small>Giliran ${a.roles.map(r=>ROLES[r][0]).join(' / ')}</small></div>`;
   if(s)return `<div><button class="sec go" data-open="${o.no}">${s.l}</button><small>Giliran ${s.roles.map(r=>ROLES[r][0]).join(' / ')}</small></div>`;
-  const w=turn(o);return `<span class="mut">${w?'Menunggu '+w:'–'}</span>`}
+  const w=turn(o);return `<span class="mut">${w?'Menunggu '+w:'-'}</span>`}
 function track(o){const l=stagesFor(o.ch).filter(k=>k!=='Batal / Retur'&&(k!=='Bayar'||['transfer','deposit','tunai'].includes(o.bayar)));return [l,l.findIndex(k=>STAGES[k].includes(o.status))]}
 function seg(o){const [l,at]=track(o);return at<0?'':`<div class="seg ${o.status==='Selesai'?'ok':''}" title="Tahap ${at+1} dari ${l.length}: ${l[at]}">${l.map((k,i)=>`<i class="${i<=at?'on':''}"></i>`).join('')}</div>`}
 const stCell=o=>`<div>${badge(o.status)}${seg(o)}</div>`;
@@ -426,14 +421,14 @@ const AFTER={wa:'Setelah disimpan: transfer menunggu bukti bayar, COD langsung k
 
 const Q=(st,title,desc)=>({st,title,desc});
 const QUEUES={qty:Q('Cek Qty','Cek Qty PO Mitra','Admin 2 mengonfirmasi jumlah yang tersedia.'),kirim:Q('Verifikasi Admin','Atur Kirim','Admin 1 mengatur pengiriman dan mencetak label.'),ambil:Q('Siap Diambil','Pengambilan','Picker mengambil barang sesuai picking list dari WMS.'),kemas:Q('Siap Dikemas','Pengemasan','Packer mengemas barang. Packing list memakai yang ada di WMS.'),scan:Q('Siap Scan','Scan','Scan out paket. Manifes langsung dibuat dari hasil scan.'),bayar:{...Q('Menunggu Validasi','Validasi Pembayaran','Bukti transfer order dan pembayaran tagihan menunggu Finance.'),f:o=>o.status==='Menunggu Validasi'||!!o.ajuan&&isPiutang(o)},review:Q('Review Finance','Review PO Mitra','Finance mengatur cara bayar, termin, dan jatuh tempo, lalu menerbitkan proforma.'),mgr:Q('Menunggu Persetujuan','Persetujuan PO Mitra','Manajemen menyetujui atau meminta revisi. Invoice terbit saat disetujui.')};
-/* [grup, singkatan, nama, tim, [[halaman, label, tanda]]] */
+
 const MENU=[
  ['crm','CRM','CRM · Pembeli',['all','mp','wh','fin','mgr'],[['buyers','Data Pembeli','Ubah']]],
  ['wms','WMS','Gudang (WMS)',['all','wh','mp'],[['qty','Cek Qty PO Mitra','Baru'],['kirim','Atur Kirim'],['ambil','Pengambilan'],['kemas','Pengemasan'],['scan','Scan'],['pantau','Pantauan Leader','Baru'],['stock','Stok & Penerimaan','Ubah']]],
  ['master','MST','Master',['all','mp','wh','fin','mgr'],[['ch_wa','WA / CRM','Baru'],['ch_reseller','Reseller','Baru'],['ch_dropship','Dropship','Baru'],['ch_mitra','PO Mitra / Agen','Baru'],['ch_retail','Retail','Baru'],['home','Semua Pesanan','Ubah'],['riwayat','Riwayat Order','Baru'],['new','Transaksi Baru','Ubah',['all','mp']],['queue','Antrean Saya','Baru'],['docs','Dokumen','Baru'],['products','Produk'],['impor','Impor Data ERP','Baru',['all','mp']],['alur','Flowchart Alur','Baru'],['peta','Peta Halaman','Baru']]],
  ['keu','KEU','Keuangan',['all','fin','mgr','mp'],[['tagihan','Tagihan & Jatuh Tempo','Baru'],['bayar','Validasi Pembayaran','Baru',['all','fin','mgr']],['review','Review PO Mitra','Baru',['all','fin','mgr']],['mgr','Persetujuan PO Mitra','Baru',['all','mgr']],['report','Laporan','Ubah',['all','fin','mgr']]]]];
 const SUB={ch_wa:'Order per Jenis',home:'Penjualan',products:'Master Data',alur:'Panduan Sistem',qty:'Barang Keluar',stock:'Persediaan'};
-const TITLES={pantau:['Pantauan Leader','Order yang masuk gudang dan manifes dari scan out. Hanya untuk mengetahui.'],alur:['Flowchart Alur Sistem','Perjalanan order dari transaksi baru sampai lunas.'],peta:['Peta Halaman Usulan','Susunan halaman yang diusulkan, akses tim, dan padanannya di ERP.'],tagihan:['Tagihan & Jatuh Tempo','Piutang dropship, termin, dan konsinyasi mitra/agen.'],riwayat:['Riwayat Order','Semua riwayat order dalam satu halaman, dipisah tab per jenis.'],ch_wa:['Order WA / CRM','Transfer: validasi Finance dulu. COD: langsung diproses.'],ch_reseller:['Order Reseller','Bayar, siapkan, kirim.'],ch_dropship:['Order Dropship','Dicatat dulu, ditagih saat jatuh tempo.'],ch_mitra:['PO Mitra / Agen','Transfer, termin, atau konsinyasi. Dikirim dengan surat jalan.'],ch_retail:['Order Retail','Transfer: validasi Finance dulu. COD dan tunai: langsung diproses gudang.'],home:['Pesanan','Semua pesanan dan tracking lintas tim dalam satu daftar.'],new:['Transaksi Baru','Satu form dengan kanal WA/CRM, reseller, dropship, PO mitra, dan retail.'],queue:['Antrean Saya','Order yang menunggu tindakan peran Anda.'],docs:['Dokumen','PO, invoice, bukti bayar, surat jalan, dan manifes. Picking list, packing list, dan label resi ada di WMS.'],buyers:['Data Pembeli','Satu tab per klasifikasi, lengkap dengan data ordernya.'],stock:['Stok','Satu buku stok untuk semua kanal.'],report:['Laporan','Rekap per modul dan posisi order.'],products:['Produk','Harga dan stok yang dipakai di transaksi.'],impor:['Impor Data ERP','Uji mockup dengan data produk dan pembeli dari ERP.']};
+const TITLES={pantau:['Pantauan Leader','Order yang masuk gudang dan manifes dari scan out. Leader hanya melihat, tidak menyetujui.'],alur:['Flowchart Alur Sistem','Alur order dari transaksi baru sampai lunas.'],peta:['Peta Halaman Usulan','Susunan halaman yang diusulkan, akses tim, dan padanannya di ERP.'],tagihan:['Tagihan & Jatuh Tempo','Piutang dropship, termin, dan konsinyasi mitra/agen.'],riwayat:['Riwayat Order','Semua riwayat order dalam satu halaman, dipisah tab per jenis.'],ch_wa:['Order WA / CRM','Transfer: validasi Finance dulu. COD: langsung diproses.'],ch_reseller:['Order Reseller','Bayar, siapkan, kirim.'],ch_dropship:['Order Dropship','Dicatat dulu, ditagih saat jatuh tempo.'],ch_mitra:['PO Mitra / Agen','Transfer, termin, atau konsinyasi. Dikirim dengan surat jalan.'],ch_retail:['Order Retail','Transfer: validasi Finance dulu. COD dan tunai: langsung diproses gudang.'],home:['Pesanan','Semua pesanan dan tracking lintas tim dalam satu daftar.'],new:['Transaksi Baru','Satu form dengan kanal WA/CRM, reseller, dropship, PO mitra, dan retail.'],queue:['Antrean Saya','Order yang menunggu tindakan peran Anda.'],docs:['Dokumen','PO, invoice, bukti bayar, surat jalan, dan manifes. Picking list, packing list, dan label resi ada di WMS.'],buyers:['Data Pembeli','Satu tab per klasifikasi, lengkap dengan data ordernya.'],stock:['Stok','Satu buku stok untuk semua kanal.'],report:['Laporan','Rekap per modul dan posisi order.'],products:['Produk','Harga dan stok yang dipakai di transaksi.'],impor:['Impor Data ERP','Uji mockup dengan data produk dan pembeli dari ERP.']};
 const groups=()=>MENU.filter(g=>g[3].includes(team())).map(g=>[g[0],g[1],g[2],g[3],g[4].filter(p=>!p[3]||p[3].includes(team()))]);
 const count=id=>id.startsWith('ch_')?S.orders.filter(o=>o.ch===id.slice(3)&&!DONE.includes(o.status)).length:QUEUES[id]?S.orders.filter(o=>QUEUES[id].f?QUEUES[id].f(o):o.status===QUEUES[id].st).length:id==='queue'?mine().length:id==='pantau'?S.orders.filter(diGudang).length:0;
 const DONE=['Selesai','Dibatalkan','Diretur'];
@@ -458,20 +453,20 @@ function riwayat(){
   const acts=list.flatMap(o=>o.hist.map(h=>({o,t:h.t,ts:h.ts||0,apa:h.to,by:h.by,note:h.note})).concat((o.notes||[]).map(n=>({o,t:n.t,ts:n.ts||0,apa:'Catatan',by:n.by,note:n.text}))).reverse()).sort((a,b)=>b.ts-a.ts);
   return `<div class="tabs" role="tablist">${tabs.map(([k,v])=>`<button role="tab" aria-selected="${k===riwTab}" data-riw="${k}">${v} <i class="pill">${S.orders.filter(o=>!k||o.ch===k).length}</i></button>`).join('')}</div>
   <div class="card"><h2>Riwayat per order</h2><p class="mut">Posisi terakhir setiap order dan siapa yang terakhir memprosesnya.</p>${tbl(['No. order','Pembeli','Dibuat','Status terakhir','Diperbarui','Oleh'].concat(seePrice()?['Total']:[]),list.map(o=>{const h=o.hist[o.hist.length-1];return `<tr><td>${noBtn(o)}</td><td>${whoBtn(o)}</td><td class="n">${o.created}</td><td>${stCell(o)}</td><td>${h.t}</td><td>${h.by}</td>${seePrice()?`<td class="n">${rp(total(o))}</td>`:''}</tr>`}),'Belum ada order jenis ini.')}</div>
-  <div class="card"><h2>Aktivitas</h2><p class="mut">Log semua kejadian, terbaru di atas. Arahkan kursor ke status untuk melihat artinya.</p>${tbl(['Waktu','No. order','Aktivitas','Oleh','Keterangan'],acts.slice(0,100).map(a=>`<tr><td class="n">${a.t}</td><td>${noBtn(a.o)}</td><td>${badge(a.apa)}</td><td>${a.by}</td><td>${esc(a.note)||'–'}</td></tr>`),'Belum ada aktivitas.')}${acts.length>100?`<p class="mut">Menampilkan 100 dari ${acts.length} aktivitas. Buka order untuk riwayat lengkapnya.</p>`:''}</div>`;
+  <div class="card"><h2>Aktivitas</h2><p class="mut">Log semua kejadian, terbaru di atas. Arahkan kursor ke status untuk melihat artinya.</p>${tbl(['Waktu','No. order','Aktivitas','Oleh','Keterangan'],acts.slice(0,100).map(a=>`<tr><td class="n">${a.t}</td><td>${noBtn(a.o)}</td><td>${badge(a.apa)}</td><td>${a.by}</td><td>${esc(a.note)||'-'}</td></tr>`),'Belum ada aktivitas.')}${acts.length>100?`<p class="mut">Menampilkan 100 dari ${acts.length} aktivitas. Buka order untuk riwayat lengkapnya.</p>`:''}</div>`;
 }
 function showBuyer(id){
   openBuyer=id;const b=B(id),ords=S.orders.filter(o=>o.buyer===id);
   dlg.innerHTML=`<div class="dh"><h2>${esc(b.nama)} (${b.id})</h2><div class="row">${openNo?'<button data-back>Kembali ke order</button>':''}<button data-close>Tutup</button></div></div>
   <p class="mut">${KLAS[b.kl][0]}${team()==='wh'?'':' · '+esc(b.tlp)} · ${esc(b.alamat)}</p>
   <h3>Catatan ${b.kl==='agen'?'agen':'pembeli'}</h3>${noteBox(b,'buyer')}
-  <h3>Order (${ords.length})</h3>${tbl(['No. order','Jenis','Status','Catatan terakhir'],ords.map(o=>`<tr><td>${noBtn(o)}</td><td>${CHNAME[o.ch]}</td><td>${badge(o.status)}</td><td>${esc(short(lastNote(o)))||'–'}</td></tr>`),'Belum ada order.')}`;
+  <h3>Order (${ords.length})</h3>${tbl(['No. order','Jenis','Status','Catatan terakhir'],ords.map(o=>`<tr><td>${noBtn(o)}</td><td>${CHNAME[o.ch]}</td><td>${badge(o.status)}</td><td>${esc(short(lastNote(o)))||'-'}</td></tr>`),'Belum ada order.')}`;
   if(!dlg.open)dlg.showModal();
 }
-/* ===== Flowchart alur sistem ===== */
+
 let alurCh='';
 const FA='wa reseller mitra retail',FALL='wa reseller dropship mitra retail',FT='dropship mitra';
-/* id, x tengah, y atas, lebar, warna tim, judul, keterangan, halaman ('*' = halaman order), jenis order, penghitung */
+
 const inSt=(...s)=>o=>s.includes(o.status),inTg=(...s)=>o=>isPiutang(o)&&s.includes(tagihSt(o));
 const FN=[
 ['new',440,12,230,'mp','Transaksi Baru','Admin order (CS)','new',FALL],
@@ -497,9 +492,9 @@ const FN=[
 ['lns',770,1154,196,'sys','Lunas','Kwitansi dibuat','','wa retail dropship mitra'],
 ['btl',220,1290,416,'sys','Dibatalkan','Bisa sebelum barang dikirim. Stok pesanan dilepas.','*',FALL,inSt('Dibatalkan')],
 ['rtr',660,1290,416,'sys','Diretur','Dari Dikirim atau Selesai. Stok ditambah lagi.','*',FALL,inSt('Diretur')]];
-/* pertanyaan: id, x tengah, y tengah, teks, jenis order */
-const FQ=[['q1',440,160,'Jenis order dan cara bayar?',FALL],['q2',150,490,'Bayar valid?',FA],['q3',440,630,'Stok cukup?',FALL]];
-/* garis: jenis order, titik-titik, [label, x, y] */
+
+const FQ=[['q1',440,160,'Jenis order dan cara bayar?',FALL],['q2',150,490,'Bukti valid?',FA],['q3',440,630,'Stok cukup?',FALL]];
+
 const FE=[
 [FALL,'M440 76V113'],
 ['wa reseller retail','M325 160H150V248',['Transfer',235,160]],
@@ -537,7 +532,7 @@ function alur(){
   ${FQ.map(([,x,y,t,l])=>`<div class="fq ${inPath(l)?'':'dim'}" style="left:${x-115}px;top:${y-45}px;width:230px;height:90px">${t}</div>`).join('')}
   ${FN.map(node).join('')}
   <div class="fh" style="top:1246px">Di luar alur utama</div></div></div></div>`}
-/* ===== Peta halaman usulan ===== */
+
 let petaTag='';
 const PADAN={home:'Pesanan',ch_wa:'Belum terpisah per jenis',ch_reseller:'Tab Reseller di Pesanan',ch_retail:'Tab Offline di Pesanan',riwayat:'Riwayat Pesanan',new:'Transaksi Baru',queue:'Perlu Tindakan',docs:'Cetak dari detail order',buyers:'Pelanggan di CRM',bayar:'Tombol Tandai Lunas',kirim:'Atur Kirim',ambil:'Pengambilan',kemas:'Pengemasan',scan:'Scan',report:'Menu laporan'};
 const LANJUT={new:'Detail order',ch_mitra:'Cek Qty PO Mitra',qty:'Review PO Mitra',review:'Persetujuan PO Mitra',mgr:'Atur Kirim atau pembayaran',bayar:'Atur Kirim',stock:'Atur Kirim',kirim:'Pengambilan',ambil:'Pengemasan',kemas:'Scan',scan:'Manifes, lalu Dikirim atau Selesai',tagihan:'Validasi Pembayaran'};
@@ -561,14 +556,14 @@ function pantau(){
   const mnf=S.docs.filter(d=>d.jenis==='Manifes').map(d=>({d,o:O(d.order)})).map(x=>({...x,h:x.o.hist.find(h=>h.to==='Dikirim'||h.note.startsWith('Scan out'))})).filter(x=>x.h).sort((a,b)=>(b.h.ts||0)-(a.h.ts||0));
   return `<div class="kpis"><div class="kpi"><b>${inn.length}</b><span>Order masuk gudang</span></div><div class="kpi"><b>${inn.filter(o=>o.status==='Siap Scan').length}</b><span>Siap scan out</span></div><div class="kpi"><b>${stk}</b><span>Menunggu stok</span></div><div class="kpi"><b>${mnf.length}</b><span>Manifes scan out</span></div></div>
   <div class="card"><h2>Order masuk gudang</h2><p class="mut">Order yang sedang disiapkan sampai siap scan out.</p>${tbl(['No. order','Jenis','Penerima','Jumlah','Status','Dikerjakan oleh'],inn.map(o=>`<tr><td>${noBtn(o)}</td><td>${CH[o.ch][0]}</td><td>${esc(o.penerima)}</td><td>${pcs(o)} pcs</td><td>${stCell(o)}</td><td>${turn(o)}</td></tr>`),'Tidak ada order yang sedang diproses gudang.')}</div>
-  <div class="card"><h2>Manifes scan out</h2><p class="mut">Dibuat otomatis saat Packer melakukan scan out, terbaru di atas.</p>${tbl(['Manifes','No. order','Waktu keluar','Penerima','Resi / surat jalan','Oleh'],mnf.map(({d,o,h})=>`<tr><td><button class="lk" data-doc="${d.no}">${d.no}</button></td><td>${noBtn(o)}</td><td class="n">${h.t}</td><td>${esc(o.penerima)}</td><td>${o.resi||(o.kirim?esc(o.sj?.mobil||'–'):'Diambil di tempat')}</td><td>${h.by}</td></tr>`),'Belum ada barang yang keluar.')}</div>`}
+  <div class="card"><h2>Manifes scan out</h2><p class="mut">Dibuat otomatis saat Packer melakukan scan out, terbaru di atas.</p>${tbl(['Manifes','No. order','Waktu keluar','Penerima','Resi / surat jalan','Oleh'],mnf.map(({d,o,h})=>`<tr><td><button class="lk" data-doc="${d.no}">${d.no}</button></td><td>${noBtn(o)}</td><td class="n">${h.t}</td><td>${esc(o.penerima)}</td><td>${o.resi||(o.kirim?esc(o.sj?.mobil||'-'):'Diambil di tempat')}</td><td>${h.by}</td></tr>`),'Belum ada barang yang keluar.')}</div>`}
 const V={pantau,
 tagihan(){const all=S.orders.filter(isPiutang),list=all.filter(o=>o.bayar===tTab),due=all.filter(o=>['Jatuh Tempo','Sudah Ditagih'].includes(tagihSt(o)));
   return `<div class="kpis"><div class="kpi"><b>${rp(all.reduce((a,o)=>a+sisaTagih(o),0))}</b><span>Sisa piutang</span></div><div class="kpi"><b>${due.length}</b><span>Sudah jatuh tempo</span></div><div class="kpi"><b>${tgl(today())}</b><span>Tanggal simulasi</span></div></div>
   <p class="row"><button data-skip>Alat uji: majukan 7 hari</button><span class="mut">Untuk mencoba tagihan yang jatuh tempo.</span></p>
   
   <div class="tabs" role="tablist">${[['tempo','Dropship'],['termin','Termin Mitra / Agen'],['rekon','Konsinyasi']].map(([k,v])=>`<button role="tab" aria-selected="${k===tTab}" data-ttab="${k}">${v} <i class="pill">${all.filter(o=>o.bayar===k).length}</i></button>`).join('')}</div>
-  <div class="card">${tbl(['No. order','Pembeli','Status order','Nilai tagihan','Sisa','Status tagihan','Aksi'],list.map(o=>{const act=actions(o).filter(can).find(a=>['Buat tagihan','Catat pembayaran','Validasi pembayaran','Catat barang terjual'].includes(a.l));return `<tr><td>${noBtn(o)}</td><td>${whoBtn(o)}</td><td>${badge(o.status)}</td><td class="n"><div>${rp(nilaiTagih(o))}<small>Dibayar ${rp(o.dibayar||0)}</small></div></td><td class="n"><b>${rp(sisaTagih(o))}</b></td><td><div>${badge(tagihSt(o))}${o.due?`<small>Jatuh tempo ${tgl(o.due)}</small>`:''}</div></td><td>${act?act.l==='Buat tagihan'?`<button class="p go" data-bill="${o.no}">${act.l}</button>`:`<button class="p go" data-open="${o.no}">${act.l}</button>`:'–'}</td></tr>`}),'Belum ada tagihan jenis ini.')}</div>`},
+  <div class="card">${tbl(['No. order','Pembeli','Status order','Nilai tagihan','Sisa','Status tagihan','Aksi'],list.map(o=>{const act=actions(o).filter(can).find(a=>['Buat tagihan','Catat pembayaran','Validasi pembayaran','Catat barang terjual'].includes(a.l));return `<tr><td>${noBtn(o)}</td><td>${whoBtn(o)}</td><td>${badge(o.status)}</td><td class="n"><div>${rp(nilaiTagih(o))}<small>Dibayar ${rp(o.dibayar||0)}</small></div></td><td class="n"><b>${rp(sisaTagih(o))}</b></td><td><div>${badge(tagihSt(o))}${o.due?`<small>Jatuh tempo ${tgl(o.due)}</small>`:''}</div></td><td>${act?act.l==='Buat tagihan'?`<button class="p go" data-bill="${o.no}">${act.l}</button>`:`<button class="p go" data-open="${o.no}">${act.l}</button>`:'-'}</td></tr>`}),'Belum ada tagihan jenis ini.')}</div>`},
 riwayat,alur,peta,
 ch_wa:()=>chan('wa'),ch_reseller:()=>chan('reseller'),ch_dropship:()=>chan('dropship'),ch_mitra:()=>chan('mitra'),ch_retail:()=>chan('retail'),
 products(){const pr=seePrice();return `<div class="card">${tbl(['SKU','Produk'].concat(pr?['Harga','Harga grosir']:[],['Tersedia','Sumber']),S.products.map(p=>{const b=bal(p.sku);return `<tr><td>${esc(p.sku)}</td><td>${esc(p.nama)}</td>${pr?`<td>${rp(p.harga)}</td><td>${rp(p.hr)}</td>`:''}<td>${b.f-b.p}</td><td>${p.erp?'ERP':'Contoh'}</td></tr>`}))}</div>`},
@@ -582,7 +577,7 @@ home(){const c=f=>S.orders.filter(f).length;
   const ok=t=>groups().some(g=>g[4].some(p=>p[0]===t)),k=(n,l,t)=>t&&ok(t)?`<button class="kpi" data-tab="${t}"><b>${n}</b><span>${l}</span></button>`:`<div class="kpi"><b>${n}</b><span>${l}</span></div>`;
   return `<div class="kpis">${k(mine().length,'Menunggu aksi saya','queue')}${k(c(o=>o.status==='Menunggu Validasi'),'Menunggu validasi bayar','bayar')}${k(c(o=>o.status==='Menunggu Stok'),'Menunggu stok','stock')}${k(S.orders.length,'Total order')}</div>
   <div class="card"><div class="row sb" style="margin-bottom:10px"><h2 style="margin:0">Semua order</h2><input id="q" style="width:320px" placeholder="Cari nomor, pembeli, atau resi" value="${esc(S.filter)}" aria-label="Cari order"></div><div id="list">${list()}</div></div>
-  <div class="card"><h2>Skenario uji</h2><ol class="steps"><li>CRM transfer: ORD-0001, unggah bukti, lalu Finance validasi.</li><li>COD: ORD-0003 langsung bisa diproses gudang.</li><li>Mitra termin: ORD-0002, setujui PO, buat surat jalan, kirim, lalu tagih saat jatuh tempo.</li><li>Dropship: ORD-0004, proses kirim, lalu Keuangan → Tagihan, majukan tanggal, buat tagihan.</li><li>Konsinyasi: buat PO Mitra dengan pembayaran Konsinyasi, kirim, lalu catat qty terjual.</li></ol></div>`},
+  <div class="card"><h2>Skenario uji</h2><ol class="steps"><li>CRM transfer: ORD-0001, unggah bukti, lalu Finance validasi.</li><li>COD: ORD-0003 langsung bisa diproses gudang.</li><li>Mitra termin: ORD-0002, setujui PO, buat surat jalan, kirim, lalu tagih saat jatuh tempo.</li><li>Dropship: ORD-0004, proses kirim, lalu Keuangan, Tagihan & Jatuh Tempo, majukan tanggal, buat tagihan.</li><li>Konsinyasi: buat PO Mitra dengan pembayaran Konsinyasi, kirim, lalu catat qty terjual.</li></ol></div>`},
 queue(){return `<div class="card"><h2>${who()}</h2>${tbl(OH,orderRows(mine()),'Semua tugas selesai. Tidak ada order yang menunggu peran ini.')}</div>`},
 new(){const ch=draft.ch, kl={wa:['crm'],reseller:['reseller'],dropship:['dropshipper'],mitra:['agen'],retail:['retail','crm']}[ch];
   const bs=S.buyers.filter(b=>kl.includes(b.kl));
@@ -606,7 +601,7 @@ buyers(){const hide=team()==='wh',k=buyKl,pr=seePrice();
   const kpi=[[bs.length,'Pembeli'],[inKl.length,'Order'],[inKl.filter(o=>!['Selesai','Dibatalkan','Diretur'].includes(o.status)).length,'Order berjalan']].concat(pr?[[paidSum(inKl),'Nilai lunas']]:[]);
   return `<div class="tabs" role="tablist">${Object.entries(KLAS).map(([x,v])=>`<button role="tab" aria-selected="${x===k}" data-kl="${x}">${v[0]} <i class="pill">${S.orders.filter(o=>B(o.buyer).kl===x).length}</i></button>`).join('')}</div>
   <div class="kpis">${kpi.map(([n,l])=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
-  <div class="card"><h2>Data ${KLAS[k][0]}</h2>${tbl(hide?['ID','Nama','Order','Catatan','Alamat kirim']:['ID','Nama','Order','Catatan','Telepon','Alamat','Deposit / termin'],bs.map(b=>{const btn=`<button data-buy="${b.id}" aria-pressed="${b.id===buyId}">${S.orders.filter(o=>o.buyer===b.id).length} order</button>`;const cat=`<button class="lk" data-who="${b.id}">${b.notes?.length?b.notes.length+' catatan':'+ Catatan'}</button>`;return hide?`<tr><td>${b.id}</td><td>${esc(b.nama)}</td><td>${btn}</td><td>${cat}</td><td>${esc(b.alamat)}</td></tr>`:`<tr><td>${b.id}</td><td>${esc(b.nama)}</td><td>${btn}</td><td>${cat}</td><td>${esc(b.tlp)}</td><td>${esc(b.alamat)}</td><td>${b.deposit!=null?rp(b.deposit):b.termin?b.termin+' hari':'–'}</td></tr>`}),'Belum ada pembeli di klasifikasi ini.')}</div>
+  <div class="card"><h2>Data ${KLAS[k][0]}</h2>${tbl(hide?['ID','Nama','Order','Catatan','Alamat kirim']:['ID','Nama','Order','Catatan','Telepon','Alamat','Deposit / termin'],bs.map(b=>{const btn=`<button data-buy="${b.id}" aria-pressed="${b.id===buyId}">${S.orders.filter(o=>o.buyer===b.id).length} order</button>`;const cat=`<button class="lk" data-who="${b.id}">${b.notes?.length?b.notes.length+' catatan':'+ Catatan'}</button>`;return hide?`<tr><td>${b.id}</td><td>${esc(b.nama)}</td><td>${btn}</td><td>${cat}</td><td>${esc(b.alamat)}</td></tr>`:`<tr><td>${b.id}</td><td>${esc(b.nama)}</td><td>${btn}</td><td>${cat}</td><td>${esc(b.tlp)}</td><td>${esc(b.alamat)}</td><td>${b.deposit!=null?rp(b.deposit):b.termin?b.termin+' hari':'-'}</td></tr>`}),'Belum ada pembeli di klasifikasi ini.')}</div>
   <div class="card"><div class="row sb" style="margin-bottom:8px"><h2 style="margin:0">Order: ${buyId?esc(B(buyId).nama):KLAS[k][0]}</h2>${buyId?'<button data-buy="">Tampilkan semua</button>':''}</div>${tbl(OH,orderRows(ords),'Belum ada order. Buat lewat Master → Transaksi Baru.')}</div>
   ${['all','mp'].includes(team())?`<div class="card"><h2>Tambah ${KLAS[k][0]}</h2><form id="bf" class="form"><label>Nama<input id="b-nama" required></label><label>Telepon<input id="b-tlp" required></label><label>Alamat<input id="b-al" required></label><div><button class="p big">Simpan pembeli</button></div></form></div>`:''}`},
 stock(){const can2=['demo','adm2','leader'].includes(S.role);
@@ -664,7 +659,7 @@ function preview(d){
   ${m.totals.length?`<p style="text-align:right">${m.totals.map(esc).join('<br>')}</p>`:''}${m.note?`<p>${esc(m.note)}</p>`:''}
   ${m.signs.length?`<div class="sign">${m.signs.map((x,i)=>`<div>${x}<br><br>${m.ttd?`<i style="font-size:16px">${esc(m.ttd[i])}</i>`:''}<br>(${m.ttd?esc(m.ttd[i]):'..........'})</div>`).join('')}</div>`:''}<p style="font-size:11px">Contoh prototipe, bukan dokumen resmi.</p></div>`;
 }
-/* PDF sederhana tanpa pustaka luar */
+
 function pdfPage(d){
   const m=model(d),W=m.label?283:595,H=m.label?425:842,x0=m.label?18:40,ops=[];let y=H-(m.label?30:48);
   const clean=t=>String(t).replace(/[\u2013\u2014]/g,'-').replace(/[^\x20-\xff]/g,'?').replace(/[\\()]/g,'\\$&');
@@ -699,9 +694,9 @@ let downloads=null,dlState='load';
 window.jembatan?.use?window.jembatan.use('downloads').then(x=>{downloads=x;dlState=x?'ok':'no'},()=>dlState='no'):dlState='no';
 async function download(list,name){
   if(!list.length)return say('Belum ada dokumen untuk diunduh.');
-  if(!downloads)return say(dlState==='load'?'Fitur unduh sedang disiapkan, coba lagi sebentar.':'Unduh tidak tersedia di tampilan ini. Buka prototipe lewat claude.ai.');
+  if(!downloads)return say(dlState==='load'?'Unduhan belum siap. Coba lagi sebentar.':'Tampilan ini tidak bisa mengunduh. Buka prototipe lewat claude.ai.');
   try{await downloads.save({filename:name,data:makePdf(list)});say(name+' diunduh')}
-  catch(e){say(e?.code==='declined'?'Unduhan dibatalkan.':e?.code==='rate_limited'?'Tunggu sebentar, lalu coba lagi.':'Unduh gagal ('+(e?.code||'tidak diketahui')+').')}
+  catch(e){say(e?.code==='declined'?'Unduhan dibatalkan.':e?.code==='rate_limited'?'Tunggu sebentar, lalu coba lagi.':'Unduhan gagal ('+(e?.code||'tidak diketahui')+').')}
 }
 const defaults=a=>Object.fromEntries((a.fields||[]).map(f=>[f[0],f[2]]));
 function samples(){
@@ -751,7 +746,7 @@ function importData(type,text,mask){
   }
   return `Selesai: ${add} ditambah, ${upd} diperbarui, ${skip} dilewati.`;
 }
-/* dokumen yang seharusnya ada per order: [jenis, kode, dibuat saat, sudah waktunya?, status log acuan] */
+
 const pernah=(o,...s)=>o.hist.some(h=>s.includes(h.to));
 const keluar=o=>pernah(o,'Dikirim')||o.hist.some(h=>h.note?.startsWith('Scan out'));
 function wajib(o){
@@ -764,7 +759,7 @@ function wajib(o){
   else if(tf||o.bayar==='deposit')add('Invoice','INV','pembayaran valid',!!o.lunas,'Menunggu Validasi');
   else if(o.bayar==='cod')add('Invoice','INV','order disimpan',true);
   if(tf||o.bayar==='deposit')add('Kwitansi','KW','pembayaran valid',!!o.lunas,'Menunggu Validasi');
-  /* order ambil di tempat dari alur lama tidak pernah lewat gudang */
+  
   if(pernah(o,'Verifikasi Admin')||!DONE.includes(o.status)){
     if(m)add('Surat jalan','SJ','Admin 1 mengatur kirim',!!o.sj,'Siap Diambil');
     add('Manifes','MNF','scan out',keluar(o),'Dikirim')}
@@ -776,7 +771,7 @@ function wajib(o){
   return w;
 }
 const punya=(o,j)=>S.docs.filter(d=>d.order===o.no&&d.jenis===j);
-/* data yang sudah tersimpan dilengkapi dokumen yang belum pernah dibuat */
+
 function lengkapi(){for(const o of S.orders){if(o.status==='Dibatalkan')continue;for(const [j,pre,,due,st] of wajib(o))if(due&&j!=='Tagihan'&&!punya(o,j).length){
   const t=(o.hist.find(h=>h.to===st)||o.hist[0]).t;lampir(o,j,pre,{t,...(j==='Bukti transfer'?{jumlah:o.ajuan||o.dibayar||total(o)}:{}),...(j==='Laporan konsinyasi'?{lap:o.items.map(i=>[i.sku,terjual(o,i.sku),i.qty-terjual(o,i.sku)])}:{})})}}
   for(const d of S.docs.filter(d=>d.jenis==='Bukti penerimaan barang'))if(!S.docs.some(x=>x.jenis==='Surat jalan supplier'&&x.untuk===d.no)&&!S.docs.some(x=>x.jenis==='Surat jalan supplier'&&x.buy.sku===d.buy.sku&&x.buy.q===d.buy.q&&x.t===d.t))S.docs.push({no:'SJS-'+String(++S.docSeq).padStart(4,'0'),jenis:'Surat jalan supplier',order:null,buy:d.buy,t:d.t,untuk:d.no})}
@@ -839,7 +834,7 @@ const nav=document.getElementById('nav'),rail=document.getElementById('rail'),cr
 role.innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
 role.onchange=()=>{S.role=role.value;render()};
 let armed=false;
-document.getElementById('reset').onclick=e=>{const btn=e.target;if(!armed){armed=true;btn.textContent='Klik lagi untuk hapus';setTimeout(()=>{armed=false;btn.textContent='Ulang data'},3000);return}armed=false;btn.textContent='Ulang data';tTab='tempo';draft={ch:'wa',items:[{sku:'SRM-01',qty:1}]};S=seed();render()};
+document.getElementById('reset').onclick=e=>{const btn=e.target;if(!armed){armed=true;btn.textContent='Klik lagi untuk hapus';setTimeout(()=>{armed=false;btn.textContent='Kembalikan data contoh'},3000);return}armed=false;btn.textContent='Kembalikan data contoh';tTab='tempo';draft={ch:'wa',items:[{sku:'SRM-01',qty:1}]};S=seed();render()};
 dlg.addEventListener('close',()=>{if(dlg.open)return;openNo=null;document.body.appendChild(toast)});
 document.getElementById('theme').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';render()};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
@@ -893,12 +888,12 @@ document.addEventListener('submit',e=>{e.preventDefault();const g=i=>document.ge
 function start(data){
   let s=data&&data.S;if(!s){try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
   S=s&&s.orders?s:seed();
-  /* PO mitra lama yang sudah disetujui dilengkapi invoice dan jatuh tempo */
+  
   for(const o of S.orders)if(o.ch==='mitra'&&!['Cek Qty','Review Finance','Menunggu Persetujuan','Dibatalkan'].includes(o.status))terbitInvoice(o);
-  /* picking list, packing list, dan label resi sudah ada di WMS, jadi tidak dibuat di sini */
+  
   S.docs=S.docs.filter(d=>!['Picking list','Packing list','Label pengiriman'].includes(d.jenis));if(!DOCS.includes(docFilter))docFilter='';
   lengkapi();
-  /* data tersimpan dari alur lama: tahap approval dan serah terima kembali ke Siap Scan, istilah jadi konsinyasi */
+  
   for(const o of S.orders){if(['Menunggu Approval','Siap Serah Terima'].includes(o.status))log(o,'Siap Scan','Alur baru: cukup scan out','demo');
     for(const h of o.hist){if(h.to==='Rekonsiliasi')h.to='Konsinyasi';if(h.note)h.note=h.note.replace('pembayaran rekonsiliasi','pembayaran konsinyasi')}}
   render();

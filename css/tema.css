@@ -1,10 +1,6 @@
-/* Tampilan bersama untuk keempat sistem: satu huruf, satu warna dasar, satu bentuk tombol.
-   Warna aksen tiap sistem sama dengan warna penandanya di kerangka. */
 :root[data-sistem]{--f:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-sistem] body{font-family:var(--f)}
 :root[data-sistem] :is(button,input,select){font-family:inherit}
-
-/* S1 Barang Datang */
 :root[data-sistem=s1]{--bg:#f5f5f2;--panel:#fff;--panel2:#fff;--ink:#101418;--mut:#596069;--line:#dedfdc;--edge:#b9bdbf;--acc:#13743a;--accink:#fff;--accbg:#e3f3e8;color-scheme:light}
 :root[data-sistem=s1][data-theme=dark]{--bg:#101418;--panel:#191f25;--panel2:#12171c;--ink:#edf0f2;--mut:#a4adb6;--line:#303840;--edge:#59636d;--acc:#5fd08b;--accink:#0b1a11;--accbg:#183425;color-scheme:dark}
 [data-sistem=s1] body{font-size:15px}
@@ -32,13 +28,9 @@
 [data-sistem=s1] .nitem{border-left:0;margin:1px 8px;width:calc(100% - 16px);border-radius:8px!important;padding:9px 10px;opacity:1}
 [data-sistem=s1] .nitem.on{color:var(--acc);font-weight:700}[data-sistem=s1] .ngrp{padding-left:18px}
 @media(max-width:600px){[data-sistem=s1] :is(input,select,textarea){font-size:16px}}
-
-/* S2 Order */
 :root[data-sistem=s2]{--bg:#f5f5f2;--ink:#101418;--mut:#596069;--line:#dedfdc;--rail:#101418}
 :root[data-sistem=s2][data-theme=dark]{--bg:#101418;--card:#191f25;--ink:#edf0f2;--mut:#a4adb6;--line:#303840;--rail:#0a0d10}
 [data-sistem=s2] .title h2{font-weight:700}
-
-/* S3 Monitoring gudang */
 :root[data-sistem=s3]{--bg:#f5f5f2;--ink:#101418;--mute:#596069;--line:#dedfdc;--acc:#0b6478;--soft:#e0f0f4;color-scheme:light}
 :root[data-sistem=s3][data-theme=dark]{--bg:#101418;--card:#191f25;--ink:#edf0f2;--mute:#a4adb6;--line:#303840;--acc:#6bc9de;--acc-ink:#06181d;--soft:#16333c;color-scheme:dark}
 [data-sistem=s3] h1{font-size:30px;line-height:1.1}[data-sistem=s3] .sub{margin-top:6px}
@@ -46,8 +38,6 @@
 [data-sistem=s3] :is(.btn,.chip,input,select,textarea){border-radius:8px}
 [data-sistem=s3] small,[data-sistem=s3] .bar label,[data-sistem=s3] .pill{font-size:13px}
 [data-sistem=s3] .btn:hover{background:var(--soft)}
-
-/* S4 Sampel dan KOL */
 [data-sistem=s4] nav{background:light-dark(#fff,#191f25);color:var(--ink);border-right:1px solid var(--line)}
 :root[data-sistem=s4]{--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#edf0f2);--soft:light-dark(#596069,#a4adb6);--line:light-dark(#dedfdc,#303840);--fill:light-dark(#f5f5f2,#191f25)}
 [data-sistem=s4] nav button{color:var(--ink)}
@@ -62,3 +52,9 @@
 [data-sistem=s1][data-theme=light] .tg.u{color:#fff}
 [data-sistem=s4] .sep{color:var(--soft)}
 [data-sistem=s4] .fc text{font-family:var(--f)}
+[data-act=theme],[data-sistem=s2] #theme{display:none}
+[data-sistem=s1] :is(th,td){padding:10px 7px}
+[data-sistem=s1] td{font-size:14px}
+[data-sistem=s1] .tbl :is(th,td):last-child:has(.btn),[data-sistem=s1] .tbl:has(td:last-child .btn) th:last-child{position:sticky;right:0;background:var(--panel)}
+[data-sistem=s1] .demo{padding:6px 12px}[data-sistem=s1] .demo span{flex:1 1 200px}
+[data-sistem=s4] .tag{display:inline-block;text-transform:lowercase}[data-sistem=s4] .tag::first-letter{text-transform:uppercase}

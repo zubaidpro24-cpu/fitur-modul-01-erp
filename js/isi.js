@@ -1,15 +1,10 @@
-/* Isi rangkuman: daftar sistem, halaman, dan panduannya.
-   Halaman: [id di sistem asli, nama, kegunaan]. Urutannya menentukan kode, misalnya S1-01.
-   Angka keempat dipakai kalau kodenya tidak lagi sama dengan urutan, supaya kode lama tetap. */
+
 const SISTEM = [
   {
     k: 's1', nama: 'Barang Datang', asal: 'Prototipe ERP Barang Datang NaturaNest', url: 'https://claude.ai/code/artifact/e1d37c4e-fb7c-43b0-aede-ad32aa7f6988',
-    ringkas: 'Barang supplier dicatat, disahkan, lalu masuk QC.',
-    untuk: 'Mencatat barang yang turun dari supplier, menghitung tanpa melihat qty PO, mengesahkan dengan PIN, lalu memeriksa kualitasnya.',
-    peran: 'Admin Scan Gudang, Picker / Packer, Manager (Pengesah dokumen), Gudang Admin, Pengadaan',
-    reset: 'Tombol Reset data contoh di bagian atas halaman',
+    reset: 'Tombol Kembalikan data contoh di bagian atas halaman',
     coba: 'Menerima barang dari PO sampai lolos QC', mulai: 'buat',
-    langkah: ['Masuk sebagai Admin Scan Gudang, lalu buka Buat Penerimaan.', 'Pilih Purchase Order, tekan Isi contoh, lalu Kunci hitungan dan lihat selisih.', 'Kalau ada selisih, pilih kode alasan. Tekan Kirim untuk disahkan.', 'Ganti peran ke Manager (Pengesah dokumen), buka Pantau Barang Datang, lalu tekan Sahkan. PIN demo: 1234.', 'Buka penerimaan itu, tekan Isi hasil QC, dan isi jumlah yang rusak kalau ada.'],
+    langkah: ['Masuk sebagai Admin Scan Gudang, lalu buka Buat Penerimaan.', 'Pilih PO, tekan Isi contoh, lalu Kunci hitungan.', 'Kalau ada selisih, pilih kode alasan. Tekan Kirim ke manager.', 'Ganti peran ke Manager (Pengesah dokumen), buka Pantau Barang Datang, lalu tekan Sahkan. PIN demo: 1234.', 'Buka penerimaan itu, tekan Isi hasil QC, dan isi jumlah yang rusak kalau ada.'],
     hasil: 'Status menjadi QC selesai. Kalau ada barang rusak, draf retur ke supplier dibuat.',
     hal: [
       ['pantau', 'Pantau Barang Datang', 'Melihat PO yang ditunggu, penerimaan yang menunggu PIN, QC, dan selisih dalam satu layar. Tekan Terima pada PO untuk mulai mencatat.'],
@@ -28,10 +23,7 @@ const SISTEM = [
   },
   {
     k: 's2', nama: 'Order', asal: 'Prototipe Modul Order ERP', url: 'https://claude.ai/code/artifact/c5bd962d-9cdb-4db6-9f75-9fde66346bd3',
-    ringkas: 'Order dari lima kanal, dari pembayaran sampai dikirim.',
-    untuk: 'Mencatat order WA / CRM, reseller, dropship, PO mitra, dan retail, lalu memprosesnya lewat Finance dan gudang sampai dikirim dan ditagih.',
-    peran: 'Demo (semua akses), Admin order (CS), Admin 1, Leader, Admin 2 (stok), Picker, Packer, Staf Finance, Manajemen',
-    reset: 'Tombol Ulang data di kanan atas, tekan dua kali',
+    reset: 'Tombol Kembalikan data contoh di kanan atas, tekan dua kali',
     coba: 'Memproses order WA dari bayar sampai dikirim', mulai: 'ch_wa',
     langkah: ['Biarkan Masuk sebagai di Demo (semua akses) supaya semua tombol muncul.', 'Tekan + Order WA / CRM, pilih pembeli dan barang, lalu Simpan order.', 'Tekan tombol oranye di detail order untuk mengunggah bukti, lalu memvalidasi pembayaran.', 'Teruskan tombol oranye berikutnya: atur kirim, ambil, kemas, lalu scan out.', 'Buka Riwayat Order untuk melihat semua langkah yang tercatat.'],
     hasil: 'Status menjadi Dikirim, stok fisik berkurang, dan manifes dibuat otomatis. Kelengkapan dokumennya bisa dicek di halaman Dokumen.',
@@ -67,10 +59,7 @@ const SISTEM = [
   },
   {
     k: 's3', nama: 'Monitoring Gudang', asal: 'Monitoring barang gudang PUSAT', url: 'https://claude.ai/code/artifact/b71ab817-0f81-494f-bd15-0bc2b7b74514',
-    ringkas: 'Barang keluar dan masuk gudang PUSAT, lengkap dengan kode BK dan BM.',
-    untuk: 'Memantau barang keluar (kode BK) dan masuk (kode BM) di gudang PUSAT, termasuk retur yang belum dipilah, stok, PO, dan penyesuaian.',
-    peran: 'Tidak ada pilihan peran. Semua orang melihat halaman yang sama.',
-    reset: 'Tombol Ulang dari awal di bagian atas untuk simulasi. Untuk daftar kode, tombol Kembalikan ke SOP di Pengaturan.',
+    reset: 'Tombol Kembalikan data awal di bagian atas untuk simulasi. Untuk daftar kode, tombol Kembalikan ke SOP di Pengaturan.',
     coba: 'Memilah retur yang belum punya kode', mulai: 'mov',
     langkah: ['Tekan Jeda supaya data simulasi berhenti bertambah.', 'Buka Pergerakan barang, lalu tekan tab Retur belum dipilah.', 'Tekan Buka pada satu baris, lalu pilih kode BM yang sesuai.', 'Kembali ke Ringkasan dan lihat jumlah retur yang masih perlu dipilah.'],
     hasil: 'Baris retur pindah ke kode yang dipilih, dan rekap per kode ikut berubah.',
@@ -87,17 +76,14 @@ const SISTEM = [
   },
   {
     k: 's4', nama: 'Sampel & KOL', asal: 'Monitoring Sampel dan KOL Gudang', url: 'https://claude.ai/code/artifact/8b4b5dd6-08dc-49e1-b848-96dde765592a',
-    ringkas: 'Stok sampel, KOL, affiliate, dan gift, dari permintaan sampai scan di WMS.',
-    untuk: 'Mengelola stok sampel, KOL, affiliate, dan gift: order, permintaan tambah stok, persetujuan leader, transfer, scan di WMS, dan barang keluar.',
-    peran: 'Admin Sampel, Admin KOL, Tim Gudang, Leader Gudang, Leader Marketing, Admin Master',
-    reset: 'Tombol Reset data contoh di menu',
+    reset: 'Tombol Kembalikan data contoh di menu',
     coba: 'Meminta tambah stok KOL sampai discan', mulai: 'req',
-    langkah: ['Login Admin KOL 1, pilih produk dan jumlah, lalu ajukan.', 'Ganti ke Leader Marketing 1 dan tekan Setujui.', 'Ganti ke Leader Gudang 1 dan tekan Setujui. Transfer dibuat otomatis.', 'Ganti ke Petugas Gudang 1, tekan Buka Scan WMS, pilih transfernya, lalu scan semua barang.', 'Lihat hasilnya di Stok Persediaan dan Transfer Stok.'],
+    langkah: ['Masuk sebagai Admin KOL 1, pilih produk dan jumlah, lalu ajukan.', 'Permintaan langsung masuk ke Leader Gudang. Leader Marketing hanya menerima info dan bisa menghapusnya.', 'Ganti ke Leader Gudang 1 dan tekan Setujui. Transfer dibuat otomatis.', 'Ganti ke Petugas Gudang 1, tekan Buka Scan WMS, pilih transfernya, lalu scan semua barang.', 'Lihat hasilnya di Stok Persediaan dan Transfer Stok.'],
     hasil: 'Stok kanal bertambah setelah semua unit discan, dan permintaan berstatus Selesai.',
     hal: [
       ['order', 'Order & Fulfillment', 'Admin input order tanpa nomor resi, lalu Tim Gudang picking dan packing.'],
       ['stock', 'Stok Persediaan', 'Stok fisik, dipesan, dan tersedia per kanal.'],
-      ['req', 'Permintaan Stok', 'Meminta tambah stok dan persetujuan kedua leader.'],
+      ['req', 'Permintaan Stok', 'Meminta tambah stok dan persetujuan Leader Gudang. Leader Marketing menerima info dan bisa menghapus permintaan.'],
       ['transfer', 'Transfer Stok', 'Memindahkan stok dengan persetujuan, lalu menerima hasil scan dari WMS.'],
       ['out', 'Barang Keluar', 'Riwayat pengeluaran order dan transfer, terisi otomatis.'],
       ['master', 'Master Data & Role', 'Pengguna, role, dan hak akses.'],
@@ -107,3 +93,38 @@ const SISTEM = [
     ]
   }
 ];
+const STATUS = {
+  s1: { baru: 'pantau riwayat poriwayat rekon hp peran', ubah: 'buat detail kode', tetap: 'qc' },
+  s2: { baru: 'ch_wa ch_reseller ch_dropship ch_mitra ch_retail riwayat queue docs impor qty pantau tagihan bayar review mgr', ubah: 'home new buyers stock report', tetap: 'products kirim ambil kemas scan' },
+  s3: { baru: 'sum mov brd stk doc set', ubah: '', tetap: '' },
+  s4: { baru: 'stock req transfer out', ubah: 'master', tetap: 'order wms' }
+};
+const TAHAP = [
+  { s: 's1', hal: 'buat', x: 322, y: 262, nama: 'Hitung', judul: 'Petugas menghitung tanpa melihat qty PO',
+    isi: 'Jumlah di PO baru terlihat setelah hitungan dikunci. Kalau ada selisih, petugas wajib memilih kode alasan.',
+    coba: 'Pilih PO, tekan Isi contoh, lalu Kunci hitungan.' },
+  { s: 's1', hal: 'pantau', x: 462, y: 262, nama: 'Sahkan', judul: 'Manager mengesahkan dengan PIN',
+    isi: 'PO yang belum datang, QC, dan selisih hitungan ada di layar yang sama.',
+    coba: 'Ganti peran ke Manager (Pengesah dokumen), lalu tekan Sahkan. PIN demo: 1234.' },
+  { s: 's2', hal: 'ch_wa', x: 640, y: 218, nama: 'Order', judul: 'Order masuk dari lima kanal',
+    isi: 'WA / CRM, reseller, dropship, PO mitra, dan retail. Semuanya keluar lewat scan out gudang.',
+    coba: 'Tekan + Order WA / CRM, pilih pembeli dan barang, lalu Simpan order.' },
+  { s: 's2', hal: 'bayar', x: 790, y: 274, nama: 'Bayar', judul: 'Finance mengecek pembayaran transfer dulu',
+    isi: 'Gudang memproses order transfer setelah buktinya diterima. Order COD langsung diproses.',
+    coba: 'Tekan Terima bukti pada satu order dan lihat statusnya berubah.' },
+  { s: 's2', hal: 'scan', x: 902, y: 262, nama: 'Scan out', judul: 'Stok berkurang saat paket discan out',
+    isi: 'Manifes dibuat otomatis. Leader bisa melihat paket yang keluar tanpa perlu menyetujui.',
+    coba: 'Tekan Scan out paket, lalu buka Pantauan Leader untuk melihat manifesnya.' },
+  { s: 's4', hal: 'wms', x: 936, y: 122, nama: 'Sampel & KOL', judul: 'Order sampel dan KOL juga discan out',
+    isi: 'Admin tidak perlu mengisi nomor resi. Stok sampel, KOL, affiliate, dan gift dicatat terpisah.',
+    coba: 'Masuk sebagai Petugas Gudang 1, lalu tekan Simulasi scan out.' },
+  { s: 's3', hal: 'sum', x: 1050, y: 262, nama: 'Pantau', judul: 'Barang keluar dan masuk punya kode BK dan BM',
+    isi: 'Retur yang belum dipilah dan stok akhir gudang PUSAT juga terlihat di sini.',
+    coba: 'Buka Pergerakan barang, lalu pilih kode untuk satu retur yang belum dipilah.' }
+];
+const SAMBUNGAN = {
+  s1: 'Barang lolos QC menambah stok. Yang rusak masuk ke draf retur supplier.',
+  s2: 'Order memesan stok, lalu scan out menguranginya. Retur menambahnya lagi.',
+  s4: 'Permintaan yang disetujui Leader Gudang memindahkan stok ke sampel atau KOL setelah discan.',
+  s3: 'Setiap barang masuk dan keluar dari S1, S2, dan S4 tampil dengan kode BM atau BK.'
+};

@@ -24,5 +24,8 @@ Tombol unduh (CSV dan PDF) hanya berfungsi saat mockup dibuka sebagai artifact d
 - `index.html`: kerangka, halaman awal, dan panduan
 - `js/isi.js`: daftar sistem, halaman, kode halaman, dan teks panduan
 - `js/kerangka.js`: tab sistem, pilihan halaman, dan tema
+- `js/pentas.js`: gambar gudang di Beranda dan mode presentasi
+- `js/gerak.js`: efek tombol, kartu, dan gulir
 - `js/jembatan.js`: penghubung kerangka dengan tiap sistem
 - `css/tema.css`: penyesuaian tampilan tiap sistem
+- `gambar/`: gambar pratinjau halaman, terang dan gelap

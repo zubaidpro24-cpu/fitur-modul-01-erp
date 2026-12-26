@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Mockup interaktif berbahasa Indonesia untuk monitoring stok persediaan sampel, KOL, affiliate, dan gift di gudang. Bisa mencoba order, permintaan stok, persetujuan, transfer dengan scan, mengunduh surat transfer, serta melihat panduan, flowchart alur sistem, dan peta halaman. Tampilan putih dengan menu biru dan penanda alur status.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <script src="../js/jembatan.js"></script>
+<script src="../js/gerak.js"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#14161a,#eceef2);--soft:light-dark(#5a5f69,#a5abb6);--line:light-dark(#dcdde0,#2b303a);--fill:light-dark(#f4f4f2,#181c24);--blue:light-dark(#1238d6,#8ea6ff);--on:light-dark(#fff,#0e1116);--nav:light-dark(#1238d6,#13246f);--yellow:#ffc933}
 :root[data-theme=light]{color-scheme:light}
@@ -18,7 +19,6 @@ h1,h2,p,ol{margin:0}
 h1{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
 h2{font-size:19px;line-height:1.25;font-weight:700}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
-
 svg[hidden]{display:none}
 .shell{display:grid;grid-template-columns:276px minmax(0,1fr);min-height:100vh}
 nav{background:var(--nav);color:#fff;padding:24px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;overflow-y:auto}
@@ -36,14 +36,12 @@ nav .reset{margin-top:auto;border:1px solid #ffffff80;justify-content:center}
 .tag{font-size:11px;line-height:1;font-weight:700;padding:5px 7px;border-radius:4px;background:#e4e5e8;color:#23262d;flex:none}
 .tag[data-t=BARU]{background:var(--yellow);color:#2b2000}
 .tag[data-t=DITAMBAH]{background:#ffe9ad;color:#4a3500}
-
 main{padding:32px clamp(16px,3vw,44px) 24px;display:flex;flex-direction:column;gap:20px;container-type:inline-size;max-width:1500px;width:100%}
 header{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:flex-end}
 header>div{flex:1 1 320px}
 header p{color:var(--soft);margin-top:6px}
 header label{flex:0 1 300px}
 .about{display:flex;gap:10px;align-items:center}
-
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
 input,select{height:44px;width:100%;padding:0 12px;border:1px solid light-dark(#8b909b,#5d6573);border-radius:6px;background:var(--bg);font-size:16px;font-weight:400}
 input:hover,select:hover{border-color:var(--ink)}
@@ -53,7 +51,6 @@ input:hover,select:hover{border-color:var(--ink)}
 .alt,.who button{background:var(--bg);color:var(--ink);border-color:light-dark(#8b909b,#5d6573)}
 .alt:hover,.who button:hover{background:var(--fill);border-color:var(--ink)}
 .go:active,.alt:active{transform:translateY(1px)}
-
 details{border-block:1px solid var(--line)}
 summary{cursor:pointer;font-weight:700;padding:13px 0}
 summary::marker{color:var(--blue)}
@@ -63,7 +60,6 @@ details>p{margin-top:14px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:22px;height:22px;border-radius:50%;background:var(--blue);color:var(--on);font-size:13px;font-weight:700;display:grid;place-items:center}
 .who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px}
 .who button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
 .page{display:flex;flex-direction:column;gap:32px;margin-top:8px}
 .form{background:var(--fill);border-radius:10px;padding:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
 .form h2{flex-basis:100%}
@@ -75,7 +71,6 @@ details>p{margin-top:14px}
 .flow li:last-child::before{right:auto;width:0}
 .flow li::after{content:"";position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--blue)}
 .flow li:last-child::after{background:var(--yellow)}
-
 .lines{flex:1 1 100%;display:grid;gap:12px;justify-items:start}
 .line{display:flex;gap:12px;align-items:flex-end;width:100%;max-width:640px}
 .line .w{flex-basis:140px}
@@ -166,7 +161,6 @@ td>.acts:first-child{margin-top:0}
 .sep{padding:14px 12px 4px;font-size:13px;color:#ffffffd0;flex:none}
 .toast{position:fixed;top:14px;left:calc(50% + 138px);translate:-50% 0;width:max-content;max-width:min(440px,calc(100vw - 32px));background:var(--ink);color:var(--bg);font-weight:600;padding:13px 20px;border-radius:8px;z-index:5;pointer-events:none;box-shadow:0 0 0 3px var(--bg)}
 .toast:empty{visibility:hidden}
-
 @container (max-width:920px){
 .list:not(.people) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .list:not(.people) :is(table,tbody){display:block}
@@ -210,6 +204,7 @@ h1{font-size:30px}
 .line .alt{padding:0 10px}
 header label{flex-basis:100%}
 }
+.go.del{background:#b91c1c;border-color:#b91c1c;color:#fff}
 </style>
 <link rel="stylesheet" href="../css/tema.css">
 </head>
@@ -220,13 +215,13 @@ header label{flex-basis:100%}
 <div class="shell">
 <nav aria-label="Menu utama"><div class="brand">ERP Sampel &amp; KOL</div>
 <div class="menu scroll"><template data-for="menu" data-as="m"><template data-if="m.sep"><div class="sep">Dokumentasi usulan</div></template><button onClick="{{ m.pick }}" aria-current="{{ m.on }}"><svg aria-hidden="true"><use href="#i-{{ m.key }}"></use></svg><span>{{ m.label }}</span><template data-if="m.todo"><b class="todo" aria-label="{{ m.todo }} perlu diproses">{{ m.todo }}</b></template><span class="tag" data-t="{{ m.tag }}">{{ m.tag }}</span></button></template></div>
-<button class="reset" onClick="{{ reset }}">Reset data contoh</button></nav>
+<button class="reset" onClick="{{ reset }}">Kembalikan data contoh</button></nav>
 <main>
 <header><div><h1>{{ title }}</h1><p>{{ roleInfo }}</p></div>
-<label class="">Simulasi login sebagai<select value="{{ me }}" onChange="{{ setMe }}"><template data-for="userOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label></header>
+<label class="">Masuk sebagai<select value="{{ me }}" onChange="{{ setMe }}"><template data-for="userOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label></header>
 <p class="about"><span class="tag" data-t="{{ tag }}">{{ tag }}</span><span>{{ tagNote }}</span></p>
 <template data-if="hasInfo"><div class="info"><div><strong>{{ info }}</strong><span>{{ infoSub }}</span></div><button class="go" onClick="{{ infoGo }}">{{ infoAct }}</button></div></template>
-<template data-if="isWork"><details open><summary>Panduan halaman ini: {{ g.goal }}</summary>
+<template data-if="isWork"><details><summary>Panduan halaman ini: {{ g.goal }}</summary>
 <ol class="steps"><template data-for="g.steps" data-as="p"><li>{{ p }}</li></template></ol>
 <p><strong>Hasil yang diharapkan:</strong> {{ g.result }}</p>
 <div class="who"><span>Ganti pengguna:</span><template data-for="g.who" data-as="p"><button onClick="{{ p.pick }}" aria-pressed="{{ p.on }}">{{ p.name }}</button></template></div></details></template>
@@ -238,20 +233,20 @@ header label{flex-basis:100%}
 <template data-if="isStock"><div class="page"><template data-if="seesAll"><div class="seg" role="group" aria-label="Pilih data Sampel atau KOL"><template data-for="groups" data-as="p"><button onClick="{{ p.pick }}" aria-pressed="{{ p.on }}">{{ p.label }}<span>{{ p.n }}</span></button></template></div></template><section class="list "><h2>Stok {{ grpFull }}</h2>
 <div class="scroll" data-empty="Belum ada stok."><table><thead><tr><th scope="col">SKU</th><th scope="col">Barang</th><th scope="col">Kanal</th><th scope="col" class="n">Stok fisik</th><th scope="col" class="n">Dipesan</th><th scope="col" class="n">Tersedia</th><th scope="col">Perbandingan</th><th scope="col" class="n">Stok gudang utama</th><th scope="col">Kondisi</th></tr></thead>
 <tbody><template data-for="stock" data-as="r"><tr><th scope="row">{{ r.sku }}</th><td>{{ r.name }}</td><td>{{ r.ch }}</td><td class="n">{{ r.phys }}</td><td class="n">{{ r.held }}</td><td class="n big">{{ r.free }}</td><td><span class="bar" role="img" aria-label="Tersedia {{ r.free }} dari {{ r.phys }}, batas minimum {{ r.min }}" style="--p: {{ r.phys }}; --f: {{ r.free }}; --m: {{ r.min }}; --c: {{ r.color }}"><i></i><b></b></span><span class="soft tiny">Batas minimum {{ r.min }}</span></td><td class="n">{{ r.main }}</td><td><span class="st" style="--c: {{ r.color }}">{{ r.state }}</span></td></tr></template></tbody></table></div></section></div></template>
-<template data-if="isReq"><div class="page"><div class="flowbox"><ol class="flow"><li>Tim Sampel/KOL mengajukan</li><li>{{ modeText }}</li><li>Leader Gudang menyetujui</li><li>Transfer otomatis masuk ke Tim Gudang</li></ol><template data-if="isMaster"><label>Peran Leader Marketing<select value="{{ reqMode }}" onChange="{{ setMode }}"><option value="approve">Harus menyetujui</option><option value="know">Mengetahui saja</option></select></label></template></div><template data-if="canRequest"><div class="form ask"><h2>Minta tambah stok ke gudang</h2>
+<template data-if="isReq"><div class="page"><div class="flowbox"><ol class="flow"><li>Tim Sampel/KOL mengajukan</li><li>Leader Marketing menerima info</li><li>Leader Gudang menyetujui</li><li>Transfer otomatis masuk ke Tim Gudang</li></ol></div><template data-if="canRequest"><div class="form ask"><h2>Minta tambah stok ke gudang</h2>
 <div class="lines"><template data-for="askLines" data-as="l"><div class="line"><label class="w">Produk {{ l.no }}<select value="{{ l.sku }}" onChange="{{ l.setSku }}"><template data-for="l.options" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label><label class="q">Jumlah<input type="number" min="1" value="{{ l.qty }}" onChange="{{ l.setQty }}"></label><template data-if="canDrop"><button class="alt" aria-label="Hapus produk {{ l.no }}" onClick="{{ l.drop }}">Hapus</button></template></div></template>
 <template data-if="canAdd"><button class="alt add" onClick="{{ addLine }}">+ Tambah produk</button></template><template data-if="allAdded"><span class="soft">Semua produk di kanal Anda sudah dimasukkan.</span></template></div>
 <label class="w">Keperluan<input value="{{ rNote }}" onChange="{{ setRNote }}"></label>
 <button class="go" onClick="{{ saveReq }}">{{ askLabel }}</button></div></template><section class="list "><h2>Permintaan penambahan stok</h2>
 <div class="scroll" data-empty="Belum ada permintaan stok."><table><thead><tr><th scope="col">No.</th><th scope="col">Produk dan qty</th><th scope="col">Keperluan</th><th scope="col">Diminta oleh</th><th scope="col">Leader Marketing</th><th scope="col">Leader Gudang</th><th scope="col">Status / aksi</th></tr></thead>
-<tbody><template data-for="reqs" data-as="r"><tr><th scope="row">{{ r.id }}</th><td><ul class="goods"><template data-for="r.goods" data-as="x"><li><span>{{ x.item }}</span><strong>{{ x.qty }}</strong></li></template></ul></td><td>{{ r.note }}</td><td>{{ r.by }}</td><td>{{ r.leadText }}<template data-if="r.canLead"><div class="acts"><button class="go" onClick="{{ r.leadOk }}">Setujui</button><button class="alt" onClick="{{ r.leadNo }}">Tolak</button></div></template><template data-if="r.canKnow"><div class="acts"><button class="alt" onClick="{{ r.know }}">Tandai diketahui</button></div></template></td><td>{{ r.proc }}</td><td><span class="st" style="--c: {{ r.color }}">{{ r.status }}</span><span class="track four" data-s="{{ r.status }}" style="--c: {{ r.color }}"></span><template data-if="r.canAct"><div class="acts"><button class="go" onClick="{{ r.approve }}">Setujui</button><button class="alt" onClick="{{ r.reject }}">Tolak</button></div></template></td></tr></template></tbody></table></div></section></div></template>
-<template data-if="isTransfer"><div class="page"><div class="flowbox"><ol class="flow"><li>Tim Gudang buat transfer</li><li>Leader Gudang setuju</li><li>Tim Sampel/KOL setuju</li><li>Gudang scan di WMS, stok berubah</li></ol><p class="soft">Alur ini untuk transfer yang dibuat manual. Transfer dari permintaan stok masuk otomatis dan langsung siap discan di WMS karena sudah disetujui di tahap permintaan.</p></div><template data-if="isGudang"><div class="form"><h2>Buat transfer / penambahan stok (khusus Tim Gudang)</h2><label class="w">Jenis<select value="{{ tType }}" onChange="{{ setTType }}"><template data-for="typeOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label><label class="w">Barang<select value="{{ tSku }}" onChange="{{ setTSku }}"><template data-for="skuOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label><label class="q">Jumlah<input type="number" min="1" value="{{ tQty }}" onChange="{{ setTQty }}"></label><button class="go" onClick="{{ saveTransfer }}">Ajukan ke Leader</button></div></template><section class="list "><h2>Daftar transfer</h2>
+<tbody><template data-for="reqs" data-as="r"><tr><th scope="row">{{ r.id }}</th><td><ul class="goods"><template data-for="r.goods" data-as="x"><li><span>{{ x.item }}</span><strong>{{ x.qty }}</strong></li></template></ul></td><td>{{ r.note }}</td><td>{{ r.by }}</td><td>{{ r.leadText }}<template data-if="r.canKnow"><div class="acts"><button class="alt" onClick="{{ r.know }}">Tandai diketahui</button></div></template></td><td>{{ r.proc }}</td><td><span class="st" style="--c: {{ r.color }}">{{ r.status }}</span><span class="track four" data-s="{{ r.status }}" style="--c: {{ r.color }}"></span><template data-if="r.canAct"><div class="acts"><button class="go" onClick="{{ r.approve }}">Setujui</button><button class="alt" onClick="{{ r.reject }}">Tolak</button></div></template><template data-if="r.canDrop"><div class="acts"><button class="alt" aria-label="Hapus {{ r.id }}" onClick="{{ r.dropAsk }}">Hapus</button></div></template><template data-if="r.askDrop"><p class="soft">{{ r.dropInfo }}</p><div class="acts"><button class="go del" onClick="{{ r.drop }}">Ya, hapus</button><button class="alt" onClick="{{ r.dropNo }}">Batal</button></div></template></td></tr></template></tbody></table></div></section></div></template>
+<template data-if="isTransfer"><div class="page"><div class="flowbox"><ol class="flow"><li>Tim Gudang buat transfer</li><li>Leader Gudang setuju</li><li>Tim Sampel/KOL setuju</li><li>Gudang scan di WMS, stok berubah</li></ol><p class="soft">Alur ini untuk transfer yang dibuat manual. Transfer dari permintaan stok masuk otomatis dan langsung siap discan di WMS karena sudah disetujui di tahap permintaan.</p></div><template data-if="isGudang"><div class="form"><h2>Buat transfer / penambahan stok (khusus Tim Gudang)</h2><label class="w">Jenis<select value="{{ tType }}" onChange="{{ setTType }}"><template data-for="typeOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label><label class="w">Barang<select value="{{ tSku }}" onChange="{{ setTSku }}"><template data-for="skuOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label><label class="q">Jumlah<input type="number" min="1" value="{{ tQty }}" onChange="{{ setTQty }}"></label><button class="go" onClick="{{ saveTransfer }}">Ajukan ke Leader Gudang</button></div></template><section class="list "><h2>Daftar transfer</h2>
 <div class="scroll" data-empty="Belum ada transfer."><table><thead><tr><th scope="col">No.</th><th scope="col">Jenis</th><th scope="col">Barang</th><th scope="col" class="n">Qty</th><th scope="col">Dibuat</th><th scope="col">Leader</th><th scope="col">Tim</th><th scope="col" class="n">Scan</th><th scope="col">Status / aksi</th></tr></thead>
 <tbody><template data-for="transfers" data-as="r"><tr><th scope="row">{{ r.id }}<span class="soft from">{{ r.from }}</span></th><td>{{ r.type }}</td><td>{{ r.item }}</td><td class="n">{{ r.qty }}</td><td>{{ r.by }}</td><td>{{ r.leader }}</td><td>{{ r.team }}</td><td class="n">{{ r.progress }}</td><td><span class="st" style="--c: {{ r.color }}">{{ r.status }}</span><span class="track four" data-s="{{ r.status }}" style="--c: {{ r.color }}"></span><template data-if="r.canApprove"><div class="acts"><button class="go" onClick="{{ r.approve }}">Setujui</button><button class="alt" onClick="{{ r.reject }}">Tolak</button></div></template><template data-if="r.canScan"><div class="acts"><button class="go" aria-label="Scan {{ r.id }} di WMS" onClick="{{ r.open }}">Scan di WMS</button></div></template><div class="acts"><button class="alt" aria-label="Unduh surat {{ r.id }}" onClick="{{ r.doc }}">Unduh surat</button></div></td></tr></template></tbody></table></div></section><section class="list "><h2>Riwayat scan perpindahan</h2>
 <div class="scroll" data-empty="Belum ada hasil scan dari WMS."><table><thead><tr><th scope="col">Waktu</th><th scope="col">Transfer</th><th scope="col">Barang</th><th scope="col" class="n">Jumlah</th><th scope="col">Discan oleh</th><th scope="col">Hasil</th></tr></thead>
 <tbody><template data-for="moveScans" data-as="r"><tr><th scope="row">{{ r.time }}</th><td>{{ r.tid }}</td><td>{{ r.item }}</td><td class="n">{{ r.n }}</td><td>{{ r.by }}</td><td>{{ r.result }}</td></tr></template></tbody></table></div></section></div></template>
 <template data-if="isWms"><div class="page"><template data-if="isGudang"><template data-if="scanOpen"><div class="scan"><div><h2>Scan perpindahan {{ scanTitle }}</h2><div class="count">{{ scanCount }}</div></div>
-<div class="scanrow"><label class="w">Barcode barang ({{ scanSku }})<input value="{{ code }}" onChange="{{ setCode }}" onKeyDown="{{ keyCode }}" placeholder="Scan di sini lalu Enter"></label><button class="go" onClick="{{ scanTyped }}">Proses scan</button><button class="alt" onClick="{{ sim1 }}">Simulasi scan 1</button><button class="alt" onClick="{{ simAll }}">Simulasi scan sisa</button></div></div></template><div class="scan"><h2>Scan out order</h2><div class="scanrow"><label class="w">No. order di label paket<input value="{{ outCode }}" onChange="{{ setOut }}" onKeyDown="{{ keyOut }}" placeholder="Scan di sini lalu Enter"></label><button class="go" onClick="{{ scanOut }}">Proses scan out</button></div><p>{{ outReady }} order siap scan out. Stok berkurang setelah paket discan.</p></div><section class="list "><h2>Order siap scan out</h2>
+<div class="scanrow"><label class="w">Barcode barang ({{ scanSku }})<input value="{{ code }}" onChange="{{ setCode }}" onKeyDown="{{ keyCode }}" placeholder="Scan di sini lalu Enter"></label><button class="go" onClick="{{ scanTyped }}">Proses scan</button><button class="alt" onClick="{{ sim1 }}">Simulasi scan 1 unit</button><button class="alt" onClick="{{ simAll }}">Simulasi scan sisa</button></div></div></template><div class="scan"><h2>Scan out order</h2><div class="scanrow"><label class="w">No. order di label paket<input value="{{ outCode }}" onChange="{{ setOut }}" onKeyDown="{{ keyOut }}" placeholder="Scan di sini lalu Enter"></label><button class="go" onClick="{{ scanOut }}">Proses scan out</button></div><p>{{ outReady }} order siap scan out. Stok berkurang setelah paket discan.</p></div><section class="list "><h2>Order siap scan out</h2>
 <div class="scroll" data-empty="Tidak ada order yang menunggu scan out."><table><thead><tr><th scope="col">No. order</th><th scope="col">Penerima</th><th scope="col">Barang</th><th scope="col" class="n">Qty</th><th scope="col">Aksi</th></tr></thead>
 <tbody><template data-for="wmsOrders" data-as="r"><tr><th scope="row">{{ r.id }}</th><td>{{ r.name }}</td><td>{{ r.item }}</td><td class="n">{{ r.qty }}</td><td><button class="alt" aria-label="Simulasi scan out {{ r.id }}" onClick="{{ r.scanOut }}">Simulasi scan out</button></td></tr></template></tbody></table></div></section><section class="list "><h2>Transfer siap discan</h2>
 <div class="scroll" data-empty="Tidak ada transfer yang menunggu scan."><table><thead><tr><th scope="col">No. transfer</th><th scope="col">Jenis</th><th scope="col">Barang</th><th scope="col" class="n">Sudah discan</th><th scope="col">Aksi</th></tr></thead>
@@ -265,8 +260,8 @@ header label{flex-basis:100%}
 <tbody><template data-for="outMoves" data-as="r"><tr><th scope="row">{{ r.ref }}</th><td>{{ r.type }}</td><td>{{ r.item }}</td><td class="n">{{ r.qty }}</td><td>{{ r.by }}</td><td>{{ r.proc }}</td><td>{{ r.dest }}</td><td><button class="alt" aria-label="Unduh surat {{ r.ref }}" onClick="{{ r.doc }}">Unduh surat</button></td></tr></template></tbody></table></div></section></div></template>
 <template data-if="isMasterTab"><div class="page"><section class="list people"><h2>Master pengguna</h2>
 <div class="scroll" data-empty="Belum ada pengguna."><table><thead><tr><th scope="col">Nama</th><th scope="col">Role</th></tr></thead>
-<tbody><template data-for="users" data-as="r"><tr><th scope="row">{{ r.name }}</th><td><template data-if="isMaster"><select aria-label="Role pengguna" value="{{ r.role }}" onChange="{{ r.setRole }}"><template data-for="roleOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></template><template data-if="notMaster">{{ r.role }}</template></td></tr></template></tbody></table></div></section><template data-if="isMaster"><div class="form"><h2>Tambah pengguna</h2><label class="w">Nama pengguna baru<input  value="{{ uName }}" onChange="{{ setUName }}"></label><label class="w">Role<select value="{{ uRole }}" onChange="{{ setURole }}"><template data-for="roleOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label><button class="go" onClick="{{ addUser }}">Tambah</button></div></template><section class="list rights"><h2>Hak akses per role</h2><div class="scroll"><table><thead><tr><th scope="col">Aktivitas</th><th scope="col">Admin Sampel</th><th scope="col">Admin KOL</th><th scope="col">Tim Gudang</th><th scope="col">Leader Gudang</th><th scope="col">Admin Master</th><th scope="col">Leader Marketing</th></tr></thead><tbody><tr><th scope="row">Input order Sampel</th><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Input order KOL, Affiliate, Gift</th><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Ajukan tambah stok</th><td class="ya">Ya</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Picking &amp; packing order</th><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Setuju permintaan stok (tahap gudang)</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Buat transfer stok manual</th><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Setuju transfer (tahap Leader)</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Setuju transfer (tahap Tim)</th><td class="ya">Ya</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Scan out order &amp; scan transfer di WMS</th><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Kelola pengguna &amp; role</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td></tr><tr><th scope="row">Setuju / mengetahui permintaan stok (tahap marketing)</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td></tr></tbody></table></div></section></div></template>
-<template data-if="isFlow"><div class="page"><ul class="key"><li><i class="k-do"></i>Dikerjakan orang</li><li><i class="k-sys"></i>Otomatis oleh sistem</li><li><i class="k-q"></i>Keputusan</li><li><i class="k-ok"></i>Selesai</li><li><i class="k-no"></i>Ditolak atau dialihkan</li></ul><section class="chart"><h2>1. Order sampai barang keluar</h2><p class="soft">Admin hanya input order, tanpa nomor resi. Stok berkurang saat Tim Gudang scan out.</p><div class="scroll" tabindex="0" role="group" aria-label="1. Order sampai barang keluar"><svg class="fc" role="img" aria-label="Alur order: admin input order, sistem cek stok, Tim Gudang picking, packing, lalu scan out, stok berkurang dan tercatat di Barang Keluar" viewBox="0 0 1102 296"><defs><marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0L8 4L0 8Z"/></marker></defs><rect class="lane" x="0" y="1" width="1102" height="98"/><text class="role" x="12" y="46">Admin</text><text class="role" x="12" y="66">Sampel/KOL</text><rect class="lane odd" x="0" y="99" width="1102" height="98"/><text class="role" x="12" y="154">Sistem</text><rect class="lane" x="0" y="197" width="1102" height="98"/><text class="role" x="12" y="252">Tim Gudang</text><path class="wire" d="M222 82V148H310" marker-end="url(#fa)"/><path class="wire" d="M382 116V83" marker-end="url(#fa)"/><text class="yes" x="391" y="106" text-anchor="start">Tidak</text><path class="wire" d="M453 148H542V213" marker-end="url(#fa)"/><text class="yes" x="465" y="141" text-anchor="start">Ya</text><path class="wire" d="M613 246H630" marker-end="url(#fa)"/><path class="wire" d="M773 246H862V181" marker-end="url(#fa)"/><path class="wire" d="M933 148H950" marker-end="url(#fa)"/><rect class="do" x="151" y="18" width="142" height="64" rx="6"/><text class="in dot" x="222" y="55" text-anchor="middle">Input order</text><path class="q" d="M311 148L382 110L453 148L382 186Z"/><text class="in qt" x="382" y="153" text-anchor="middle">Stok cukup?</text><rect class="no" x="311" y="18" width="142" height="64" rx="32"/><text class="in not" x="382" y="46" text-anchor="middle">Minta stok</text><text class="in not" x="382" y="64" text-anchor="middle">(alur 2)</text><rect class="do" x="471" y="214" width="142" height="64" rx="6"/><text class="in dot" x="542" y="242" text-anchor="middle">Picking</text><text class="in dot" x="542" y="260" text-anchor="middle">dan packing</text><rect class="do" x="631" y="214" width="142" height="64" rx="6"/><text class="in dot" x="702" y="251" text-anchor="middle">Scan out WMS</text><rect class="sys" x="791" y="116" width="142" height="64" rx="6"/><text class="in syst" x="862" y="144" text-anchor="middle">Stok kanal</text><text class="in syst" x="862" y="162" text-anchor="middle">berkurang</text><rect class="ok" x="951" y="116" width="142" height="64" rx="32"/><text class="in okt" x="1022" y="144" text-anchor="middle">Masuk</text><text class="in okt" x="1022" y="162" text-anchor="middle">Barang Keluar</text></svg></div></section><section class="chart"><h2>2. Permintaan stok sampai stok bertambah</h2><p class="soft">Tiap produk menjadi satu transfer. Jika Leader Marketing diatur mengetahui saja, permintaan langsung ke Leader Gudang. Leader Gudang baru bisa menyetujui jika stok gudang utama cukup.</p><div class="scroll" tabindex="0" role="group" aria-label="2. Permintaan stok sampai stok bertambah"><svg class="fc big" role="img" aria-label="Alur permintaan stok: admin mengajukan, Leader Marketing dan Leader Gudang menyetujui, sistem membuat transfer otomatis, Tim Gudang scan, stok bertambah" viewBox="0 0 1262 492"><defs><marker id="fb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0L8 4L0 8Z"/></marker></defs><rect class="lane" x="0" y="1" width="1262" height="98"/><text class="role" x="12" y="46">Admin</text><text class="role" x="12" y="66">Sampel/KOL</text><rect class="lane odd" x="0" y="99" width="1262" height="98"/><text class="role" x="12" y="144">Leader</text><text class="role" x="12" y="164">Marketing</text><rect class="lane" x="0" y="197" width="1262" height="98"/><text class="role" x="12" y="242">Leader</text><text class="role" x="12" y="262">Gudang</text><rect class="lane odd" x="0" y="295" width="1262" height="98"/><text class="role" x="12" y="350">Tim Gudang</text><rect class="lane" x="0" y="393" width="1262" height="98"/><text class="role" x="12" y="448">Sistem</text><path class="wire" d="M222 82V148H310" marker-end="url(#fb)"/><path class="wire" d="M382 116V83" marker-end="url(#fb)"/><text class="yes" x="391" y="106" text-anchor="start">Tidak</text><path class="wire" d="M453 148H542V207" marker-end="url(#fb)"/><text class="yes" x="465" y="141" text-anchor="start">Ya</text><path class="wire" d="M613 246H702V83" marker-end="url(#fb)"/><text class="yes" x="625" y="239" text-anchor="start">Tidak</text><path class="wire" d="M542 278V409" marker-end="url(#fb)"/><text class="yes" x="551" y="300" text-anchor="start">Ya</text><path class="wire" d="M613 442H702V377" marker-end="url(#fb)"/><path class="wire" d="M773 344H790" marker-end="url(#fb)"/><path class="wire" d="M933 344H1022V403" marker-end="url(#fb)"/><path class="wire" d="M951 442H862V377" marker-end="url(#fb)"/><text class="yes" x="939" y="435" text-anchor="end">Belum</text><path class="wire" d="M1093 442H1110" marker-end="url(#fb)"/><text class="yes" x="1102" y="435" text-anchor="middle">Ya</text><rect class="do" x="151" y="18" width="142" height="64" rx="6"/><text class="in dot" x="222" y="46" text-anchor="middle">Ajukan</text><text class="in dot" x="222" y="64" text-anchor="middle">beberapa produk</text><path class="q" d="M311 148L382 110L453 148L382 186Z"/><text class="in qt" x="382" y="153" text-anchor="middle">Setuju?</text><rect class="no" x="311" y="18" width="142" height="64" rx="32"/><text class="in not" x="382" y="55" text-anchor="middle">Ditolak</text><path class="q" d="M471 246L542 208L613 246L542 284Z"/><text class="in qt" x="542" y="251" text-anchor="middle">Setuju?</text><rect class="no" x="631" y="18" width="142" height="64" rx="32"/><text class="in not" x="702" y="55" text-anchor="middle">Ditolak</text><rect class="sys" x="471" y="410" width="142" height="64" rx="6"/><text class="in syst" x="542" y="438" text-anchor="middle">Transfer dibuat</text><text class="in syst" x="542" y="456" text-anchor="middle">otomatis</text><rect class="do" x="631" y="312" width="142" height="64" rx="6"/><text class="in dot" x="702" y="340" text-anchor="middle">Terima info</text><text class="in dot" x="702" y="358" text-anchor="middle">transfer</text><rect class="do" x="791" y="312" width="142" height="64" rx="6"/><text class="in dot" x="862" y="349" text-anchor="middle">Scan di WMS</text><path class="q" d="M951 442L1022 404L1093 442L1022 480Z"/><text class="in qt" x="1022" y="447" text-anchor="middle">Semua benar?</text><rect class="ok" x="1111" y="410" width="142" height="64" rx="32"/><text class="in okt" x="1182" y="438" text-anchor="middle">Stok</text><text class="in okt" x="1182" y="456" text-anchor="middle">bertambah</text></svg></div></section><section class="chart"><h2>3. Transfer manual oleh gudang</h2><p class="soft">Untuk memindahkan stok tanpa permintaan, mengembalikan stok, atau mengisi stok gudang utama.</p><div class="scroll" tabindex="0" role="group" aria-label="3. Transfer manual oleh gudang"><svg class="fc" role="img" aria-label="Alur transfer manual: Tim Gudang membuat transfer, Leader Gudang dan Admin menyetujui, Tim Gudang scan, stok berubah" viewBox="0 0 1102 394"><defs><marker id="fc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0L8 4L0 8Z"/></marker></defs><rect class="lane" x="0" y="1" width="1102" height="98"/><text class="role" x="12" y="56">Tim Gudang</text><rect class="lane odd" x="0" y="99" width="1102" height="98"/><text class="role" x="12" y="144">Leader</text><text class="role" x="12" y="164">Gudang</text><rect class="lane" x="0" y="197" width="1102" height="98"/><text class="role" x="12" y="242">Admin</text><text class="role" x="12" y="262">Sampel/KOL</text><rect class="lane odd" x="0" y="295" width="1102" height="98"/><text class="role" x="12" y="350">Sistem</text><path class="wire" d="M222 82V148H310" marker-end="url(#fc)"/><path class="wire" d="M382 116V83" marker-end="url(#fc)"/><text class="yes" x="391" y="106" text-anchor="start">Tidak</text><path class="wire" d="M453 148H542V207" marker-end="url(#fc)"/><text class="yes" x="465" y="141" text-anchor="start">Ya</text><path class="wire" d="M613 246H702V83" marker-end="url(#fc)"/><text class="yes" x="625" y="239" text-anchor="start">Tidak</text><path class="wire" d="M542 278V311" marker-end="url(#fc)"/><text class="yes" x="551" y="300" text-anchor="start">Ya</text><path class="wire" d="M613 344H862V83" marker-end="url(#fc)"/><path class="wire" d="M933 50H1022V311" marker-end="url(#fc)"/><rect class="do" x="151" y="18" width="142" height="64" rx="6"/><text class="in dot" x="222" y="46" text-anchor="middle">Buat transfer</text><text class="in dot" x="222" y="64" text-anchor="middle">manual</text><path class="q" d="M311 148L382 110L453 148L382 186Z"/><text class="in qt" x="382" y="153" text-anchor="middle">Setuju?</text><rect class="no" x="311" y="18" width="142" height="64" rx="32"/><text class="in not" x="382" y="55" text-anchor="middle">Ditolak</text><path class="q" d="M471 246L542 208L613 246L542 284Z"/><text class="in qt" x="542" y="251" text-anchor="middle">Setuju?</text><rect class="no" x="631" y="18" width="142" height="64" rx="32"/><text class="in not" x="702" y="55" text-anchor="middle">Ditolak</text><rect class="sys" x="471" y="312" width="142" height="64" rx="6"/><text class="in syst" x="542" y="349" text-anchor="middle">Siap discan</text><rect class="do" x="791" y="18" width="142" height="64" rx="6"/><text class="in dot" x="862" y="55" text-anchor="middle">Scan di WMS</text><rect class="ok" x="951" y="312" width="142" height="64" rx="32"/><text class="in okt" x="1022" y="349" text-anchor="middle">Stok berubah</text></svg></div></section></div></template>
+<tbody><template data-for="users" data-as="r"><tr><th scope="row">{{ r.name }}</th><td><template data-if="isMaster"><select aria-label="Role pengguna" value="{{ r.role }}" onChange="{{ r.setRole }}"><template data-for="roleOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></template><template data-if="notMaster">{{ r.role }}</template></td></tr></template></tbody></table></div></section><template data-if="isMaster"><div class="form"><h2>Tambah pengguna</h2><label class="w">Nama pengguna baru<input  value="{{ uName }}" onChange="{{ setUName }}"></label><label class="w">Role<select value="{{ uRole }}" onChange="{{ setURole }}"><template data-for="roleOptions" data-as="p"><option value="{{ p.value }}">{{ p.label }}</option></template></select></label><button class="go" onClick="{{ addUser }}">Tambah</button></div></template><section class="list rights"><h2>Hak akses per role</h2><div class="scroll"><table><thead><tr><th scope="col">Aktivitas</th><th scope="col">Admin Sampel</th><th scope="col">Admin KOL</th><th scope="col">Tim Gudang</th><th scope="col">Leader Gudang</th><th scope="col">Admin Master</th><th scope="col">Leader Marketing</th></tr></thead><tbody><tr><th scope="row">Input order Sampel</th><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Input order KOL, Affiliate, Gift</th><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Ajukan tambah stok</th><td class="ya">Ya</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Picking &amp; packing order</th><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Setuju permintaan stok (tahap gudang)</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Buat transfer stok manual</th><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Setuju transfer (tahap Leader)</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Setuju transfer (tahap Tim)</th><td class="ya">Ya</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Scan out order &amp; scan transfer di WMS</th><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr><tr><th scope="row">Kelola pengguna &amp; role</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td><td class="no">-</td></tr><tr><th scope="row">Menerima info permintaan stok</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td></tr><tr><th scope="row">Hapus permintaan stok</th><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="no">-</td><td class="ya">Ya</td></tr></tbody></table></div></section></div></template>
+<template data-if="isFlow"><div class="page"><ul class="key"><li><i class="k-do"></i>Dikerjakan orang</li><li><i class="k-sys"></i>Otomatis oleh sistem</li><li><i class="k-q"></i>Keputusan</li><li><i class="k-ok"></i>Selesai</li><li><i class="k-no"></i>Ditolak atau dialihkan</li></ul><section class="chart"><h2>1. Order sampai barang keluar</h2><p class="soft">Admin hanya input order, tanpa nomor resi. Stok berkurang saat Tim Gudang scan out.</p><div class="scroll" tabindex="0" role="group" aria-label="1. Order sampai barang keluar"><svg class="fc" role="img" aria-label="Alur order: admin input order, sistem cek stok, Tim Gudang picking, packing, lalu scan out, stok berkurang dan tercatat di Barang Keluar" viewBox="0 0 1102 296"><defs><marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0L8 4L0 8Z"/></marker></defs><rect class="lane" x="0" y="1" width="1102" height="98"/><text class="role" x="12" y="46">Admin</text><text class="role" x="12" y="66">Sampel/KOL</text><rect class="lane odd" x="0" y="99" width="1102" height="98"/><text class="role" x="12" y="154">Sistem</text><rect class="lane" x="0" y="197" width="1102" height="98"/><text class="role" x="12" y="252">Tim Gudang</text><path class="wire" d="M222 82V148H310" marker-end="url(#fa)"/><path class="wire" d="M382 116V83" marker-end="url(#fa)"/><text class="yes" x="391" y="106" text-anchor="start">Tidak</text><path class="wire" d="M453 148H542V213" marker-end="url(#fa)"/><text class="yes" x="465" y="141" text-anchor="start">Ya</text><path class="wire" d="M613 246H630" marker-end="url(#fa)"/><path class="wire" d="M773 246H862V181" marker-end="url(#fa)"/><path class="wire" d="M933 148H950" marker-end="url(#fa)"/><rect class="do" x="151" y="18" width="142" height="64" rx="6"/><text class="in dot" x="222" y="55" text-anchor="middle">Input order</text><path class="q" d="M311 148L382 110L453 148L382 186Z"/><text class="in qt" x="382" y="153" text-anchor="middle">Stok cukup?</text><rect class="no" x="311" y="18" width="142" height="64" rx="32"/><text class="in not" x="382" y="46" text-anchor="middle">Minta stok</text><text class="in not" x="382" y="64" text-anchor="middle">(alur 2)</text><rect class="do" x="471" y="214" width="142" height="64" rx="6"/><text class="in dot" x="542" y="242" text-anchor="middle">Picking</text><text class="in dot" x="542" y="260" text-anchor="middle">dan packing</text><rect class="do" x="631" y="214" width="142" height="64" rx="6"/><text class="in dot" x="702" y="251" text-anchor="middle">Scan out WMS</text><rect class="sys" x="791" y="116" width="142" height="64" rx="6"/><text class="in syst" x="862" y="144" text-anchor="middle">Stok kanal</text><text class="in syst" x="862" y="162" text-anchor="middle">berkurang</text><rect class="ok" x="951" y="116" width="142" height="64" rx="32"/><text class="in okt" x="1022" y="144" text-anchor="middle">Masuk</text><text class="in okt" x="1022" y="162" text-anchor="middle">Barang Keluar</text></svg></div></section><section class="chart"><h2>2. Permintaan stok sampai stok bertambah</h2><p class="soft">Tiap produk menjadi satu transfer. Permintaan langsung ke Leader Gudang. Leader Marketing hanya menerima info dan bisa menghapus permintaan. Leader Gudang baru bisa menyetujui jika stok gudang utama cukup.</p><div class="scroll" tabindex="0" role="group" aria-label="2. Permintaan stok sampai stok bertambah"><svg class="fc big" role="img" aria-label="Alur permintaan stok: admin mengajukan, Leader Marketing menerima info dan bisa menghapus, Leader Gudang menyetujui, sistem membuat transfer otomatis, Tim Gudang scan, stok bertambah" viewBox="0 0 1262 492"><defs><marker id="fb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0L8 4L0 8Z"/></marker></defs><rect class="lane" x="0" y="1" width="1262" height="98"/><text class="role" x="12" y="46">Admin</text><text class="role" x="12" y="66">Sampel/KOL</text><rect class="lane odd" x="0" y="99" width="1262" height="98"/><text class="role" x="12" y="144">Leader</text><text class="role" x="12" y="164">Marketing</text><rect class="lane" x="0" y="197" width="1262" height="98"/><text class="role" x="12" y="242">Leader</text><text class="role" x="12" y="262">Gudang</text><rect class="lane odd" x="0" y="295" width="1262" height="98"/><text class="role" x="12" y="350">Tim Gudang</text><rect class="lane" x="0" y="393" width="1262" height="98"/><text class="role" x="12" y="448">Sistem</text><path class="wire" d="M222 82V246H470" marker-end="url(#fb)"/><path class="wire" d="M293 50H382V115" stroke-dasharray="5 5" marker-end="url(#fb)"/><text class="yes" x="391" y="92" text-anchor="start">Info</text><path class="wire" d="M453 148H510" stroke-dasharray="5 5" marker-end="url(#fb)"/><text class="yes" x="480" y="139" text-anchor="middle">Hapus</text><path class="wire" d="M613 246H702V83" marker-end="url(#fb)"/><text class="yes" x="625" y="239" text-anchor="start">Tidak</text><path class="wire" d="M542 278V409" marker-end="url(#fb)"/><text class="yes" x="551" y="300" text-anchor="start">Ya</text><path class="wire" d="M613 442H702V377" marker-end="url(#fb)"/><path class="wire" d="M773 344H790" marker-end="url(#fb)"/><path class="wire" d="M933 344H1022V403" marker-end="url(#fb)"/><path class="wire" d="M951 442H862V377" marker-end="url(#fb)"/><text class="yes" x="939" y="435" text-anchor="end">Belum</text><path class="wire" d="M1093 442H1110" marker-end="url(#fb)"/><text class="yes" x="1102" y="435" text-anchor="middle">Ya</text><rect class="do" x="151" y="18" width="142" height="64" rx="6"/><text class="in dot" x="222" y="46" text-anchor="middle">Ajukan</text><text class="in dot" x="222" y="64" text-anchor="middle">beberapa produk</text><rect class="do" x="311" y="116" width="142" height="64" rx="6"/><text class="in dot" x="382" y="144" text-anchor="middle">Terima info</text><text class="in dot" x="382" y="162" text-anchor="middle">permintaan</text><rect class="no" x="511" y="116" width="142" height="64" rx="32"/><text class="in not" x="582" y="144" text-anchor="middle">Dihapus</text><text class="in not" x="582" y="162" text-anchor="middle">bila tidak perlu</text><path class="q" d="M471 246L542 208L613 246L542 284Z"/><text class="in qt" x="542" y="251" text-anchor="middle">Setuju?</text><rect class="no" x="631" y="18" width="142" height="64" rx="32"/><text class="in not" x="702" y="55" text-anchor="middle">Ditolak</text><rect class="sys" x="471" y="410" width="142" height="64" rx="6"/><text class="in syst" x="542" y="438" text-anchor="middle">Transfer dibuat</text><text class="in syst" x="542" y="456" text-anchor="middle">otomatis</text><rect class="do" x="631" y="312" width="142" height="64" rx="6"/><text class="in dot" x="702" y="340" text-anchor="middle">Terima info</text><text class="in dot" x="702" y="358" text-anchor="middle">transfer</text><rect class="do" x="791" y="312" width="142" height="64" rx="6"/><text class="in dot" x="862" y="349" text-anchor="middle">Scan di WMS</text><path class="q" d="M951 442L1022 404L1093 442L1022 480Z"/><text class="in qt" x="1022" y="447" text-anchor="middle">Semua benar?</text><rect class="ok" x="1111" y="410" width="142" height="64" rx="32"/><text class="in okt" x="1182" y="438" text-anchor="middle">Stok</text><text class="in okt" x="1182" y="456" text-anchor="middle">bertambah</text></svg></div></section><section class="chart"><h2>3. Transfer manual oleh gudang</h2><p class="soft">Untuk memindahkan stok tanpa permintaan, mengembalikan stok, atau mengisi stok gudang utama.</p><div class="scroll" tabindex="0" role="group" aria-label="3. Transfer manual oleh gudang"><svg class="fc" role="img" aria-label="Alur transfer manual: Tim Gudang membuat transfer, Leader Gudang dan Admin menyetujui, Tim Gudang scan, stok berubah" viewBox="0 0 1102 394"><defs><marker id="fc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="tip" d="M0 0L8 4L0 8Z"/></marker></defs><rect class="lane" x="0" y="1" width="1102" height="98"/><text class="role" x="12" y="56">Tim Gudang</text><rect class="lane odd" x="0" y="99" width="1102" height="98"/><text class="role" x="12" y="144">Leader</text><text class="role" x="12" y="164">Gudang</text><rect class="lane" x="0" y="197" width="1102" height="98"/><text class="role" x="12" y="242">Admin</text><text class="role" x="12" y="262">Sampel/KOL</text><rect class="lane odd" x="0" y="295" width="1102" height="98"/><text class="role" x="12" y="350">Sistem</text><path class="wire" d="M222 82V148H310" marker-end="url(#fc)"/><path class="wire" d="M382 116V83" marker-end="url(#fc)"/><text class="yes" x="391" y="106" text-anchor="start">Tidak</text><path class="wire" d="M453 148H542V207" marker-end="url(#fc)"/><text class="yes" x="465" y="141" text-anchor="start">Ya</text><path class="wire" d="M613 246H702V83" marker-end="url(#fc)"/><text class="yes" x="625" y="239" text-anchor="start">Tidak</text><path class="wire" d="M542 278V311" marker-end="url(#fc)"/><text class="yes" x="551" y="300" text-anchor="start">Ya</text><path class="wire" d="M613 344H862V83" marker-end="url(#fc)"/><path class="wire" d="M933 50H1022V311" marker-end="url(#fc)"/><rect class="do" x="151" y="18" width="142" height="64" rx="6"/><text class="in dot" x="222" y="46" text-anchor="middle">Buat transfer</text><text class="in dot" x="222" y="64" text-anchor="middle">manual</text><path class="q" d="M311 148L382 110L453 148L382 186Z"/><text class="in qt" x="382" y="153" text-anchor="middle">Setuju?</text><rect class="no" x="311" y="18" width="142" height="64" rx="32"/><text class="in not" x="382" y="55" text-anchor="middle">Ditolak</text><path class="q" d="M471 246L542 208L613 246L542 284Z"/><text class="in qt" x="542" y="251" text-anchor="middle">Setuju?</text><rect class="no" x="631" y="18" width="142" height="64" rx="32"/><text class="in not" x="702" y="55" text-anchor="middle">Ditolak</text><rect class="sys" x="471" y="312" width="142" height="64" rx="6"/><text class="in syst" x="542" y="349" text-anchor="middle">Siap discan</text><rect class="do" x="791" y="18" width="142" height="64" rx="6"/><text class="in dot" x="862" y="55" text-anchor="middle">Scan di WMS</text><rect class="ok" x="951" y="312" width="142" height="64" rx="32"/><text class="in okt" x="1022" y="349" text-anchor="middle">Stok berubah</text></svg></div></section></div></template>
 <template data-if="isMap"><div class="page"><div class="map"><div class="root">ERP Sampel &amp; KOL</div><div class="cols"><template data-for="mapCols" data-as="c"><div class="col"><template data-for="c" data-as="k"><section><h2>{{ k.name }}</h2><ul class="tree"><template data-for="k.pages" data-as="p"><li><div class="ph"><h3>{{ p.name }}</h3><span class="tag" data-t="{{ p.tag }}">{{ p.tag }}</span></div>
 <ul class="parts"><template data-for="p.parts" data-as="x"><li>{{ x }}</li></template></ul>
 <p class="soft">Dipakai oleh: {{ p.roles }}</p><template data-if="p.next"><p class="soft">Lanjut ke: {{ p.next }}</p></template>
@@ -279,7 +274,6 @@ class DCLogic {
   constructor(props) { this.props = props; }
   setState(o) { Object.assign(this.state, o); render(); }
 }
-
 const KEY = 'gudang-sampel-kol-v4';
 const ROLES = ['Admin Sampel', 'Admin KOL', 'Tim Gudang', 'Leader Gudang', 'Leader Marketing', 'Admin Master'];
 const SCOPE = { 'Admin Sampel': ['Sampel'], 'Admin KOL': ['KOL', 'Affiliate', 'Gift'] };
@@ -288,7 +282,7 @@ const INFO = {
   'Admin KOL': 'Input order KOL, Affiliate, Gift, serta minta tambah stok.',
   'Tim Gudang': 'Picking, packing, membuat transfer manual, serta scan order dan transfer di WMS.',
   'Leader Gudang': 'Menyetujui permintaan stok dari tim Sampel/KOL dan transfer stok manual.',
-  'Leader Marketing': 'Menyetujui atau mengetahui permintaan stok dari tim Sampel/KOL.',
+  'Leader Marketing': 'Menerima info permintaan stok dari tim Sampel/KOL dan bisa menghapusnya. Tidak perlu menyetujui.',
   'Admin Master': 'Melihat semua data dan mengatur pengguna serta role.'
 };
 const fresh = () => ({
@@ -312,9 +306,9 @@ const fresh = () => ({
     { id: 'SMP-0210', name: 'Penerima Contoh', sku: 'SMP-001', qty: 1, step: 2, by: 'Admin Sampel 1', proc: 'Petugas Gudang 1' }
   ],
   reqs: [
-    { id: 'REQ-001', sku: 'KOL-002', qty: 40, note: 'Campaign contoh', by: 'Admin KOL 1', proc: '', lead: '', mode: 'approve', status: 'Menunggu Leader Marketing' }
+    { id: 'REQ-001', sku: 'KOL-002', qty: 40, note: 'Campaign contoh', by: 'Admin KOL 1', proc: '', lead: '', mode: 'know', status: 'Menunggu Leader Gudang' }
   ],
-  reqMode: 'approve',
+  reqMode: 'know',
   outs: [],
   transfers: [
     { id: 'TRF-001', type: 'in', sku: 'GFT-001', qty: 10, by: 'Petugas Gudang 1', leader: '', team: '', scanned: 0, state: 'leader', req: '' }
@@ -329,6 +323,8 @@ class Component extends DCLogic {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY));
       if (saved && saved.users) data = saved;
+      data.reqMode = 'know';
+      data.reqs = data.reqs.map((r) => (r.status === 'Menunggu Leader Marketing' ? { ...r, mode: 'know', status: 'Menunggu Leader Gudang' } : r));
     } catch (e) {}
     this.state = { data, me: 'u2', tab: 'order', msg: '', f: {} };
   }
@@ -348,7 +344,6 @@ class Component extends DCLogic {
     const skuOptions = d.items.filter((i) => see(i.sku)).map((i) => ({ value: i.sku, label: label(i.sku) }));
     const pick = (v) => (skuOptions.some((o) => o.value === v) ? v : (skuOptions[0] || {}).value);
     const fSku = pick(f.sku);
-    // Permintaan stok: satu pengajuan bisa berisi beberapa produk. Data lama hanya punya sku dan qty.
     const linesOf = (r) => r.items || [{ sku: r.sku, qty: r.qty }];
     let ask = (f.ask || []).filter((l) => skuOptions.some((o) => o.value === l.sku));
     if (!ask.length && skuOptions.length) ask = [{ sku: skuOptions[0].value, qty: '10' }];
@@ -366,12 +361,11 @@ class Component extends DCLogic {
     const inGrp = (x) => groupOf(x.sku) === grp;
     const asUser = (id) => {
       const mine = SCOPE[(d.users.find((u) => u.id === id) || {}).role];
-      this.setState({ me: id, msg: '', ...(mine ? { grp: mine.includes('Sampel') ? 'Sampel' : 'KOL' } : scope ? { grp } : {}) });
+      this.setState({ me: id, msg: '', dropId: '', ...(mine ? { grp: mine.includes('Sampel') ? 'Sampel' : 'KOL' } : scope ? { grp } : {}) });
     };
     const names = { order: 'Order & Fulfillment', stock: 'Stok Persediaan', req: 'Permintaan Stok', transfer: 'Transfer Stok', wms: 'Scan WMS', out: 'Barang Keluar', master: 'Master Data & Role', flow: 'Alur Sistem', map: 'Peta Halaman' };
     const patchOrder = (id, change) => d.orders.map((o) => (o.id === id ? { ...o, ...change } : o));
     const steps = [['Baru', '#1d4ed8', 'Mulai picking'], ['Picking', '#92400e', 'Selesai packing'], ['Siap scan out', '#6d28d9', ''], ['Dikirim', '#166534', '']];
-    // Stok kanal berkurang hanya di sini: saat paket discan out oleh Tim Gudang.
     const scanOut = (code) => {
       const id = code.trim().toUpperCase(), o = d.orders.find((x) => x.id === id);
       if (!isGudang || !id) return this.setState({ msg: 'Scan nomor order di label paket dulu.' });
@@ -403,19 +397,23 @@ class Component extends DCLogic {
     });
     const reqs = d.reqs.filter((r) => linesOf(r).some((l) => see(l.sku))).map((r) => {
       const update = (status) => d.reqs.map((x) => (x.id === r.id ? { ...x, status, proc: me.name } : x));
-      // Data lama memakai nama tahap 'Menunggu gudang'.
       const own = d.transfers.filter((t) => t.req === r.id);
       const status = r.status === 'Menunggu gudang' ? 'Menunggu Leader Gudang'
         : r.status === 'Dibuatkan transfer' && own.length && own.every((t) => t.state === 'done' || t.state === 'no') ? 'Selesai' : r.status;
-      const isLead = me.role === 'Leader Marketing';
+      const isLead = me.role === 'Leader Marketing', left = own.filter((t) => t.state !== 'done');
       const leadUpdate = (change, msg) => this.save({ ...d, reqs: d.reqs.map((x) => (x.id === r.id ? { ...x, ...change } : x)) }, msg);
       return {
         ...r, goods: linesOf(r).map((l) => ({ item: label(l.sku), qty: l.qty })), status, proc: r.proc || '-',
-        leadText: r.lead || (r.mode === 'approve' ? 'Menunggu persetujuan' : 'Belum dilihat'),
-        canLead: isLead && r.status === 'Menunggu Leader Marketing',
-        canKnow: isLead && r.mode === 'know' && !r.lead,
-        leadOk: () => leadUpdate({ lead: 'Disetujui ' + me.name, leadAt: now(), status: 'Menunggu Leader Gudang' }, r.id + ' disetujui, diteruskan ke Leader Gudang.'),
-        leadNo: () => leadUpdate({ lead: 'Ditolak ' + me.name, status: 'Ditolak' }, r.id + ' ditolak.'),
+        leadText: r.lead || 'Belum dilihat',
+        canKnow: isLead && !r.lead,
+        canDrop: isLead && s.dropId !== r.id, askDrop: isLead && s.dropId === r.id,
+        dropInfo: left.length ? 'Hapus ' + r.id + '? ' + left.map((t) => t.id).join(', ') + ' yang belum selesai discan ikut dihapus.' : 'Hapus ' + r.id + ' dari daftar?',
+        dropAsk: () => this.setState({ dropId: r.id, msg: '' }),
+        dropNo: () => this.setState({ dropId: '' }),
+        drop: () => {
+          this.setState({ dropId: '' });
+          this.save({ ...d, reqs: d.reqs.filter((x) => x.id !== r.id), transfers: d.transfers.filter((t) => !left.includes(t)) }, r.id + ' dihapus oleh ' + me.name + '.' + (own.length > left.length ? ' Transfer yang sudah selesai tetap tercatat.' : ''));
+        },
         know: () => leadUpdate({ lead: 'Diketahui ' + me.name, leadAt: now() }, r.id + ' sudah diketahui.'),
         color: status === 'Dibuatkan transfer' ? '#1d4ed8' : status === 'Selesai' ? '#166534' : r.status === 'Ditolak' ? '#b91c1c' : '#92400e',
         canAct: me.role === 'Leader Gudang' && status === 'Menunggu Leader Gudang',
@@ -484,11 +482,11 @@ class Component extends DCLogic {
     });
     const NEW = ['BARU', '#bbf7d0', '#14532d'], SAME = ['TETAP', '#e5e7eb', '#1f2937'], MORE = ['DITAMBAH', '#fde68a', '#78350f'];
     const TAGS = {
-      order: [SAME, 'Fulfillment Tim Gudang tetap. Admin tidak perlu input resi, stok berkurang setelah scan out di WMS.'],
+      order: [SAME, 'Proses Tim Gudang tetap sama. Admin tidak perlu input resi. Stok berkurang setelah scan out di WMS.'],
       stock: [NEW, 'Monitoring stok persediaan untuk tim gudang, terpisah antara Sampel dan KOL.'],
-      req: [NEW, 'Tim Sampel/KOL meminta tambah stok. Setelah kedua leader setuju, transfer otomatis masuk ke Tim Gudang.'],
+      req: [NEW, 'Tim Sampel/KOL meminta tambah stok. Setelah Leader Gudang setuju, transfer otomatis masuk ke Tim Gudang.'],
       transfer: [NEW, 'Transfer stok oleh gudang, persetujuan Leader dan Tim, lalu scan di WMS.'],
-      wms: [SAME, 'Simulasi halaman WMS yang sudah ada. Semua scan dilakukan di sini, halaman lain hanya menerima hasilnya.'],
+      wms: [SAME, 'Simulasi halaman WMS yang sudah ada. Semua scan dilakukan di sini dan hasilnya tampil di halaman lain.'],
       out: [NEW, 'Riwayat barang keluar, terpisah antara Sampel dan KOL.'],
       master: [MORE, 'Master pengguna ditambah role Leader Gudang, Leader Marketing, dan hak akses transfer.'],
       flow: [['USULAN', '', ''], 'Flowchart alur sistem dari awal sampai selesai, dibaca per role dari kiri ke kanan.'],
@@ -496,36 +494,36 @@ class Component extends DCLogic {
     };
     const GUIDE = {
       order: { goal: 'input order sampai dikirim', who: ['u2', 'u1', 'u3'], steps: [
-        'Login Admin KOL 1 (atau Admin Sampel 1 untuk barang Sampel).',
+        'Masuk sebagai Admin KOL 1 (atau Admin Sampel 1 untuk barang Sampel).',
         'Isi nama penerima, pilih barang, isi jumlah, lalu klik Kirim ke gudang. Status menjadi Baru.',
         'Ganti ke Petugas Gudang 1, klik Mulai picking, lalu Selesai packing. Status menjadi Siap scan out.',
         'Klik Scan di WMS. Di halaman Scan WMS, scan atau ketik nomor order, lalu klik Proses scan out.',
         'Coba juga: isi jumlah 999. Order harus ditolak karena stok tidak cukup.'
       ], result: 'Status Dikirim, stok kanal berkurang, dan tercatat di Barang Keluar.' },
       stock: { goal: 'memantau stok persediaan', who: ['u3', 'u2', 'u1'], steps: [
-        'Login Petugas Gudang 1, lalu pilih Sampel atau KOL. Admin hanya melihat stoknya sendiri.',
+        'Masuk sebagai Petugas Gudang 1, lalu pilih Sampel atau KOL. Admin hanya melihat stoknya sendiri.',
         'Stok fisik adalah barang yang ada. Dipesan adalah order yang belum dikirim.',
         'Tersedia = stok fisik dikurangi dipesan.',
         'Kondisi Menipis muncul jika tersedia sama dengan atau di bawah batas minimum, contoh KOL-002.'
       ], result: 'Angka berubah mengikuti order, pengiriman, dan transfer.' },
-      req: { goal: 'meminta tambah stok', who: ['u2', 'u1', 'u6', 'u5', 'u3', 'u4'], steps: [
-        'Login Admin KOL 1, pilih produk dan isi jumlahnya. Klik Tambah produk untuk memasukkan produk lain.',
+      req: { goal: 'meminta tambah stok', who: ['u2', 'u1', 'u5', 'u3', 'u6'], steps: [
+        'Masuk sebagai Admin KOL 1, pilih produk dan isi jumlahnya. Klik Tambah produk untuk memasukkan produk lain.',
         'Isi keperluan, lalu klik tombol Ajukan. Semua produk terkirim sebagai satu permintaan.',
-        'Ganti ke Leader Marketing 1, klik Setujui atau Tolak. Keputusan berlaku untuk semua produk di permintaan itu.',
+        'Permintaan langsung masuk ke Leader Gudang. Leader Marketing hanya menerima info, tidak perlu menyetujui.',
         'Ganti ke Leader Gudang 1, klik Setujui atau Tolak. Jika disetujui, transfer dibuat otomatis, satu untuk tiap produk.',
         'Ganti ke Petugas Gudang 1. Info transfer masuk muncul di atas halaman, klik Buka Scan WMS untuk scan.',
-        'Untuk mencoba mode mengetahui: login Master 1, ubah Peran Leader Marketing menjadi Mengetahui saja, lalu ajukan permintaan baru.'
+        'Ganti ke Leader Marketing 1. Klik Tandai diketahui, atau Hapus lalu Ya, hapus untuk membuang permintaan yang tidak diperlukan.'
       ], result: 'Transfer muncul otomatis di Transfer Stok dengan status Siap discan. Setelah semua discan, permintaan berstatus Selesai.' },
       transfer: { goal: 'transfer stok dengan persetujuan', who: ['u3', 'u5', 'u2', 'u1'], steps: [
         'Transfer dari permintaan stok masuk otomatis dan langsung bisa discan di WMS (langkah 5).',
-        'Untuk transfer manual: login Petugas Gudang 1, pilih jenis, barang, jumlah, lalu klik Ajukan ke Leader.',
+        'Untuk transfer manual: masuk sebagai Petugas Gudang 1, pilih jenis, barang, jumlah, lalu klik Ajukan ke Leader Gudang.',
         'Ganti ke Leader Gudang 1, klik Setujui.',
         'Ganti ke admin pemilik barang: Admin KOL 1 (KOL, Affiliate, Gift) atau Admin Sampel 1 (Sampel). Klik Setujui.',
         'Ganti ke Petugas Gudang 1, klik Scan di WMS. Halaman Scan WMS terbuka untuk transfer itu.',
         'Setelah selesai discan, kembali ke halaman ini. Status dan riwayat scan sudah berubah.'
       ], result: 'Stok baru berubah setelah semua unit discan. Hasil scan dari WMS tercatat di riwayat, dan surat keterangan tiap transfer bisa diunduh dengan tombol Unduh surat.' },
       wms: { goal: 'scan out order dan scan transfer', who: ['u3'], steps: [
-        'Login Petugas Gudang 1. Order yang selesai packing dan transfer yang disetujui muncul otomatis.',
+        'Masuk sebagai Petugas Gudang 1. Order yang selesai packing dan transfer yang disetujui muncul otomatis.',
         'Scan out order: scan atau ketik nomor order di label paket lalu tekan Enter, atau klik Simulasi scan out.',
         'Scan transfer: klik Pilih untuk scan, lalu scan kode SKU barang sampai jumlahnya lengkap.',
         'Coba juga kode yang salah. Scan ditolak dan stok tidak berubah.'
@@ -536,15 +534,15 @@ class Component extends DCLogic {
         'Jika masih kosong, jalankan dulu panduan di halaman Order & Fulfillment.'
       ], result: 'Terlihat jenis, barang, jumlah, penginput, pemroses, dan waktu scan out atau tujuan.' },
       master: { goal: 'mengatur pengguna dan role', who: ['u4'], steps: [
-        'Login Master 1.',
+        'Masuk sebagai Master 1.',
         'Ganti role pengguna lewat pilihan di tabel. Role akun yang sedang dipakai tidak bisa diubah.',
         'Tambah pengguna: isi nama, pilih role, lalu klik Tambah.',
         'Lihat tabel Hak akses per role untuk mengetahui tugas tiap role.'
-      ], result: 'Pengguna baru muncul di pilihan Simulasi login.' }
+      ], result: 'Pengguna baru muncul di pilihan Masuk sebagai.' }
     };
     const todo = {
       order: orders.filter((o) => o.canNext).length,
-      req: reqs.filter((x) => x.canLead || x.canKnow || x.canAct).length,
+      req: reqs.filter((x) => x.canKnow || x.canAct).length,
       transfer: transfers.filter((t) => t.canApprove).length,
       wms: orders.filter((o) => o.canOut).length + transfers.filter((t) => t.canScan).length
     };
@@ -554,7 +552,7 @@ class Component extends DCLogic {
     const mapCols = [
       [{ name: 'Operasional', pages: [
         pg('order', ['Input order baru', 'Order yang sedang berjalan', 'Order yang sudah dikirim'], 'Admin Sampel, Admin KOL, Tim Gudang', 'Scan WMS'),
-        pg('req', ['Minta stok, beberapa produk sekaligus', 'Daftar permintaan dan persetujuan', 'Pengaturan peran Leader Marketing'], 'Admin Sampel, Admin KOL, Leader Marketing, Leader Gudang, Admin Master', 'Transfer Stok'),
+        pg('req', ['Minta stok, beberapa produk sekaligus', 'Daftar permintaan dan persetujuan', 'Info dan hapus oleh Leader Marketing'], 'Admin Sampel, Admin KOL, Leader Marketing, Leader Gudang', 'Transfer Stok'),
         pg('transfer', ['Info transfer masuk', 'Buat transfer manual', 'Daftar transfer dan surat PDF', 'Hasil scan dari WMS'], 'Tim Gudang, Leader Gudang, Admin Sampel, Admin KOL', 'Scan WMS'),
         pg('wms', ['Scan out order', 'Scan transfer stok', 'Riwayat scan'], 'Tim Gudang', 'Stok Persediaan, Barang Keluar')
       ] }],
@@ -612,8 +610,7 @@ class Component extends DCLogic {
       scans: d.scans.filter((x) => see(x.sku)).map((x) => ({ ...x, item: label(x.sku) })),
       tag: TAGS[s.tab][0][0], tagBg: TAGS[s.tab][0][1], tagFg: TAGS[s.tab][0][2], tagNote: TAGS[s.tab][1],
       me: me.id, reqMode: d.reqMode,
-      modeText: d.reqMode === 'approve' ? 'Leader Marketing menyetujui' : 'Leader Marketing mengetahui (tidak menahan proses)',
-      setMode: (e) => this.save({ ...d, reqMode: e.target.value }, 'Aturan berlaku untuk permintaan baru.'), title: names[s.tab], roleInfo: me.role + ': ' + INFO[me.role], msg: s.msg,
+      title: names[s.tab], roleInfo: me.role + ': ' + INFO[me.role], msg: s.msg,
       setMe: (e) => asUser(e.target.value),
       userOptions: d.users.map((u) => ({ value: u.id, label: u.name + ' (' + u.role + ')' })),
       menu: Object.keys(names).map((k) => ({ key: k, sep: k === 'flow', todo: todo[k] || 0, on: s.tab === k ? 'page' : 'false', label: names[k], tag: TAGS[k][0][0], tagBg: TAGS[k][0][1], tagFg: TAGS[k][0][2], bg: s.tab === k ? '#1d4ed8' : '#111827', pick: () => this.setState({ tab: k, msg: '' }) })),
@@ -646,7 +643,7 @@ class Component extends DCLogic {
         if (!items.every((l) => l.qty > 0)) return this.setState({ msg: 'Jumlah permintaan harus lebih dari 0.' });
         const id = 'REQ-' + (d.seq + 1);
         this.setState({ f: {} });
-        this.save({ ...d, seq: d.seq + 1, reqs: [{ id, at: now(), items, note: (f.rNote || '').trim() || '-', by: me.name, proc: '', lead: '', mode: d.reqMode, status: d.reqMode === 'approve' ? 'Menunggu Leader Marketing' : 'Menunggu Leader Gudang' }, ...d.reqs] }, id + (d.reqMode === 'approve' ? ' menunggu persetujuan Leader Marketing.' : ' diajukan ke Leader Gudang. Leader Marketing mengetahui.'));
+        this.save({ ...d, seq: d.seq + 1, reqs: [{ id, at: now(), items, note: (f.rNote || '').trim() || '-', by: me.name, proc: '', lead: '', mode: 'know', status: 'Menunggu Leader Gudang' }, ...d.reqs] }, id + ' diajukan ke Leader Gudang. Leader Marketing menerima info.');
       },
       ordersRun: orders.filter((o) => inGrp(o) && o.step < 3), ordersSent: orders.filter((o) => inGrp(o) && o.step === 3), reqs,
       stock: d.items.filter(inGrp).map((i) => {
@@ -673,9 +670,6 @@ class Component extends DCLogic {
     };
   }
 }
-
-
-/* Surat keterangan transfer, PDF tanpa pustaka luar */
 function pdfTxt(s){return String(s==null?"":s).replace(/[^\x20-\x7E\xA0-\xFF]/g,function(ch){return{"\u2013":"-","\u2014":"-","\u2019":"'","\u2018":"'","\u201C":'"',"\u201D":'"',"\u2026":"..."}[ch]||"?"}).replace(/[\\()]/g,"\\$&")}
 const ukur = document.createElement('canvas').getContext('2d');
 function pdfW(s, sz, b) { ukur.font = (b ? 'bold ' : '') + '100px Helvetica, Arial, "Liberation Sans", sans-serif'; return ukur.measureText(String(s)).width * sz / 100; }
@@ -750,7 +744,6 @@ async function unduhSurat(t, item, d) {
     app.setState({ msg: filename + ' diunduh.' });
   } catch (e) { app.setState({ msg: 'Surat belum terunduh. Klik Unduh surat lagi dan izinkan unduhannya.' }); }
 }
-
 const root = document.getElementById('app');
 const tpl = document.getElementById('tpl');
 const app = new Component({});
@@ -782,7 +775,7 @@ function build(node, scope, parent) {
   if (value !== null) el.value = value;
   parent.appendChild(el);
 }
-let open = true, lastTab = null;
+let open = false, lastTab = null;
 function render() {
   const fields = () => [...root.querySelectorAll('input, select, button, summary')];
   const at = fields().indexOf(document.activeElement);

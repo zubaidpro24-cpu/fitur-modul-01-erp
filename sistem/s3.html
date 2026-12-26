@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Konsep halaman monitoring lalu lintas barang masuk dan keluar gudang PUSAT dengan sinkronisasi otomatis yang disimulasikan. Tab memuat ringkasan, tabel rinci, flowchart alur sistem, dan peta halaman usulan; pengguna menyaring kode BK dan BM, mencari produk, memilih klasifikasi retur dan penyesuaian, serta mencoba lampiran dokumen. Tampilan dasbor ERP dengan tab dan tabel.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <script src="../js/jembatan.js"></script>
+<script src="../js/gerak.js"></script>
 <style>
 :root{--bg:#f3f5f4;--card:#fff;--ink:#14201c;--mute:#55645e;--line:#d9e0dd;--acc:#0b6e4f;--acc-ink:#fff;--soft:#e2f1ea;--warn:#8a4b00;--warn-bg:#fdecd2;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111614;--card:#19211e;--ink:#e8efec;--mute:#9fb0a9;--line:#2d3a35;--acc:#4fd1a1;--acc-ink:#062519;--soft:#16352a;--warn:#ffc978;--warn-bg:#3d2b0c;color-scheme:dark}}
@@ -90,7 +91,7 @@ dl{display:grid;grid-template-columns:140px 1fr;gap:4px 10px;margin:8px 0}dt{col
 <main class="wrap">
 <h1>Monitoring barang gudang PUSAT</h1>
 <p class="sub">Konsep untuk tim IT. Titik awal: ERP, 23 Desember 2026 sekitar 18.33 WIB. Kode BK/BM adalah usulan dari SOP.</p>
-<div class="sync"><span id="sync"></span><span><button class="btn" id="pause">Jeda</button> <button class="btn" id="reset">Ulang dari awal</button></span></div>
+<div class="sync"><span id="sync"></span><span><button class="btn" id="pause">Jeda</button> <button class="btn" id="reset">Kembalikan data awal</button></span></div>
 <nav class="tabs" role="tablist" aria-label="Halaman"><button role="tab" id="t-sum" data-tab="sum" aria-controls="v-sum" aria-selected="true">Ringkasan</button><button role="tab" id="t-mov" data-tab="mov" aria-controls="v-mov" aria-selected="false">Pergerakan barang</button><button role="tab" id="t-brd" data-tab="brd" aria-controls="v-brd" aria-selected="false">Per brand</button><button role="tab" id="t-stk" data-tab="stk" aria-controls="v-stk" aria-selected="false">Stok per produk</button><button role="tab" id="t-doc" data-tab="doc" aria-controls="v-doc" aria-selected="false">PO dan penyesuaian</button><button role="tab" id="t-set" data-tab="set" aria-controls="v-set" aria-selected="false">Pengaturan</button><button role="tab" id="t-alr" data-tab="alr" aria-controls="v-alr" aria-selected="false">Alur sistem</button><button role="tab" id="t-map" data-tab="map" aria-controls="v-map" aria-selected="false">Peta halaman</button></nav>
 <div id="dates">
 <div class="bar"><label>Dari<input type="date" id="from" min="2026-12-01" max="2026-12-23"></label><label>Sampai<input type="date" id="to" min="2026-12-01" max="2026-12-23"></label>
@@ -132,7 +133,7 @@ dl{display:grid;grid-template-columns:140px 1fr;gap:4px 10px;margin:8px 0}dt{col
 <div id="adj-sec"><h2>Dokumen penyesuaian stok</h2><p class="note cap"><b>Penyesuaian stok:</b> koreksi stok di ERP. Pilih kode di kolom Klasifikasi.</p><div id="adj"></div></div>
 </section>
 <section class="view" id="v-set" role="tabpanel" aria-labelledby="t-set" hidden>
-<details class="guide"><summary>Panduan halaman ini</summary><div><h3>Cara pakai</h3><ol><li>Tekan <b>Ubah</b> untuk mengganti nama, persetujuan, pengaruh stok, atau dokumen wajib sebuah kode.</li><li>Tekan <b>Tambah kode</b> untuk kode baru, misalnya BK-12.</li><li>Kode yang tidak dipakai dinonaktifkan, bukan dihapus.</li><li><b>Kembalikan ke SOP</b> perlu diklik dua kali dan menghapus semua perubahan. Perubahan tersimpan di browser ini saja.</li></ol><h3>Tabel master kode</h3><dl><dt>Kode</dt><dd>BK untuk keluar, BM untuk masuk.</dd><dt>Jenis</dt><dd>Nama klasifikasi.</dd><dt>Pengaruh stok</dt><dd>Apa yang terjadi pada stok.</dd><dt>Persetujuan</dt><dd>Siapa yang menyetujui.</dd><dt>Dokumen wajib</dt><dd>Lampiran yang harus ada.</dd><dt>Status</dt><dd>Aktif atau Nonaktif.</dd><dt>Aksi</dt><dd>Tombol ubah.</dd></dl></div></details>
+<details class="guide"><summary>Panduan halaman ini</summary><div><h3>Cara pakai</h3><ol><li>Tekan <b>Ubah</b> untuk mengganti nama, persetujuan, pengaruh stok, atau dokumen wajib sebuah kode.</li><li>Tekan <b>Tambah kode</b> untuk kode baru, misalnya BK-12.</li><li>Nonaktifkan kode yang sudah tidak dipakai. Kode tidak bisa dihapus.</li><li><b>Kembalikan ke SOP</b> perlu diklik dua kali dan menghapus semua perubahan. Perubahan tersimpan di browser ini saja.</li></ol><h3>Tabel master kode</h3><dl><dt>Kode</dt><dd>BK untuk keluar, BM untuk masuk.</dd><dt>Jenis</dt><dd>Nama klasifikasi.</dd><dt>Pengaruh stok</dt><dd>Apa yang terjadi pada stok.</dd><dt>Persetujuan</dt><dd>Siapa yang menyetujui.</dd><dt>Dokumen wajib</dt><dd>Lampiran yang harus ada.</dd><dt>Status</dt><dd>Aktif atau Nonaktif.</dd><dt>Aksi</dt><dd>Tombol ubah.</dd></dl></div></details>
 
 <h2>Master kode</h2><p class="note cap"><b>Daftar kode:</b> acuan persetujuan dan dokumen wajib untuk semua tab.</p><div id="master"></div>
 <details><summary>Konsep sinkron ERP untuk tim IT</summary><div id="it"></div></details>
@@ -143,7 +144,7 @@ dl{display:grid;grid-template-columns:140px 1fr;gap:4px 10px;margin:8px 0}dt{col
 <div class="leg"><span><i></i>Proses gudang sesuai SOP</span><span><i class="nw"></i>Perlu dibangun tim IT</span><span><i class="wt"></i>Tertahan atau perlu tindakan</span></div>
 <p class="note swipe">Geser diagram ke samping untuk melihat barang masuk.</p>
 <div class="panel"><div class="flow fc" id="fc"></div></div>
-<div class="panel"><h3>Catatan alur</h3><ul><li><b>BK-01 marketplace</b> memakai persetujuan umum Kepala Gudang, jadi tidak disetujui per pesanan. Kodenya terisi otomatis dari pesanan.</li><li><b>Persetujuan tambahan:</b> Finance untuk BK-02, 07, dan 11; atasan marketing untuk BK-04; Purchasing untuk BK-05.</li><li><b>Batal setelah Scan Keluar</b> dicatat sebagai BM-07 bila paket masih di gudang, atau BM-05 bila kembali dari kurir.</li><li><b>Salah input</b> tidak dihapus, tetapi dikoreksi dengan transaksi pembalik.</li></ul></div>
+<div class="panel"><h3>Catatan alur</h3><ul><li><b>BK-01 marketplace</b> memakai persetujuan umum Kepala Gudang, jadi tidak disetujui per pesanan. Kodenya terisi otomatis dari pesanan.</li><li><b>Persetujuan tambahan:</b> Finance untuk BK-02, 07, dan 11; atasan marketing untuk BK-04; Purchasing untuk BK-05.</li><li><b>Batal setelah Scan Keluar</b> dicatat sebagai BM-07 bila paket masih di gudang, atau BM-05 bila kembali dari kurir.</li><li><b>Salah input</b> dikoreksi dengan transaksi pembalik. Baris yang salah tetap tersimpan.</li></ul></div>
 </section>
 <section class="view" id="v-map" role="tabpanel" aria-labelledby="t-map" hidden>
 <details class="guide"><summary>Panduan halaman ini</summary><div><ol><li>Baca dari kotak paling atas, lalu turun ke empat kelompok menu dan halaman di bawahnya.</li><li>Tekan <b>Buka</b> untuk melihat halaman yang sudah ada di mockup.</li><li>Tabel hak akses menunjukkan siapa yang boleh melihat atau mengubah tiap halaman.</li></ol></div></details>
@@ -175,7 +176,6 @@ try{const m=JSON.parse(localStorage.getItem('mbg-master'));if(Array.isArray(m)&&
 const saveM=()=>{try{localStorage.setItem('mbg-master',JSON.stringify(MASTER))}catch(e){}};
 const M=c=>MASTER.find(x=>x.code===c), nm=c=>esc(M(c)?.name||''), docsOf=c=>M(c)?.docs;
 const codesOf=p=>MASTER.filter(x=>x.code.startsWith(p)).map(x=>x.code).sort();
-// Retur 23 Desember per toko dan produk, dari Laporan Harian ERP
 const RSTORE=['Herbanest Shopee','Racikan Bumi Tiktok','Amur Mengantar','Herbanest Tiktok','Racikan Bumi Shope','Glovers','Naturanest Shopee'];
 const RMAT=[['Nutralax',0,4,6,0,0,1,0],['Duzi Skin (Sabun Batang)',4,0,0,2,1,0,0],['Createflim',0,4,1,0,0,0,0],['Duzi Pure',3,0,0,0,1,0,0],['Nutrition Essence Toner',1,0,0,3,0,0,0],['Naturanest 200 Gr',0,0,0,0,2,0,1],['Duzi Lumipink',1,0,0,0,0,0,0]];
 STOCK.forEach(r=>r[5]=0);
@@ -276,7 +276,7 @@ function dash(){
   const panel=(title,note,body,wide)=>`<div class="panel ${wide?'wide':''}"><h3>${title}</h3>${note?`<p class="note">${note}</p>`:''}${body}</div>`;
   set('#dash',panel('Diagram alur barang','Tebal garis sebanding dengan jumlah pcs. Klik satu kode untuk melihat rinciannya.',flow(L),1)
   +panel('Diagram penyesuaian stok','Semua 16 dokumen, November sampai Desember, tidak ikut filter tanggal. Arah tambah atau kurang belum diketahui.',adjChart(),1)
-  +panel('Lalu lintas per hari',`Minimal 7 hari terakhir sampai tanggal "Sampai". Tanggal 1–22 adalah contoh. Skala keluar dan masuk berbeda.`,daily('Keluar','--c-out')+daily('Masuk','--c-in'),1)
+  +panel('Lalu lintas per hari',`Minimal 7 hari terakhir sampai tanggal "Sampai". Tanggal 1 sampai 22 adalah contoh. Skala keluar dan masuk berbeda.`,daily('Keluar','--c-out')+daily('Masuk','--c-in'),1)
   +panel('Kontribusi kode: barang keluar',`Total ${fmt(sum(o))} pcs`,bars(codes(o),'--c-out',sum(o)))
   +panel('Kontribusi kode: barang masuk',`Total ${fmt(sum(i))} pcs`,bars(codes(i),'--c-in',sum(i)))
   +panel('Kontribusi brand: barang keluar','23 Desember, menurut merek produk',bars(brandRows().filter(r=>r.keluar).map(r=>[r.b,r.keluar]),'--c-out',tot(2)))
@@ -295,7 +295,6 @@ document.addEventListener('pointermove',tip);document.addEventListener('focusin'
 function goCode(c){f.code=c;limit=50;$('#tip').hidden=true;showTab('mov');moves();scrollTo(0,0)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)goCode(t.dataset.go)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('g[data-go]')){e.preventDefault();goCode(e.target.dataset.go)}});
-// Merek dan total fisik per produk, halaman Stok ERP, 23 Desember sekitar 19.00
 const BRAND={"DUZI":[["Duzi Pure",1962],["Nutralax",4939],["Nutrition Essence Toner",3273],["Duzi Skin (Sabun Batang)",3028],["Hiaca Birdnest",130],["BRIGHTME HER",312],["Exfoliating Toner",378],["BRIGHTME HIM",54],["Duzi Lumipink",502],["Duzi Stroeng Go",273],["Duzi Weight",61],["Duzi Kids",15],["Duzi Skin (Sabun Cair)",9],["Duzibe",3],["Duzi Skin Glow & Pinky",35]],"FERSWIT INDONESIA SEHAT":[["Ferswit Linyer",169],["Ferswit Edamame",215],["Kimi Tea Herbal",15],["Ourabe Sabun Susu Kambing",39],["Ourabe Sabun Susu Edamame",16],["Femiora Bloom",65],["Goosecolla",8]],"HERBANEST":[["Ferswit Flakes",53],["Duzi Eye",57],["Al-Hindi",0],["Fersuhung Sabun",15],["Provena",1],["Daun Kelor",1]],"NATURANEST":[["Naturanest 200 Gr",19016],["Naturanest 100 Gr",7954],["Sendok Kayu",909],["Naturanest Chilgro 200 Gr",2607],["Crayon Joyko isi 12 Pcs",66],["PUSH CO LIVE",69],["Gantungan Kunci",69],["Naturanest Chilgro 200 GR (Affiliate)",367],["Naturanest 200 Gr Isi 100 Gr (Affiliate)",999]],"PUSAT SUSU":[["Sukuda",34]],"PYARI.ID":[["Pyary Turmeric",125],["Pyary Nalpamara",88],["Nalpamara Herbal Soap",1]],"QAHIRA GROUB":[["Qahira Minyak Oles",66],["Qahira Teh Bajakah",89],["Qahira Madu",99],["Madu Korat",4],["Ambeno Kapsul",2],["Ambeno Liquid",3],["Ambeno Susu",2],["Ambeno Balm",2],["Ambeno Madu",3],["Teh Korat",3]],"RACIKAN BUMI":[["Createflim",170]],"Belum Ditentukan":[["Foaming Pouch",997]]};
 const BOF=Object.fromEntries(Object.entries(BRAND).flatMap(([b,v])=>v.map(p=>[p[0],b])));
 const brandOf=p=>BOF[p]||'-';
@@ -348,7 +347,7 @@ $('#it').innerHTML=`<ol><li>Stok berubah di ERP (scan, penerimaan, retur, penyes
 function render(){
   summary();dash();brands();moves();stock();
   $('#sync').innerHTML=`<b>SIMULASI, belum tersambung ERP.</b> ${paused?'Dijeda.':'Data contoh bertambah tiap 8 detik.'} Terakhir ${last.toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta'})} WIB.`;
-  $('#range-note').textContent=f.from<'2026-12-23'?'Rentang ini memuat data 1\u201322 Desember yang merupakan contoh buatan, bukan data ERP.':'Berlabel ERP = dari ERP. Berlabel Contoh = simulasi.';
+  $('#range-note').textContent=f.from<'2026-12-23'?'Data 1 sampai 22 Desember pada rentang ini adalah contoh buatan, tidak berasal dari ERP.':'Label ERP: data dari ERP. Label Contoh: data simulasi.';
 }
 function tick(){
   const r=n=>Math.floor(Math.random()*n),p=STOCK[r(8)],roll=r(100);last=new Date();
@@ -373,7 +372,7 @@ async function pull(kind){
   const rows=kind==='tx'?[[...head,'Qty','Resi','Persetujuan','Data'],...L.map(t=>[...base(t),t.qty,t.resi??'',M(codeOf(t))?.approval||'',t.src])]:[[...head,'Dokumen wajib','Data'],...L.flatMap(t=>(need(codeOf(t)).length?need(codeOf(t)):['Menunggu klasifikasi']).map(n=>[...base(t),n,t.src]))];
   const data=csv(rows),name=`${kind==='tx'?'transaksi':'dokumen'}_${f.from}_sd_${f.to}.csv`,say=m=>{$('#msg').textContent=m};
   try{if(!dl)throw 0;await dl.save({filename:name,data});say('File '+name+' disiapkan.')}
-  catch(e){try{await navigator.clipboard.writeText(data);say('Unduhan tidak jalan. Data disalin, tempel ke Excel.')}catch(x){say('Unduhan tidak jalan di tampilan ini.')}}
+  catch(e){try{await navigator.clipboard.writeText(data);say('Unduhan gagal. Data sudah disalin, tinggal tempel ke Excel.')}catch(x){say('Tampilan ini tidak bisa mengunduh.')}}
 }
 function editCode(code){
   const x=M(code)||{code:'',name:'',approval:KG,effect:'Mengurangi stok',docs:[],on:true},d=$('#dlg');
@@ -396,7 +395,7 @@ function showTab(k){
   document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+k);
   $('#dates').hidden=k!=='sum'&&k!=='mov';
 }
-{ // Flowchart alur sistem dan peta halaman
+{
   const T=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" ${c}>${t}</text>`;
   const sty={n:'fill="var(--card)" stroke="var(--mute)" stroke-width="1.5"',b:'fill="var(--soft)" stroke="var(--acc)" stroke-width="1.5"',w:'fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 4"'};
   const box=(x,y,w,a,b,k='n',r=6,h=54)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${r}" ${sty[k]}/>`+(b?T(x,y-4,a,'font-weight="600"')+T(x,y+15,b,'class="s"'):T(x,y+5,a,'font-weight="600"'));
@@ -405,17 +404,14 @@ function showTab(k){
   const L=170,R=650,S=392,Q=872,o=[],p=x=>o.push(x);
   p(`<rect x="4" y="4" width="468" height="664" rx="10" fill="none" stroke="var(--c-out)" stroke-opacity=".5"/><rect x="488" y="4" width="468" height="664" rx="10" fill="none" stroke="var(--c-in)" stroke-opacity=".5"/>`);
   p(T(20,28,'Barang keluar (BK)','font-weight="700" style="font-size:15px"','start')+T(504,28,'Barang masuk (BM)','font-weight="700" style="font-size:15px"','start'));
-  // keluar
   p(ln(`M${L},91V122`)+ln(`M${L},194V226`)+ln(`M${L},280V312`)+ln(`M${L},384V416`)+ln(`M${L},470V506`)+ln(`M${L},560V596`));
   p(ln(`M${L-118},158H24V533H${L-122}`)+ln(`M${L+118},348H${S-72}`));
   p(T(L+10,214,'tidak','class="s"','start')+T(L+10,404,'ya','class="s"','start')+T(L+122,340,'tidak','class="s"','start')+T(32,150,'ya','class="s"','start'));
   p(box(L,64,240,'Pesanan atau permintaan','CS, Marketing, reseller, marketplace','n',27)+dia(L,158,'Marketplace (BK-01)?')+box(L,253,240,'Kepala Gudang memeriksa','persetujuan tambahan bila perlu')+dia(L,348,'Disetujui?')+box(S,348,144,'Ditolak / ditunda','alasan dicatat','w')+box(L,443,240,'Admin beri nomor dan kode BK','input ERP','b')+box(L,533,240,'Ambil, hitung, kemas','dicocokkan dengan pesanan atau form')+box(L,623,240,'Scan Keluar / serah terima','stok ERP berkurang'));
-  // masuk
   p(ln(`M${R},91V126`)+ln(`M${R},180V212`)+ln(`M${R},284V321`)+ln(`M${R},375V416`)+ln(`M${R},470V506`)+ln(`M${R},560V596`));
   p(ln(`M${R+118},248H${Q-72}`)+ln(`M${Q},275V443H${R+122}`));
   p(T(R+10,304,'ya','class="s"','start')+T(R+122,240,'tidak','class="s"','start')+T(Q-8,350,'kelebihan kirim:','class="s"','end')+T(Q-8,366,'BM-01','class="s"','end'));
   p(box(R,64,240,'Barang datang atau kembali','PO, retur, gagal kirim, transfer','n',27)+box(R,153,240,'Staff cek dokumen dan fisik','retur ke zona retur dulu')+dia(R,248,'Sesuai dokumen?')+box(Q,248,144,'Ditahan','lapor Kepala Gudang','w')+box(R,348,240,'Kepala Gudang menyetujui','BAP atau Form Masuk Non-PO')+box(R,443,240,'Admin beri nomor dan kode BM','input ERP di hari yang sama','b')+box(R,533,240,'Simpan sesuai kondisi','rak, stok rusak, atau tertahan')+box(R,623,240,'Stok ERP diperbarui','sesuai perlakuan kode BM'));
-  // sistem
   const C=480;
   p(ln(`M${L},650V735H${C-222}`,'--c-out')+ln(`M${R},650V704`,'--c-in'));
   p(ln(`M${C},762V796`)+ln(`M${C},868V906`)+ln(`M${C+130},832H${Q-112}`)+ln(`M${Q},805V735H${C+222}`));
@@ -425,7 +421,6 @@ function showTab(k){
   p(`<path d="M${C},960V985M96,985H864" fill="none" stroke="var(--mute)" stroke-width="1.8"/>`);
   pg.forEach((g,i)=>{const x=96+i*192;p(ln(`M${x},985V1012`)+`<g data-open="${g[0]}" tabindex="0" role="button" aria-label="Buka ${g[1]}">${box(x,1039,168,g[1],g[2],'b')}</g>`)});
   $('#fc').innerHTML=`<svg viewBox="0 0 960 1074" role="group" aria-label="Flowchart: barang keluar dan barang masuk disetujui, diberi kode, disimpan di ERP, dicek kelengkapannya, lalu tampil di halaman monitoring"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10Z" fill="var(--mute)"/></marker></defs>${o.join('')}</svg>`;
-  // [nama, isi, tab yang dibuka, status: ''=ada, todo=wajib belum ada, p2=tahap 2]
   const MAP=[['Pantau',[['Ringkasan',['Angka utama dan grafik','Diagram alur barang','Rekap per kode'],'sum'],['Perlu tindakan',['Tanpa kode, dokumen, atau persetujuan','BM-01 tertahan dan zona retur','Pinjaman lewat tempo','Terlambat dicatat'],'','todo']]],
     ['Barang',[['Pergerakan barang',['Tab BK-01 sampai BK-11','Tab BM-00 sampai BM-12','Rincian dan dokumen per baris','Unduh CSV'],'mov'],['Per brand',['Kontribusi tiap brand','Produk per brand'],'brd'],['Stok per produk',['Awal, keluar, masuk, retur, akhir'],'stk']]],
     ['Dokumen',[['PO dan penyesuaian',['PO belum selesai','Dokumen penyesuaian per kode'],'doc'],['Mutasi lokasi',['Lokasi lama, lokasi baru, penyetuju (MT)'],'','p2'],['Rekonsiliasi penjualan',['Pesanan, resi Scan Keluar, dan stok terpotong'],'','p2']]],

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rangkuman sistem 241226</title>
-<meta name="claude:search" content="Mockup ERP gudang yang menyatukan empat sistem dalam satu halaman: barang datang, order, monitoring gudang, serta sampel dan KOL. Pengguna berpindah sistem lewat tab bernomor S1 sampai S4, mencari halaman lewat kodenya, mencoba alur dengan data contoh, dan membaca panduan. Tampilan putih dengan bilah hitam dan satu warna penanda untuk tiap sistem.">
+<meta name="claude:search" content="Mockup ERP gudang untuk pengajuan ke tim IT, menyatukan barang datang, order, monitoring gudang, serta sampel dan KOL. Halaman depannya bergambar gudang: pengguna mengikuti satu karton lewat tujuh tahap dengan pratinjau layar, atau memulai presentasi terpandu. Sistem dibuka lewat tab S1 sampai S4, halaman dicari lewat kodenya. Kuning, hitam, dan satu warna penanda untuk tiap sistem.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#101418;--mut:#596069;--line:#dedfdc;--fill:#f5f5f2;--k1:#13743a;--k2:#bf4410;--k3:#0b6478;--k4:#1238d6;--kon:#fff;--kuning:#ffd84a;--bilah:#101418}
@@ -24,25 +24,18 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--kuning);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
 .kode{display:inline-block;flex:none;background:var(--k);color:var(--kon);font-weight:800;border-radius:5px;padding:1px 7px;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* bilah sistem */
-#bilah{flex:none;display:flex;align-items:center;gap:6px;background:var(--bilah);color:#fff;padding:8px 12px}
-#bilah button{border:0;background:none;color:#fff;min-height:44px;padding:0 13px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:8px;flex:none}
-#bilah button:hover{background:#ffffff22}
-#tab{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;padding:3px}
-#tab .kode{font-size:14px}
-#tab button[aria-current]{background:#fff;color:#101418}
-#tab button:not([data-k])[aria-current]{background:var(--kuning)}
+#bilah{flex:none;display:flex;align-items:center;gap:6px;background:var(--bilah);color:#fff;padding:8px 12px;border-bottom:4px solid var(--k,var(--bilah))}
+#bilah button{border:0;background:none;color:#fff;min-height:44px;padding:0 12px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:8px;flex:none}
+#bilah button:hover,#p-panduan[aria-expanded=true]{background:#ffffff26}
 #bilah :focus-visible{box-shadow:none;outline-offset:-2px}
-
-/* pita penanda */
-#pita{flex:none;display:flex;align-items:center;gap:10px 14px;background:var(--k);color:var(--kon);padding:6px 16px}
-#pita strong{font-size:22px;font-weight:800;line-height:1}
-#pita .nama{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#pita label{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;font-weight:600;flex:0 1 auto}
-#pita select{height:44px;border:0;border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font-weight:600;width:300px;max-width:100%;font-size:16px}
-#pita button{height:44px;border:1.5px solid currentColor;border-radius:8px;background:none;font-weight:700;padding:0 14px;white-space:nowrap;flex:none}
-#pita button:hover,#pita button[aria-expanded=true]{background:var(--bg);color:var(--ink)}
-
+#tab{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+#tab .kode{font-size:14px}
+#tab button:not([data-k])[aria-current]{background:var(--kuning);color:#101418}
+#tab button[data-k][aria-current]{background:var(--k);color:var(--kon)}
+#tab [aria-current] .kode{background:var(--kon);color:var(--k)}
+#pita{display:flex;align-items:center;gap:6px}
+#pita select{height:44px;width:250px;border:0;border-radius:8px;background:#fff;color:#101418;color-scheme:light;padding:0 10px;font-weight:600;font-size:15px}
+#bilah[data-k] [data-buka=panduan]{display:none}
 #isi{flex:1;min-height:0;position:relative}
 #isi>section{position:absolute;inset:0;overflow-y:auto}
 #isi>section:focus-visible{outline:0;box-shadow:none}
@@ -50,14 +43,13 @@ a{color:inherit}
 #isi iframe.sembunyi{visibility:hidden}
 .muat{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:var(--bg)}
 
-/* halaman awal dan panduan */
+@media(max-width:1150px){#bilah{flex-wrap:wrap}#pita{order:9;width:100%;margin:0 -12px -8px;padding:6px 12px;width:calc(100% + 24px);background:var(--k);color:var(--kon)}#pita select{flex:1;font-size:16px}#pita button{color:inherit}}
 .lebar{max-width:1240px;margin:0 auto;padding:clamp(24px,3.5vw,44px) clamp(16px,3vw,36px) 56px;display:grid;gap:clamp(28px,4vw,48px)}
-.buka{display:grid;gap:12px}.buka p{color:var(--mut);max-width:66ch}
 .peta{display:grid;grid-template-columns:minmax(0,1.05fr) 34px minmax(0,1fr) 34px minmax(0,1.35fr);grid-template-rows:auto auto;align-items:stretch}
 .blok{background:var(--k);color:var(--kon);border:0;border-radius:12px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:4px;line-height:1.4;font-size:15px}
 .blok b{font-size:34px;font-weight:800;line-height:1}
 .blok strong{font-size:19px;line-height:1.2;margin-top:6px}
-.blok em{font-style:normal;font-weight:700;margin-top:auto;padding-top:14px;text-decoration:underline;text-underline-offset:4px}
+.blok span{max-width:46ch}.blok em{font-style:normal;font-weight:700;margin-top:auto;padding-top:14px;text-decoration:underline;text-underline-offset:4px}
 .blok:hover{background:color-mix(in oklab,var(--k),var(--ink) 18%)}
 .stok{border:2px solid var(--ink);border-radius:12px;padding:18px;display:grid;align-content:center;text-align:center;gap:4px;background:var(--fill)}
 .stok strong{font-size:22px;line-height:1.15}
@@ -77,9 +69,8 @@ a{color:inherit}
 .grup li b{color:var(--k);font-variant-numeric:tabular-nums;flex:none;font-size:14px}
 .kecil{font-size:14px;color:var(--mut)}
 .langkah{padding-left:22px;display:grid;gap:8px}.langkah li::marker{font-weight:800;color:var(--k,var(--ink))}
-.tanda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 32px;margin-top:18px}
-.tanda>div{border-top:2px solid var(--ink);padding-top:12px;display:grid;gap:8px;align-content:start}
 .coba{display:grid;gap:12px;margin-top:18px}
+#panduan .langkah{font-size:17px;max-width:75ch}
 details{border:1px solid var(--line);border-radius:12px;overflow:clip}
 summary{cursor:pointer;padding:14px 16px;font-weight:700;display:flex;gap:12px;align-items:center;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -89,93 +80,163 @@ summary:hover{background:var(--fill)}
 details>div{padding:4px 16px 18px;display:grid;gap:14px;max-width:80ch}
 .utama{justify-self:start;min-height:46px;border:0;border-radius:8px;background:var(--k,var(--ink));color:var(--kon);font-weight:700;padding:0 18px}
 .utama:hover{background:color-mix(in oklab,var(--k,var(--ink)),var(--ink) 25%)}
-.ingat{background:var(--kuning);color:#101418;border-radius:12px;padding:22px clamp(16px,2.5vw,28px)}
-.ingat ul{padding-left:20px;display:grid;gap:8px;margin-top:12px}
 
-/* laci panduan */
 #laci{position:absolute;inset:0 0 0 auto;width:min(420px,100%);background:var(--bg);border-left:4px solid var(--k);overflow-y:auto;padding:20px;display:grid;gap:22px;align-content:start;z-index:3;box-shadow:-10px 0 30px #0003}
 #laci .atas{display:flex;justify-content:space-between;gap:12px;align-items:start}
 #laci .atas button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:600;padding:0 14px;flex:none}
 #laci section{display:grid;gap:8px}
 #laci .sini{background:var(--fill);border-radius:10px;padding:14px}
-#laci .grup ul{grid-template-columns:minmax(0,1fr)}
-#laci li button[aria-current]{background:var(--fill);font-weight:700}
 #pesan{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 18px;font-weight:600;max-width:min(520px,92vw);z-index:9}
-#pesan:empty{display:none}
+#pesan:empty{display:none}#pemandu:not([hidden])~#pesan{bottom:auto;top:130px}
 
 @media(max-width:860px){
 .peta{grid-template-columns:minmax(0,1fr)}
 .pan{width:3px;height:26px;justify-self:center}.pan::after{right:-4.5px;top:auto;bottom:1px;transform:rotate(135deg)}
 .stok{padding:14px}
 .pantau{grid-template-columns:auto minmax(0,1fr)}.pantau em{grid-column:2;grid-row:auto;padding-top:8px}
-#pita{padding:6px 12px;gap:8px}#pita .nama,#pita label span{display:none}#pita label{flex:1;margin:0}#pita select{width:100%}
 }
-@media(max-width:480px){#bilah{padding:6px 8px}#tema{font-size:14px!important;padding:0 9px!important}}
+@media(max-width:480px){#bilah{padding:6px 8px}#pita{margin:0 -8px -6px;width:calc(100% + 16px)}#tema{font-size:14px!important;padding:0 9px!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#isi>section{scroll-behavior:smooth}
+.pentas{--dinding:#ffd84a;--tinta:#101418;--ruang:#fff6cf;--lantai:#101418;--rak:#c99a00;--dus:#c98a4b;--dus2:#a96d33;--kaca:#d7eef5;background:var(--dinding);color:var(--tinta);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-areas:"ajak layar" "cerita layar" "gudang gudang" "tahap tahap";column-gap:clamp(24px,4vw,56px)}
+:root[data-gelap] .pentas{--dinding:#1d2630;--tinta:#fff;--ruang:#2c3844;--lantai:#0a0d10;--rak:#6f7d8b;--kaca:#8fd3e6}
+.pentas>.ajak,.pentas>.cerita{padding-left:max(16px,calc((100vw - 1240px)/2 + 36px))}
+.ajak{grid-area:ajak;padding-top:clamp(24px,3vw,40px);display:grid;gap:14px;align-content:start}
+.ajak h1{font-size:clamp(32px,4vw,50px);max-width:13em}.ajak p{max-width:52ch}
+.aksi{display:flex;flex-wrap:wrap;gap:10px}
+.aksi button,.cerita button{min-height:48px;border-radius:8px;font-weight:700;padding:0 20px;border:2px solid var(--tinta);background:none;color:var(--tinta)}
+.aksi .hitam{background:var(--tinta);color:var(--dinding)}
+.aksi button:hover,.cerita button:hover{background:var(--ruang);color:var(--tinta)}
+.cerita{grid-area:cerita;padding-block:20px 8px;display:grid;gap:6px;align-content:end;min-height:150px}
+.cerita h2{font-size:21px;line-height:1.25}.cerita p{max-width:56ch}
+.layar{grid-area:layar;margin:clamp(20px,2.4vw,32px) max(16px,calc((100vw - 1240px)/2 + 36px)) 0 0;align-self:end;padding:0;border:0;background:var(--lantai);color:#fff;border-radius:14px 14px 0 0;overflow:hidden;display:grid;text-align:left;border:8px solid var(--lantai);border-bottom:0}
+.layar img{width:100%;height:auto;aspect-ratio:1120/590;object-fit:cover;object-position:top;display:block;border-radius:6px}
+.layar span{padding:10px 8px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.layar:hover span{text-decoration:underline;text-underline-offset:4px}
+.layar.ganti img{animation:masuk .35s ease-out}
+@keyframes masuk{from{opacity:.2;transform:translateX(24px)}}
+.gudang{grid-area:gudang;overflow:hidden;background:linear-gradient(to top,var(--lantai) 3.7%,#0000 0)}
+.gudang svg{display:block;width:clamp(900px,100%,1560px);height:auto;margin:0 auto;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.gudang text{font:800 15px Manrope,system-ui,sans-serif}
+.gudang .pos{cursor:pointer}.gudang .pos .sorot{opacity:0;transition:opacity .3s}.gudang .pos.on .sorot{opacity:1}
+#dus{transition:transform .8s cubic-bezier(.45,.05,.25,1)}
+.tahap{grid-area:tahap;position:sticky;bottom:0;z-index:2;list-style:none;padding:0 max(8px,calc((100vw - 1240px)/2 + 24px)) 10px;background:var(--lantai);color:#fff;display:flex;overflow-x:auto;scrollbar-width:none}
+.tahap li{flex:1 0 auto}
+.tahap button{width:100%;min-height:58px;border:0;border-top:5px solid #ffffff38;background:none;color:#fff;display:flex;gap:8px;align-items:center;padding:6px 12px;font-weight:600;font-size:15px;white-space:nowrap}
+.tahap button:hover{background:#ffffff1c}
+.tahap .lewat{border-top-color:var(--k)}
+.tahap [aria-current]{border-top-color:#ffd84a;font-weight:800}
+.tahap .kode{font-size:13px}
+.tahap :focus-visible{outline-offset:-3px;box-shadow:none}
+.ket{color:var(--mut);max-width:66ch;margin:6px 0 18px}
+.batang{display:grid;gap:10px}
+.baris{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:center;font-weight:600}
+.baris>div{display:flex;gap:3px;height:44px}
+.baris i,.saring i{font-style:normal;font-weight:800;display:grid;place-items:center start;padding-left:10px;border-radius:4px}
+.batang .baru,.saring .baru{background:#ffd84a;color:#101418}
+.batang .ubah,.saring .ubah{background:var(--ink);color:var(--bg)}
+.batang .tetap,.saring .tetap{background:light-dark(#c3c8cc,#59636d);color:var(--ink)}
+.batang .dok,.saring .dok{background:var(--fill);border:1.5px solid light-dark(#8b909b,#5d6573)}
+.saring{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.saring button{min-height:44px;border:1.5px solid light-dark(#8b909b,#5d6573);border-radius:8px;background:none;padding:0 14px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.saring button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.saring i{width:14px;height:14px;padding:0;border-radius:3px}.saring [aria-pressed=true] .ubah{background:var(--bg)}
+.st{font-style:normal;font-size:13px;color:var(--mut);margin-left:auto;flex:none}
+.st.baru{background:#ffd84a;color:#101418;border-radius:4px;padding:1px 7px;font-weight:700}
+.st.ubah{color:var(--ink);font-weight:700}.st.dok{display:none}
+#usulan{scroll-margin-top:24px}.baris .kode{margin-right:6px}.arti{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:15px}.arti span{display:flex;align-items:center;gap:8px}.arti i{width:14px;height:14px;border-radius:3px}
+#usulan:focus{outline:0;box-shadow:none}
+
+#pemandu{flex:none;background:#ffd84a;color:#101418;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:12px 16px}
+#pemandu .no{font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}#pemandu .no small{font-size:15px;font-weight:600}
+#pemandu h2{font-size:19px;line-height:1.25}#pemandu p{font-size:15px;line-height:1.45}
+#pemandu .tombol{display:flex;gap:8px}
+#pemandu button{min-height:46px;border-radius:8px;border:2px solid #101418;background:none;color:#101418;font-weight:700;padding:0 16px}
+#pemandu button:hover{background:#fff6cf}#pemandu .lanjut{background:#101418;color:#ffd84a}#pemandu .lanjut:hover{background:#333b44}
+#pemandu :focus-visible{outline-color:#1238d6}
+@media(max-width:860px){
+.pentas{grid-template-columns:minmax(0,1fr);grid-template-areas:"ajak" "gudang" "tahap" "cerita" "layar"}
+.pentas>.ajak,.pentas>.cerita{padding-inline:16px}
+.ajak{padding-bottom:4px}.cerita{padding-top:18px;min-height:0}.layar{margin:14px 16px 0}
+.baris{grid-template-columns:minmax(0,1fr);gap:4px}
+#pemandu{grid-template-columns:auto minmax(0,1fr);padding:10px 12px;gap:6px 12px}#pemandu .tombol{grid-column:1/-1}#pemandu .lanjut{flex:1}#pemandu h2{font-size:16px}#pemandu p{font-size:14px}
+}
+@media(min-width:861px) and (min-height:761px) and (max-height:890px){
+.ajak{padding-top:22px}.ajak h1{font-size:clamp(32px,3.5vw,44px)}
+.layar{margin-top:20px}.layar img{aspect-ratio:1120/510}
+.cerita{min-height:120px;padding-top:8px}.gudang svg{width:clamp(900px,86%,1120px)}
+}
+@media(min-width:861px) and (max-height:760px){
+.pentas{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-areas:"ajak layar" "gudang layar" "gudang cerita" "tahap tahap";grid-template-rows:auto 1fr auto auto;column-gap:28px;min-height:100%}
+.ajak{padding-top:22px;gap:10px}.ajak h1{font-size:34px;max-width:none}.aksi button{min-height:44px}
+.gudang{align-self:end;height:100%;display:flex;align-items:end;margin-right:-28px}.gudang svg{width:100%;margin:0}
+.layar{margin-top:22px;align-self:start;border-radius:14px;border-bottom:8px solid var(--lantai)}
+.pentas>.cerita{padding:12px max(16px,calc((100vw - 1240px)/2 + 36px)) 14px 0;align-content:start;min-height:128px;background:linear-gradient(to top,var(--lantai) 0,#0000 0)}
+.cerita h2{font-size:18px}.cerita p{font-size:15px;line-height:1.45}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header id="bilah">
 <nav id="tab" aria-label="Pilih sistem"></nav>
-<button id="tema">Gelap</button>
-</header>
 <div id="pita" hidden>
-<strong id="p-kode"></strong><span class="nama" id="p-nama"></span>
-<label><span>Halaman</span><select id="p-hal" aria-label="Pindah halaman di sistem ini"></select></label>
+<select id="p-hal" aria-label="Pindah halaman di sistem ini"></select>
 <button id="p-panduan" aria-expanded="false" aria-controls="laci">Panduan</button>
 </div>
+<button id="tema">Gelap</button>
+</header>
 <main id="isi">
 <section id="beranda">
+<div class="pentas">
+<div class="ajak"><h1>Ikuti satu karton dari truk sampai ke pembeli</h1>
+<p>Empat mockup sistem gudang untuk diajukan ke tim IT. Semua layarnya bisa dicoba.</p>
+<div class="aksi"><button class="hitam" data-pentas="0">Mulai presentasi</button><button class="garis" data-ke="usulan">Lihat yang diajukan</button></div></div>
+<button class="layar" id="layar"><img id="gambar" alt="" width="1120" height="700"><span id="layar-ket"></span></button>
+<div class="gudang" id="gudang"></div>
+<ol class="tahap" id="tahap" aria-label="Perjalanan karton"></ol>
+<div class="cerita" id="cerita" aria-live="polite"></div>
+</div>
 <div class="lebar">
-<div class="buka"><h1>Rangkuman sistem 241226</h1>
-<p>Empat sistem gudang dalam satu mockup. Tekan satu blok untuk membukanya. Nomor dan warna S1 sampai S4 selalu tampil di bagian atas, jadi Anda tahu sedang berada di sistem mana.</p></div>
+<div id="usulan" tabindex="-1">
+<h2 id="u-judul"></h2><p class="ket">Dibandingkan dengan ERP sekarang.</p>
+<div class="batang" id="batang"></div>
+<p class="batang arti"><span><i class="baru"></i>Baru</span><span><i class="ubah"></i>Diubah</span><span><i class="tetap"></i>Tetap</span><span><i class="dok"></i>Alur dan peta</span></p>
+</div>
+<div>
+<h2>Empat sambungan yang perlu dibuat</h2><p class="ket">Data contoh tiap mockup masih terpisah. Sambungan ini membuat stoknya sama di semua sistem.</p>
 <div class="peta" id="peta"></div>
+</div>
 <div>
 <div class="kepala"><h2>Semua halaman</h2><label>Cari halaman atau kode<input id="cari" type="search" placeholder="Contoh: retur, S2-14, scan" autocomplete="off"></label></div>
+<div class="saring" id="saring" role="group" aria-label="Saring menurut status"></div>
 <div class="daftar" id="daftar"></div>
 </div>
 </div>
 </section>
 <section id="panduan" hidden>
 <div class="lebar">
-<div class="buka"><h1>Panduan memakai rangkuman</h1><p>Mulai dari lima langkah ini. Panduan rinci tiap sistem ada di tombol Panduan pada pita warna saat sistemnya terbuka.</p></div>
-<div>
-<h2>Cara memakai</h2>
-<ol class="langkah" style="margin-top:14px;max-width:75ch">
-<li>Pilih sistem lewat tab S1 sampai S4 di bilah hitam, atau lewat peta di Beranda.</li>
-<li>Pindah halaman lewat menu asli sistem itu, atau lewat pilihan <b>Halaman</b> di pita warna.</li>
-<li>Ganti peran di <b>Masuk sebagai</b> (S1, S2) atau <b>Simulasi login sebagai</b> (S4). Tombol yang muncul mengikuti peran.</li>
-<li>Buka halaman flowchart di tiap sistem kalau ingin melihat seluruh alurnya dulu, atau peta halaman untuk melihat susunan menunya.</li>
-<li>Coba alurnya dengan data contoh. Kalau ingin mengulang dari awal, pakai tombol reset milik sistem itu.</li>
+<h1>Panduan</h1>
+<ol class="langkah">
+<li>Untuk presentasi ke tim IT, tekan <b>Mulai presentasi</b> di Beranda.</li>
+<li>Buka sistem lewat tab S1 sampai S4. Pindah halaman lewat pilihan di sebelah kanan tab.</li>
+<li>Ganti peran di <b>Masuk sebagai</b>. Tombol yang muncul mengikuti peran.</li>
+<li>Sebut kode halaman, misalnya <span class="kode" data-k="s2">S2-14</span>, saat memberi masukan.</li>
 </ol>
-</div>
-<div>
-<h2>Arti penanda</h2>
-<div class="tanda">
-<div><h3>Kode sistem</h3><p><span class="kode" data-k="s1">S1</span> <span class="kode" data-k="s2">S2</span> <span class="kode" data-k="s3">S3</span> <span class="kode" data-k="s4">S4</span></p><p>Satu nomor dan satu warna untuk tiap artifact asal.</p></div>
-<div><h3>Kode halaman</h3><p><span class="kode" data-k="s2">S2-14</span></p><p>Sistem kedua, halaman ke-14. Pakai kode ini saat memberi masukan supaya semua orang membuka halaman yang sama.</p></div>
-<div><h3>Label di dalam sistem</h3><p>Baru, Ubah, Tetap, Ditambah, dan Usulan adalah label dari artifact asli. Artinya dibandingkan dengan ERP yang dipakai sekarang.</p></div>
-</div>
-</div>
 <div>
 <h2>Alur yang bisa dicoba</h2>
 <div class="coba" id="coba"></div>
-</div>
-<div class="ingat">
-<h2>Yang perlu diketahui</h2>
-<ul>
-<li>Keempat sistem belum saling terhubung. Barang yang diterima di S1 tidak menambah stok di S2, S3, atau S4, karena tiap sistem memakai data contohnya sendiri.</li>
-<li>Perubahan data tersimpan di browser yang Anda pakai. Orang lain atau perangkat lain tidak melihatnya.</li>
-<li>S3 berjalan sebagai simulasi dan belum tersambung ke ERP.</li>
-<li>Keempat artifact asli tetap ada dan tidak diubah. Perubahan yang dibuat di artifact asli setelah rangkuman ini tidak otomatis ikut masuk.</li>
-</ul>
 </div>
 </div>
 </section>
 <aside id="laci" aria-label="Panduan sistem" hidden></aside>
 </main>
+<div id="pemandu" role="region" aria-label="Presentasi" hidden></div>
 <div id="pesan" role="status"></div>
 <script src="js/isi.js"></script>
 <script src="js/kerangka.js"></script>
+<script src="js/pentas.js"></script>
+<script src="js/gerak.js"></script>
 </body>
 </html>

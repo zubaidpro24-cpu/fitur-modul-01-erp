@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Prototipe interaktif ERP gudang untuk proses barang datang: menu samping hanya memuat halaman penerimaan yang baru dan yang diubah, yaitu pantau PO, riwayat penerimaan, kode alasan, rekonsiliasi, buat penerimaan, pengesahan PIN, QC, jabatan dan izin, tampilan HP petugas, dan peta halaman. Pilih jabatan di kanan atas untuk mengetes izin. Tema gelap hijau bersudut siku, data contoh tersimpan di browser.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <script src="../js/jembatan.js"></script>
+<script src="../js/gerak.js"></script>
 <style>
 :root{--bg:#121212;--panel:#181818;--panel2:#1f1f1f;--ink:#e7e8ee;--mut:#9c9da1;--line:#2e2e2e;--edge:rgba(231,232,238,.4);--acc:#1db954;--accink:#14161c;--accbg:#173826;--warn:#e3a548;--warnbg:#33290f;--bad:#ee7267;--badbg:#3a1c1a;--info:#7cb8ff;--infobg:#17283d;--ora:#f59a4a;--orabg:#3a2414}
 [data-theme=light]{--bg:#f4f4f5;--panel:#fff;--panel2:#f0f0f2;--ink:#121212;--mut:#5f6270;--line:#dcdce0;--edge:rgba(18,18,18,.5);--acc:#12923f;--accink:#fff;--accbg:#e1f5e8;--warn:#9a6200;--warnbg:#fdf3dc;--bad:#c53030;--badbg:#fde8e8;--info:#1f5fbf;--infobg:#e6f0ff;--ora:#b45309;--orabg:#feebdc}
@@ -141,7 +142,7 @@ tr.hl td{background:var(--accbg)}
     </div>
   </div>
   <main>
-    <div class="demo"><span>Hanya halaman penerimaan yang baru dan diubah yang ditampilkan, memakai data contoh. Ganti jabatan di kanan atas untuk mengetes izin. Data tersimpan di browser ini.</span><button class="btn sm" data-act="reset">Reset data contoh</button></div>
+    <div class="demo"><span>Data contoh, tersimpan di browser ini. Ganti jabatan untuk mencoba izin lain.</span><button class="btn sm" data-act="reset">Kembalikan data contoh</button></div>
     <div id="view"></div>
   </main>
 </div>
@@ -160,8 +161,6 @@ function fmt(n){return Number(n).toLocaleString("id-ID")}
 var D=new Date(),TODAY=D.getFullYear()+"-"+pad(D.getMonth()+1)+"-"+pad(D.getDate()),DEMO_ED=(D.getFullYear()+2)+"-"+pad(D.getMonth()+1)+"-"+pad(D.getDate());
 function hm(){var d=new Date();return pad(d.getHours())+"."+pad(d.getMinutes())}
 function toast(m){var t=$("toast");t.textContent=m;t.className="on";clearTimeout(toast.h);toast.h=setTimeout(function(){t.className=""},3000)}
-
-/* ---------- jabatan dan izin ---------- */
 var KODE=[["PEN-01","Kurang kirim dari supplier",1],["PEN-02","Lebih kirim dari supplier",1],["PEN-03","Salah varian atau produk",1],["PEN-04","Penerimaan tanpa PO",1],["QC-01","Kemasan rusak",0],["QC-02","Isi tidak sesuai dokumen supplier",0]];
 function kodeName(c){for(var i=0;i<KODE.length;i++)if(KODE[i][0]===c)return KODE[i][0]+" "+KODE[i][1];return""}
 var ROLES=[["scan","Admin Scan Gudang"],["picker","Picker / Packer"],["mgr","Manager (Pengesah dokumen)"],["gadmin","Gudang Admin"],["proc","Pengadaan"]];
@@ -176,8 +175,6 @@ function can(a){return perm(a)==="y"}
 function canView(a){return perm(a)!=="n"}
 function roleName(k){for(var i=0;i<ROLES.length;i++)if(ROLES[i][0]===k)return ROLES[i][1];return k}
 function roleShort(k){return k==="mgr"?"Manager":roleName(k)}
-
-/* ---------- data contoh ---------- */
 function seed(){
   var s1="PT. WEBE GIRH BIOTEKNOLOGI",s2="PT GRA HERBALINDO UTAMA",s3="PT ABDULLAH KREATIF MARKETING",ex="Produk PO (contoh)";
   function H(l){return l.map(function(x){return{tgl:dayStr(x[0]),qty:x[1],ref:"Data ERP (contoh)",sj:"-"}})}
@@ -194,13 +191,11 @@ function seed(){
   pos.forEach(function(p){p.terima=p.hist.reduce(function(a,h){return a+h.qty},0)});
   var ck=[true,true,true],base="RCV-"+TODAY.replace(/-/g,"")+"-";
   var recs=[
-    {code:base+"0001",poId:"d",tipe:"PO",no:pos[3].no,sup:s2,prod:ex,sj:"SJ-0001 (contoh)",nopol:"B 1234 XX",sender:"",fotoN:0,ck:ck.slice(),bt:[{no:"26L001M06",ed:DEMO_ED,qty:481}],counted:481,sisa:481,diff:0,reason:"",status:"pin",by:"scan",time:"09.12",date:TODAY,audit:[{t:"09.12",who:"scan",x:"Dicatat dan dikirim untuk disahkan"}]},
-    {code:base+"0002",poId:"c",tipe:"PO",no:pos[2].no,sup:s1,prod:pos[2].prod,sj:"SJ-0002 (contoh)",nopol:"B 5678 YY",sender:"",fotoN:0,ck:ck.slice(),bt:[{no:"26L002M06",ed:DEMO_ED,qty:2650}],counted:2650,sisa:2602,diff:48,reason:"Supplier menambah 1 koli (contoh)",rcode:"PEN-02",status:"pin",by:"scan",time:"10.05",date:TODAY,audit:[{t:"10.05",who:"scan",x:"Dicatat dan dikirim untuk disahkan"}]}];
+    {code:base+"0001",poId:"d",tipe:"PO",no:pos[3].no,sup:s2,prod:ex,sj:"SJ-0001 (contoh)",nopol:"B 1234 XX",sender:"",fotoN:0,ck:ck.slice(),bt:[{no:"26L001M06",ed:DEMO_ED,qty:481}],counted:481,sisa:481,diff:0,reason:"",status:"pin",by:"scan",time:"09.12",date:TODAY,audit:[{t:"09.12",who:"scan",x:"Dicatat dan dikirim ke manager"}]},
+    {code:base+"0002",poId:"c",tipe:"PO",no:pos[2].no,sup:s1,prod:pos[2].prod,sj:"SJ-0002 (contoh)",nopol:"B 5678 YY",sender:"",fotoN:0,ck:ck.slice(),bt:[{no:"26L002M06",ed:DEMO_ED,qty:2650}],counted:2650,sisa:2602,diff:48,reason:"Supplier menambah 1 koli (contoh)",rcode:"PEN-02",status:"pin",by:"scan",time:"10.05",date:TODAY,audit:[{t:"10.05",who:"scan",x:"Dicatat dan dikirim ke manager"}]}];
   return{pos:pos,receipts:recs,seq:2,log:[{t:"10.05",text:"Admin Scan Gudang mengirim "+base+"0002 ke manager"},{t:"09.12",text:"Admin Scan Gudang mengirim "+base+"0001 ke manager"}],retur:[],matrix:defMatrix()};
 }
 function freshUI(){return{page:"pantau",tab:"pantau",role:"scan",th:"dark",chip:"semua",rchip:"semua",per:"all",pr:null,fz:.85,q:"",f:null,hp:null,sel:null,dlg:null,rusak:{},open:{},ptab:"peta",nloc:false}}
-
-/* ---------- logika PO dan penerimaan ---------- */
 function po(id){for(var i=0;i<S.pos.length;i++)if(S.pos[i].id===id)return S.pos[i];return null}
 function sisa(p){return p.pesan-p.terima}
 function poStatus(p){if(p.closed)return["Ditutup","b-mut"];if(sisa(p)<=0)return["Selesai","b-ok"];return p.terima>0?["Sebagian Diterima","b-ora"]:["Diproses, menunggu penerimaan","b-ok"]}
@@ -235,7 +230,7 @@ function dSisa(d){var p=d.tipe==="PO"?po(d.poId):null;return p?sisa(p):0}
 function dDiff(d){return dTotal(d)-dSisa(d)}
 function needReason(d){return d.tipe!=="PO"||dDiff(d)!==0||d.ck.some(function(c){return!c})}
 function vCount(d){
-  var e=[];if(d.tipe==="PO"&&!d.poId)e.push("Pilih Purchase Order");if(d.tipe!=="PO"&&!d.prod.trim())e.push("Nama produk wajib diisi untuk penerimaan tanpa PO");
+  var e=[];if(d.tipe==="PO"&&!d.poId)e.push("Pilih PO dulu");if(d.tipe!=="PO"&&!d.prod.trim())e.push("Nama produk wajib diisi untuk penerimaan tanpa PO");
   if(!d.sj.trim())e.push("Nomor surat jalan wajib diisi");if(!d.nopol.trim())e.push("Nomor kendaraan wajib diisi");
   var seen={};d.bt.forEach(function(b,i){var n=i+1,q=parseInt(b.qty,10),k=b.no.trim().toLowerCase();
     if(!k)e.push("Batch "+n+": nomor batch wajib diisi");else if(seen[k])e.push("Batch "+n+": nomor batch dobel");seen[k]=1;
@@ -249,7 +244,7 @@ function saveRec(d,kind,editCode){
   r.poId=d.poId;r.tipe=d.tipe;r.no=p?p.no:"Tanpa PO";r.sup=p?p.sup:"-";r.prod=p?p.prod:d.prod;r.sj=d.sj;r.nopol=d.nopol;r.sender=d.sender;r.fotoN=d.fotoN;r.ck=d.ck.slice();
   r.bt=d.bt.map(function(b){return{no:b.no.trim(),ed:b.ed,qty:parseInt(b.qty,10)||0}});r.counted=total;r.sisa=dSisa(d);r.diff=total-r.sisa;r.reason=d.reason.trim();r.rcode=d.rcode;
   r.status=kind==="draf"?"draf":"pin";r.by=UI.role;r.time=hm();r.date=TODAY;
-  r.audit.push({t:hm(),who:UI.role,x:kind==="draf"?"Disimpan sebagai draf":"Dicatat dan dikirim untuk disahkan"});
+  r.audit.push({t:hm(),who:UI.role,x:kind==="draf"?"Disimpan sebagai draf":"Dicatat dan dikirim ke manager"});
   addLog(roleShort(UI.role)+(kind==="draf"?" menyimpan draf ":" mengirim ")+code+(kind==="draf"?"":" ke manager"));
   return r}
 function demoFill(d){d.sj="SJ-0001 (contoh)";d.nopol="B 1234 XX";var s=dSisa(d);d.bt=[{no:"26L001M06",ed:DEMO_ED,qty:String(s>0?Math.min(s,2590):100)}];if(d.tipe!=="PO"&&!d.prod)d.prod="Produk tanpa PO (contoh)"}
@@ -264,8 +259,6 @@ function alerts(){
   var dyn=a.length;
   a.push(["Tanpa batch","b-warn","QC-20261130-0002 \u00b7 10.031 pcs tanpa nomor batch","Data ERP: tidak bisa dilacak bila ada recall"]);
   return{list:a,dyn:dyn}}
-
-/* ---------- navigasi dan peta halaman ---------- */
 var N="n",U="u",T="t";
 var PETA=[
  ["WMS \u00b7 Barang Masuk",[["Perencanaan PO",T,"","ph:Perencanaan PO"],["Purchase Order",T,"Daftar 7 dari 37 PO dipakai ulang di Barang Datang","po"],["Buat PO",T,"","ph:Buat PO"],["Barang Datang \u203a Pantau Barang Datang (P1)",N,"Menu baru: PO menunggu, antrean PIN, perlu perhatian","pantau"],["Barang Datang \u203a Rekonsiliasi PO (P2)",N,"Selisih per PO, umur PO, tutup sisa","rekon"],["Barang Datang \u203a Riwayat Penerimaan (P6)",N,"Semua kedatangan lintas PO: tanggal, termin, kumulatif, kurang atau lebih","riwayat"],["Barang Datang \u203a Riwayat per PO (P7)",N,"Rencana vs kedatangan per termin, kekurangan dan kelebihan kirim supplier","poriwayat"],["Penerimaan \u203a daftar",T,"Daftar dan filter tetap","terima"],["Penerimaan \u203a Buat Penerimaan (P3)",U,"+ surat jalan, kendaraan, checklist, foto, batch/ED wajib, alasan selisih","buat"],["Penerimaan \u203a Detail (P4)",U,"+ selisih, foto, jejak pencatat, dialog Sahkan","detail"],["Quality Control",T,"Isian Normal/Rusak per batch sudah ada di ERP; tidak diubah","qc"],["Retur",T,"","ph:Retur"],["RTV",T,"Retur barang rusak ke supplier: Draf, Terkirim, Disetujui, Selesai; sudah ada","ph:RTV"],["Scan Retur",T,"","ph:Scan Retur"]]],
@@ -285,7 +278,7 @@ function navHtml(){
   NAV.forEach(function(n){
     var open=UI.open[n.g]!==false,hasAct=n.c.some(function(c){return c.k===act});
     h+='<button class="ngrp" data-grp="'+esc(n.g)+'" aria-expanded="'+(open||hasAct)+'"><span>'+esc(n.g)+'</span><span>'+((open||hasAct)?"\u25be":"\u25b8")+'</span></button>';
-    if(open||hasAct)n.c.forEach(function(c){h+='<button class="nitem'+(act===c.k?" on":"")+'" data-go="'+esc(c.k)+'"><span>'+esc(c.t)+'</span>'+(c.cnt?'<span class="c">'+c.cnt+'</span>':"")+(c.tg?'<span class="tg '+c.tg+'">'+(c.tg===N?"BARU":"UBAH")+'</span>':"")+'</button>'});
+    if(open||hasAct)n.c.forEach(function(c){h+='<button class="nitem'+(act===c.k?" on":"")+'" data-go="'+esc(c.k)+'"><span>'+esc(c.t)+'</span>'+(c.cnt?'<span class="c">'+c.cnt+'</span>':"")+(c.tg?'<span class="tg '+c.tg+'">'+(c.tg===N?"Baru":"Ubah")+'</span>':"")+'</button>'});
   });
   h+='<button class="nitem dev'+(act==="alur"?" on":"")+'" data-go="alur">Flowchart alur sistem</button>';
   h+='<button class="nitem'+(act==="peta"?" on":"")+'" style="color:var(--mut)" data-go="peta">Peta halaman usulan</button>';
@@ -300,10 +293,8 @@ function go(k,opt){
   if(k==="buat"&&!UI.f)UI.f={d:newDraft(opt.poId),edit:null};
   if(k==="hp"&&!UI.hp)UI.hp={screen:"list",d:null,last:null};
   UI.menu=false;render();window.scrollTo(0,0)}
-
-/* ---------- komponen ---------- */
 function hd(t,sub,right){return'<div class="phead"><div><h1>'+t+'</h1><p>'+sub+'</p></div>'+(right?'<div class="pact">'+right+'</div>':"")+'</div>'}
-function tag(k){return k===N?'<span class="tg n" style="margin:0">BARU</span>':k===U?'<span class="tg u" style="margin:0">UBAH</span>':""}
+function tag(k){return k===N?'<span class="tg n" style="margin:0">Baru</span>':k===U?'<span class="tg u" style="margin:0">Ubah</span>':""}
 function bdg(a){return'<span class="badge '+a[1]+'">'+esc(a[0])+'</span>'}
 function tile(l,v,on,col){return'<div class="tile'+(on?" on":"")+'"><span class="l">'+l+'</span><span class="v"'+(col?' style="color:'+col+'"':"")+'>'+v+'</span></div>'}
 function card(t,body,tg,cls){return'<section class="card '+(cls||"")+'"><h2>'+t+(tg?" "+tag(tg):"")+'</h2>'+body+'</section>'}
@@ -312,8 +303,6 @@ function noAccess(a,msg){return'<div class="note w">'+esc(msg||("Jabatan "+roleS
 function alur(st){
   var L=[["Dicatat","Isi barang yang turun, lalu simpan"],["Disahkan","Butuh PIN manager gudang"],["Quality Control","Terbit otomatis setelah disahkan"],["Siap jual / draf retur","Normal masuk stok, Rusak jadi draf retur"]],idx={draf:0,pin:0,qc:2,done:4}[st];if(st==="pin")idx=1;
   return'<ol class="steps">'+L.map(function(x,i){var c=i<idx?"done":i===idx?"now":"";return'<li class="'+c+'"><span class="no">'+(i+1)+'</span><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></li>'}).join("")+'</ol>'}
-
-/* ---------- P1 Pantau + P2 Rekonsiliasi ---------- */
 function vPantau(){
   var seg='<div class="seg" role="tablist"><button data-tab="pantau" aria-pressed="'+(UI.tab==="pantau")+'">Pantau</button><button data-tab="riwayat" aria-pressed="'+(UI.tab==="riwayat")+'">Riwayat Penerimaan</button><button data-tab="rekon" aria-pressed="'+(UI.tab==="rekon")+'">Rekonsiliasi PO</button></div>';
   if(UI.tab==="rekon")return seg+vRekon();
@@ -323,7 +312,7 @@ function vPantau(){
   var q=UI.q.trim().toLowerCase(),F=UI.chip;
   var rs=S.receipts.filter(function(r){return r.status!=="draf"}).filter(function(r){return F==="semua"||(F==="pin"&&r.status==="pin")||(F==="qc"&&r.status==="qc")||(F==="selisih"&&r.diff!==0)}).filter(function(r){return!q||(r.code+r.no).toLowerCase().indexOf(q)>=0});
   var pos=op.filter(function(p){return!q||(p.no+p.sup).toLowerCase().indexOf(q)>=0});
-  var h=hd("Pantau Barang Datang","Satu layar untuk PO yang masih ditunggu, penerimaan yang menunggu pengesahan, QC, dan selisih. Datanya dari PO, Penerimaan, dan QC yang sudah ada di ERP.",can("catat")?'<button class="btn pri" data-act="newRec">+ Buat Penerimaan</button>':"");
+  var h=hd("Pantau Barang Datang","PO yang ditunggu, pengesahan, QC, dan selisih dalam satu layar. Datanya dari ERP.",can("catat")?'<button class="btn pri" data-act="newRec">+ Buat penerimaan</button>':"");
   h+=seg+'<div class="tiles">'+tile("Belum datang",op.length,1,"var(--warn)")+tile("Menunggu PIN",pin.length)+tile("QC karantina",qc.length)+tile("Ada selisih",al.dyn,0,al.dyn?"var(--bad)":"")+tile("Sah hari ini",ok.length)+'</div>';
   h+='<div class="chips">'+[["semua","Semua"],["pin","Perlu disahkan ("+pin.length+")"],["qc","Di karantina QC"],["selisih","Selisih"]].map(function(c){return'<button class="chip" data-chip="'+c[0]+'" aria-pressed="'+(F===c[0])+'"><i></i>'+c[1]+'</button>'}).join("")+'<span style="flex:1"></span><input data-in="q" placeholder="Cari no. PO atau RCV\u2026" value="'+esc(UI.q)+'" style="max-width:240px" aria-label="Cari"></div>';
   h+=card("PO yang menunggu barang",'<div class="tbl"><table><thead><tr><th>No. PO</th><th>Supplier</th><th>Status</th><th class="n">Dipesan</th><th class="n">Diterima</th><th class="n">Sisa</th><th>Datang terakhir</th><th class="n">Umur PO</th><th>Aksi</th></tr></thead><tbody>'+(pos.map(function(p){var lc=lastCome(p);return'<tr><td><b>'+esc(p.no)+'</b></td><td>'+esc(p.sup)+'</td><td>'+bdg(poStatus(p))+'</td><td class="n">'+fmt(p.pesan)+'</td><td class="n">'+fmt(p.terima)+'</td><td class="n"><b>'+fmt(sisa(p))+'</b></td><td>'+(lc?fd(lc)+'<div class="hint">'+agoTxt(lc)+'</div>':'<span class="mut">Belum ada</span>')+'</td><td class="n" style="color:'+ageCol(p.age)+';font-weight:600">'+p.age+' hari</td><td style="white-space:nowrap"><button class="btn sm" data-act="poRiw" data-v="'+p.id+'"'+(canView("riwayat")?"":" disabled")+'>Riwayat</button> <button class="btn sm pri" data-act="terimaPO" data-v="'+p.id+'"'+(can("catat")?"":" disabled")+'>Terima</button></td></tr>'}).join("")||'<tr><td colspan="9" class="mut">Tidak ada PO yang cocok.</td></tr>')+'</tbody></table></div><p class="hint">'+op.length+' PO belum selesai. Daftar yang sama dengan menu Purchase Order, ditambah tanggal kedatangan terakhir, umur PO, dan riwayat per PO.</p>',U);
@@ -338,12 +327,9 @@ function vRekon(){
   var h=hd("Rekonsiliasi PO","Bandingkan dipesan dan diterima (sah) per PO. Tampilkan PO yang lebih kirim atau terbuka terlalu lama. Qty dipesan dan diterima di sini adalah contoh.");
   h+='<div class="tiles">'+tile("PO terbuka",rows.filter(function(p){return sisa(p)>0}).length,1,"var(--warn)")+tile("Lebih kirim",lebih,0,"var(--bad)")+tile("Terbuka \u2265 15 hari",o15)+tile("Terbuka \u2265 30 hari",o30)+'</div>';
   h+=card("Selisih per PO",'<div class="tbl"><table><thead><tr><th>No. PO</th><th>Produk</th><th class="n">Dipesan</th><th class="n">Diterima (sah)</th><th class="n">Sisa</th><th class="n">Selisih</th><th class="n">Umur</th><th>Datang terakhir</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows.map(function(p){var s=sisa(p),st=s<0?["Lebih kirim","b-bad"]:p.age>=30?["PO lama","b-warn"]:["Sebagian","b-ora"];
-    return'<tr><td><b>'+esc(p.no)+'</b></td><td>'+esc(p.prod)+'</td><td class="n">'+fmt(p.pesan)+'</td><td class="n">'+fmt(p.terima)+'</td><td class="n">'+(s>0?fmt(s):"0")+'</td><td class="n">'+(s<0?'<b style="color:var(--bad)">+'+fmt(-s)+'</b>':"\u2014")+'</td><td class="n">'+p.age+' hari</td><td>'+(lastCome(p)?fd(lastCome(p)):"-")+'</td><td>'+bdg(st)+'</td><td style="white-space:nowrap"><button class="btn sm" data-act="poRiw" data-v="'+p.id+'">Riwayat</button> '+(s>0?'<button class="btn sm" data-act="tutupDlg" data-v="'+p.id+'"'+(can("tutup")?"":" disabled")+'>Tutup sisa</button>':"")+'</td></tr>'}).join("")+'</tbody></table></div><p class="hint">Rumus: sisa = dipesan \u2212 diterima sah. Selisih = diterima sah \u2212 dipesan. Penerimaan baru masuk hitungan setelah disahkan.</p>',N);
-  h+=card("Aturan penutupan sisa PO",'<ul style="margin:0;padding-left:18px;line-height:1.8"><li>Tutup sisa memerlukan alasan dan hanya untuk jabatan yang diberi izin Tutup sisa PO (usulan: Manager dan Pengadaan).</li><li>PO yang ditutup tidak lagi muncul di Belum datang dan Pantau.</li><li>Lebih kirim tidak ditolak otomatis: manager memutuskan saat mengesahkan.</li></ul>',N);
+    return'<tr><td><b>'+esc(p.no)+'</b></td><td>'+esc(p.prod)+'</td><td class="n">'+fmt(p.pesan)+'</td><td class="n">'+fmt(p.terima)+'</td><td class="n">'+(s>0?fmt(s):"0")+'</td><td class="n">'+(s<0?'<b style="color:var(--bad)">+'+fmt(-s)+'</b>':"-")+'</td><td class="n">'+p.age+' hari</td><td>'+(lastCome(p)?fd(lastCome(p)):"-")+'</td><td>'+bdg(st)+'</td><td style="white-space:nowrap"><button class="btn sm" data-act="poRiw" data-v="'+p.id+'">Riwayat</button> '+(s>0?'<button class="btn sm" data-act="tutupDlg" data-v="'+p.id+'"'+(can("tutup")?"":" disabled")+'>Tutup sisa</button>':"")+'</td></tr>'}).join("")+'</tbody></table></div><p class="hint">Rumus: sisa = dipesan \u2212 diterima sah. Selisih = diterima sah \u2212 dipesan. Penerimaan baru masuk hitungan setelah disahkan.</p>',N);
+  h+=card("Aturan penutupan sisa PO",'<ul style="margin:0;padding-left:18px;line-height:1.8"><li>Tutup sisa memerlukan alasan dan hanya untuk jabatan yang diberi izin Tutup sisa PO (usulan: Manager dan Pengadaan).</li><li>PO yang ditutup tidak lagi muncul di Belum datang dan Pantau.</li><li>Kalau supplier lebih kirim, manager yang memutuskan saat mengesahkan.</li></ul>',N);
   return h}
-
-
-/* ---------- Riwayat penerimaan (P6 lintas PO, P7 per PO) ---------- */
 function getRiw(){
   var ev=[];S.pos.forEach(function(p){entries(p).forEach(function(x){ev.push({p:p,x:x})})});
   ev.sort(function(a,b){return a.x.tgl<b.x.tgl?1:a.x.tgl>b.x.tgl?-1:b.x.cum-a.x.cum});
@@ -362,7 +348,7 @@ function riwCsv(list){
   return"\ufeff"+L.join("\r\n")}
 var DL=null;
 function dlFile(name,text){
-  if(!DL){toast("Unduhan tersedia saat dibuka sebagai artifact di Claude");return}
+  if(!DL){toast("Buka artifact ini di Claude untuk mengunduh");return}
   DL.save({filename:name,data:text}).then(function(){toast("Tersimpan: "+name)}).catch(function(e){var c=e&&e.code;if(c==="declined")return;toast(c==="host_unavailable"?"Aplikasi ini belum bisa menyimpan berkas. Buka di browser atau komputer.":"Unduhan gagal ("+(c||"error")+")")})}
 function dlBtn(act,v){return DL?'<button class="btn pri" data-act="'+act+'"'+(v?' data-v="'+v+'"':"")+'>\u2193 Unduh riwayat (CSV)</button>':""}
 function vRiwayatAll(){
@@ -375,10 +361,10 @@ function vRiwayatAll(){
     +'<select data-in="per" style="width:auto" aria-label="Periode"><option value="all"'+(per==="all"?" selected":"")+'>Semua tanggal</option><option value="7"'+(per==="7"?" selected":"")+'>7 hari terakhir</option><option value="14"'+(per==="14"?" selected":"")+'>14 hari terakhir</option><option value="30"'+(per==="30"?" selected":"")+'>30 hari terakhir</option></select><span style="flex:1"></span><input data-in="q" placeholder="Cari no. PO atau RCV\u2026" value="'+esc(UI.q)+'" style="max-width:240px" aria-label="Cari"></div>';
   h+=card("Kedatangan per tanggal",'<div class="tbl"><table><thead><tr><th>Tanggal datang</th><th>No. PO</th><th class="n">Termin ke</th><th>Dokumen</th><th class="n">Diterima</th><th class="n">Kumulatif / Dipesan</th><th>Setelah kedatangan ini</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'
     +(rows.map(function(o){var p=o.p,x=o.x;return'<tr><td><b>'+fd(x.tgl)+'</b><div class="hint">'+agoTxt(x.tgl)+'</div></td><td><b>'+esc(p.no)+'</b><div class="hint">'+esc(p.prod)+'</div></td><td class="n">'+x.ke+'</td><td style="white-space:nowrap">'+esc(x.ref)+'<div class="hint">'+(x.sj&&x.sj!=="-"?"SJ "+esc(x.sj):"")+'</div></td><td class="n"><b>'+fmt(x.qty)+'</b></td><td class="n">'+fmt(x.cum)+' / '+fmt(p.pesan)+'</td><td>'+afterTxt(x.after)+(x.pending?'<div class="hint">proyeksi bila disahkan</div>':"")+'</td><td>'+(x.pending?bdg(["Menunggu PIN","b-warn"]):bdg(["Sah","b-ok"]))+'</td><td><button class="btn sm" data-act="poRiw" data-v="'+p.id+'">Riwayat PO</button></td></tr>'}).join("")||'<tr><td colspan="9" class="mut">Tidak ada kedatangan pada filter ini.</td></tr>')
-    +'</tbody></table></div><p class="hint">Tombol Unduh memuat baris sesuai filter dan pencarian yang sedang tampil ('+rows.length+' baris). Berkas CSV dibuka di Excel atau Google Sheets.</p><p class="hint">Kumulatif dihitung dari penerimaan yang sudah disahkan. Baris Menunggu PIN hanya proyeksi dan belum mengurangi sisa PO. Baris bertuliskan Data ERP (contoh) adalah kedatangan lama yang diisi sebagai contoh.</p>',N);
+    +'</tbody></table></div><p class="hint">Tombol Unduh memuat baris sesuai filter dan pencarian yang sedang tampil ('+rows.length+' baris). Berkas CSV dibuka di Excel atau Google Sheets.</p><p class="hint">Kumulatif dihitung dari penerimaan yang sudah disahkan. Baris Menunggu PIN masih proyeksi dan belum mengurangi sisa PO. Baris Data ERP (contoh) mewakili kedatangan lama.</p>',N);
   return h}
 function vPoRiwayat(){
-  var p=po(UI.pr);if(!p)return hd("Riwayat per PO","Pilih PO dari daftar.")+'<button class="btn" data-go="pantau">Ke Pantau</button>';
+  var p=po(UI.pr);if(!p)return hd("Riwayat per PO","Pilih PO dari daftar.")+'<button class="btn" data-go="pantau">Buka Pantau Barang Datang</button>';
   if(!canView("riwayat"))return hd("Riwayat per PO","")+noAccess("riwayat");
   var e=entries(p),sah=e.filter(function(x){return!x.pending}),rows=termRows(p),x=sisa(p),lc=lastCome(p),pend=e.filter(function(y){return y.pending});
   var h=hd("Riwayat penerimaan "+esc(p.no),esc(p.sup)+" \u00b7 "+esc(p.prod)+" \u00b7 PO dibuat "+fd(dayStr(p.age))+" ("+p.age+" hari lalu)",'<button class="btn" data-go="pantau">\u2039 Kembali</button>'+dlBtn("dlPO",p.id)+(x>0?'<button class="btn pri" data-act="terimaPO" data-v="'+p.id+'"'+(can("catat")?"":" disabled")+'>Terima barang PO ini</button>':""));
@@ -388,17 +374,14 @@ function vPoRiwayat(){
   if(x===0)h+='<div class="note">Jumlah diterima sama dengan jumlah dipesan.</div>';
   var tp=rows.reduce(function(a,r){return a+(r.pl?r.pl.qty:0)},0);
   h+=card("Rencana vs kedatangan per termin",'<div class="tbl"><table><thead><tr><th class="n">Termin</th><th>Jadwal</th><th class="n">Rencana (pcs)</th><th>Tanggal datang</th><th class="n">Diterima (pcs)</th><th class="n">Selisih termin</th><th>Ketepatan</th><th>Status</th></tr></thead><tbody>'
-    +rows.map(function(r){var d=r.diff==null?"\u2014":r.diff===0?'<span style="color:var(--acc)">Sesuai</span>':'<b style="color:'+(r.diff>0?"var(--bad)":"var(--warn)")+'">'+(r.diff>0?"+":"\u2212")+fmt(Math.abs(r.diff))+'</b>';
-      var lt=r.late==null?"\u2014":r.late===0?"Tepat waktu":r.late>0?'<span style="color:var(--warn)">Telat '+r.late+' hari</span>':'<span style="color:var(--acc)">Awal '+(-r.late)+' hari</span>';
+    +rows.map(function(r){var d=r.diff==null?"-":r.diff===0?'<span style="color:var(--acc)">Sesuai</span>':'<b style="color:'+(r.diff>0?"var(--bad)":"var(--warn)")+'">'+(r.diff>0?"+":"\u2212")+fmt(Math.abs(r.diff))+'</b>';
+      var lt=r.late==null?"-":r.late===0?"Tepat waktu":r.late>0?'<span style="color:var(--warn)">Telat '+r.late+' hari</span>':'<span style="color:var(--acc)">Awal '+(-r.late)+' hari</span>';
       return'<tr><td class="n"><b>'+r.ke+'</b></td><td>'+(r.pl?fd(r.pl.tgl):"-")+'</td><td class="n">'+(r.pl?fmt(r.pl.qty):"-")+'</td><td>'+(r.hs?fd(r.hs.tgl):"-")+'</td><td class="n"><b>'+(r.hs?fmt(r.hs.qty):"-")+'</b></td><td class="n">'+d+'</td><td>'+lt+'</td><td>'+bdg(r.st)+'</td></tr>'}).join("")
-    +'<tr><td colspan="2"><b>Total</b></td><td class="n"><b>'+fmt(tp)+'</b></td><td></td><td class="n"><b>'+fmt(p.terima)+'</b></td><td class="n">'+(p.terima-tp===0?"\u2014":'<b>'+(p.terima-tp>0?"+":"\u2212")+fmt(Math.abs(p.terima-tp))+'</b>')+'</td><td colspan="2"></td></tr></tbody></table></div><p class="hint">Jadwal termin di sini data contoh. Di ERP test, PO hanya menyimpan jumlah dipesan dan diterima per item, dan riwayat PO hanya Dibuat, Diajukan, Sudah diproses. Lead time ada di Supplier per produk. Jadwal per pengiriman perlu ditambahkan di PO.</p>',N);
+    +'<tr><td colspan="2"><b>Total</b></td><td class="n"><b>'+fmt(tp)+'</b></td><td></td><td class="n"><b>'+fmt(p.terima)+'</b></td><td class="n">'+(p.terima-tp===0?"-":'<b>'+(p.terima-tp>0?"+":"\u2212")+fmt(Math.abs(p.terima-tp))+'</b>')+'</td><td colspan="2"></td></tr></tbody></table></div><p class="hint">Jadwal termin di sini hanya contoh. PO di ERP test menyimpan jumlah dipesan dan diterima per item, dengan riwayat Dibuat, Diajukan, dan Sudah diproses. Lead time ada di Supplier per produk. Jadwal per pengiriman perlu ditambahkan di PO.</p>',N);
   h+=card("Riwayat kedatangan (urut tanggal)",'<div class="tbl"><table><thead><tr><th class="n">Termin</th><th>Tanggal datang</th><th>Dokumen</th><th>Surat jalan</th><th class="n">Diterima</th><th class="n">Kumulatif</th><th>Setelah kedatangan ini</th><th>Status</th></tr></thead><tbody>'
     +(e.map(function(y){return'<tr><td class="n"><b>'+y.ke+'</b></td><td><b>'+fd(y.tgl)+'</b><div class="hint">'+agoTxt(y.tgl)+'</div></td><td>'+(y.ref.indexOf("RCV")===0?'<button class="btn sm" data-act="open" data-v="'+y.ref+'">'+y.ref+'</button>':esc(y.ref))+'</td><td>'+(y.sj&&y.sj!=="-"?esc(y.sj):"-")+'</td><td class="n"><b>'+fmt(y.qty)+'</b></td><td class="n">'+fmt(y.cum)+'</td><td>'+afterTxt(y.after)+(y.pending?'<div class="hint">proyeksi bila disahkan</div>':"")+'</td><td>'+(y.pending?bdg(["Menunggu PIN","b-warn"]):bdg(["Sah","b-ok"]))+'</td></tr>'}).join("")||'<tr><td colspan="8" class="mut">Belum ada barang yang datang untuk PO ini.</td></tr>')
     +'</tbody></table></div>',N);
   return h}
-
-
-/* ---------- Flowchart alur sistem ---------- */
 var FL={
  lanes:[["Pengadaan dan supplier",""],["Petugas penerimaan","Admin Scan Gudang"],["Sistem ERP",""],["Manager gudang","Pengesah dokumen"],["QC","Gudang Admin"],["Tindak lanjut","Gudang Admin, Pengadaan, Manager"]],
  X:function(c){return 230+185*c},
@@ -412,7 +395,7 @@ var FN={
  n6:{c:3,l:1,t:"Hitung buta per batch\n(no. batch, ED, qty),\nlalu kunci hitungan",k:"u",go:"buat",n:6},
  n7:{c:4,l:1,t:"Selisih\nvs sisa PO?",k:"d",n:7},
  n8:{c:5,l:1,t:"Kode alasan wajib\n(PEN atau QC)\n+ catatan",k:"n",go:"buat",n:8},
- n9:{c:6,l:1,t:"Kirim untuk disahkan\nstatus Menunggu PIN",k:"u",go:"buat",n:9},
+ n9:{c:6,l:1,t:"Kirim ke manager\nstatus Menunggu PIN",k:"u",go:"buat",n:9},
  n10:{c:6,l:3,t:"Buka Detail Penerimaan\ncek selisih, foto,\njejak pencatat",k:"u",go:"detail",n:10},
  n11:{c:5,l:3,t:"PIN manager\nbenar?",k:"d",n:11},
  n12:{c:4,l:3,t:"PIN salah, ulangi\n(3x salah dicatat\ndi log)",k:"u",dash:1,n:12},
@@ -440,7 +423,6 @@ function flowSvg(){
   o+='<svg id="flowsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+Math.round(W*UI.fz)+'" height="'+Math.round(H*UI.fz)+'" role="img" aria-label="Flowchart alur sistem penerimaan barang di prototipe ERP">';
   o+='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
   o+='<style>.fe{fill:none;stroke:currentColor;stroke-width:1.5;opacity:.75}.fe.dash{stroke-dasharray:5 4}.fl{font:600 12px "Space Grotesk",sans-serif;fill:currentColor}.ft{font:500 12.5px "Space Grotesk",sans-serif;fill:currentColor}.fn{font:700 11px "Space Grotesk",sans-serif}.fln{font:700 13px "Space Grotesk",sans-serif;fill:currentColor}.fls{font:400 11px "Space Grotesk",sans-serif;fill:currentColor;opacity:.7}g[data-go]{cursor:pointer}g[data-go]:hover .nb,g[data-go]:focus .nb{stroke-width:3}</style>';
-  /* lanes */
   var tops=[40,190,340,490,640,790],hs=[150,150,150,150,150,250];
   FL.lanes.forEach(function(l,i){
     o+='<rect x="0" y="'+tops[i]+'" width="'+W+'" height="'+hs[i]+'" fill="'+(i%2?"rgba(128,128,128,.07)":"rgba(128,128,128,.03)")+'" stroke="rgba(128,128,128,.35)"/>';
@@ -448,7 +430,6 @@ function flowSvg(){
     var yy=tops[i]+hs[i]/2-(l[1]?8:0);o+='<text x="59" y="'+yy+'" text-anchor="middle" class="fln">'+l[0].split(" ").reduce(function(a,w){var last=a[a.length-1];if(last&&(last+" "+w).length<=13)a[a.length-1]=last+" "+w;else a.push(w);return a},[]).map(function(t,k){return'<tspan x="59" dy="'+(k?15:0)+'">'+t+'</tspan>'}).join("")+'</text>';
     if(l[1])o+='<text x="59" y="'+(tops[i]+hs[i]/2+22)+'" text-anchor="middle" class="fls">'+l[1].split(", ").map(function(t,k){return'<tspan x="59" dy="'+(k?13:0)+'">'+t+'</tspan>'}).join("")+'</text>'});
   o+='<text x="12" y="26" class="fln">Alur penerimaan barang per PO, dari supplier mengirim sampai tindak lanjut sisa</text>';
-  /* edges */
   var e="";
   e+=fE("n1","r","n2","l",null,"");
   e+=fE("n1","b","n3","t",null,"",{oa:-25,ob:-25});
@@ -474,7 +455,6 @@ function flowSvg(){
   e+='<path d="M'+(X(4)+35)+' '+(fny("n20")+32)+' L'+(X(4)+35)+' 905 L'+X(5)+' 905 L'+X(5)+' '+(fny("n22")-32)+'" class="fe" marker-end="url(#ah)"/><text x="'+(X(4)+42)+'" y="900" class="fl">= 0</text>';
   e+='<path d="M'+X(3)+' '+(fny("n21")+32)+' L'+X(3)+' 1012 L150 1012 L150 '+fny("n1")+' L'+(X(0)-70)+' '+fny("n1")+'" class="fe dash" marker-end="url(#ah)"/><text x="'+(X(3)-8)+' " y="1006" class="fl" text-anchor="end">termin berikutnya datang: kembali ke supplier kirim barang</text>';
   o+=e;
-  /* nodes */
   var COL={n:["rgba(29,185,84,.22)","#1db954"],u:["rgba(227,165,72,.22)","#e3a548"],e:["rgba(128,128,128,.14)","rgba(128,128,128,.75)"],x:["transparent","rgba(128,128,128,.75)"]};
   Object.keys(FN).forEach(function(id){
     var n=FN[id],x=fnx(id),y=fny(id),c=COL[n.k==="d"?"e":n.k],lines=n.t.split("\n"),hw=n.k==="d"?65:70,hh=n.k==="d"?40:32;
@@ -490,11 +470,9 @@ function vAlur(){
   var h=hd("Flowchart alur sistem","Alur penerimaan barang per PO di prototipe ini, dari supplier mengirim sampai tindak lanjut sisa. Klik kotak hijau atau kuning untuk membuka halamannya; kotak abu-abu tidak diubah dan hanya menjelaskan urutan. Angka di kotak sama dengan nomor langkah di bawah.",'<button class="btn" data-act="zoom" data-v="-">Perkecil</button><button class="btn" data-act="zoom" data-v="+">Perbesar</button>'+(DL?'<button class="btn pri" data-act="dlFlow">\u2193 Unduh flowchart (SVG)</button>':""));
   h+='<div class="chips" style="margin-bottom:10px"><span><span class="badge b-ok">Baru</span> halaman atau langkah baru</span><span><span class="badge b-warn">Diubah</span> sudah ada, ditambah isi</span><span><span class="badge b-mut">Sudah ada</span> tidak diubah di ERP</span><span><span class="badge b-mut" style="outline:1px dashed var(--mut)">Garis putus</span> di luar ERP atau aturan</span></div>';
   h+='<div class="card" style="padding:0;overflow:auto;max-height:78vh" id="flowbox">'+flowSvg()+'</div>';
-  var st=[["1","Supplier dikonfirmasi PO-nya; status PO Diproses menunggu penerimaan (sudah ada)."],["2","Supplier mengirim barang per termin dengan surat jalan."],["3","Halaman Pantau Barang Datang menampilkan PO yang ditunggu, sisa, umur, dan tanggal datang terakhir."],["4 sampai 6","Petugas memilih PO, mengisi dokumen pengiriman, menghitung buta per batch (qty PO disembunyikan), lalu mengunci hitungan."],["7 sampai 9","Sistem membandingkan hitungan dengan sisa PO. Bila ada selisih atau checklist tidak sesuai, kode alasan wajib. Lalu dikirim untuk disahkan."],["10 sampai 12","Manager melihat detail dan mengesahkan dengan PIN. PIN salah ditolak, tiga kali salah dicatat di log. Pencatat tidak boleh mengesahkan dokumennya sendiri."],["13","Setelah sah: stok masuk karantina dan kedatangan masuk riwayat PO sebagai termin ke-N."],["14 sampai 18","QC terbit otomatis; Normal masuk Siap Jual, Rusak menjadi draf RTV ke supplier (Draf, Terkirim, Disetujui, Selesai)."],["19 sampai 23","Riwayat Penerimaan dan Rekonsiliasi PO menunjukkan kumulatif. Sisa lebih dari 0: tagih atau tutup sisa. Sama dengan 0: lunas. Kurang dari 0: lebih kirim, manager memutuskan. Bila masih ada sisa, termin berikutnya mengulang dari langkah 2."]];
+  var st=[["1","Supplier dikonfirmasi PO-nya; status PO Diproses menunggu penerimaan (sudah ada)."],["2","Supplier mengirim barang per termin dengan surat jalan."],["3","Halaman Pantau Barang Datang menampilkan PO yang ditunggu, sisa, umur, dan tanggal datang terakhir."],["4 sampai 6","Petugas memilih PO, mengisi dokumen pengiriman, menghitung buta per batch (qty PO disembunyikan), lalu mengunci hitungan."],["7 sampai 9","Sistem membandingkan hitungan dengan sisa PO. Bila ada selisih atau checklist tidak sesuai, kode alasan wajib. Setelah itu penerimaan dikirim ke manager."],["10 sampai 12","Manager melihat detail dan mengesahkan dengan PIN. PIN salah ditolak, tiga kali salah dicatat di log. Pencatat tidak boleh mengesahkan dokumennya sendiri."],["13","Setelah sah: stok masuk karantina dan kedatangan masuk riwayat PO sebagai termin ke-N."],["14 sampai 18","QC terbit otomatis; Normal masuk Siap Jual, Rusak menjadi draf RTV ke supplier (Draf, Terkirim, Disetujui, Selesai)."],["19 sampai 23","Riwayat Penerimaan dan Rekonsiliasi PO menunjukkan kumulatif. Sisa lebih dari 0: tagih atau tutup sisa. Sama dengan 0: lunas. Kurang dari 0: lebih kirim, manager memutuskan. Bila masih ada sisa, termin berikutnya mengulang dari langkah 2."]];
   h+=card("Keterangan langkah",'<div class="tbl"><table><thead><tr><th>Langkah</th><th>Yang terjadi</th></tr></thead><tbody>'+st.map(function(r){return'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>'}).join("")+'</tbody></table></div>');
   return h}
-
-/* ---------- form penerimaan (web) dan HP memakai draf yang sama ---------- */
 function fieldHtml(sc,d,dis){
   var h="",ro=dis?" disabled":"";
   h+='<div class="row"><label class="f"><span>No. surat jalan *</span><input data-sc="'+sc+'" data-in="sj" value="'+esc(d.sj)+'"'+ro+'></label><label class="f"><span>No. kendaraan *</span><input data-sc="'+sc+'" data-in="nopol" value="'+esc(d.nopol)+'"'+ro+'></label></div>';
@@ -514,38 +492,36 @@ function diffBlock(d){
 function reasonBox(sc,d){
   if(!needReason(d))return"";
   var why=d.tipe!=="PO"?"Kode alasan penerimaan tanpa PO (wajib)":dDiff(d)!==0?"Kode alasan selisih (wajib)":"Kode alasan pengecekan tidak sesuai (wajib)";
-  return'<label class="f"><span>'+why+' <span class="tg n" style="margin:0">BARU</span></span><select data-sc="'+sc+'" data-in="rcode"><option value="">Pilih kode alasan\u2026</option>'+KODE.map(function(k){return'<option value="'+k[0]+'"'+(d.rcode===k[0]?" selected":"")+'>'+k[0]+' \u00b7 '+k[1]+'</option>'}).join("")+'</select><span class="hint">PEN-xx adalah kode baru (jenis Penerimaan di Pengaturan Umum \u203a Kode Alasan). QC-xx sudah ada di ERP.</span></label><label class="f"><span>Catatan tambahan (opsional)</span><textarea data-sc="'+sc+'" data-in="reason" style="height:70px">'+esc(d.reason)+'</textarea></label>'}
+  return'<label class="f"><span>'+why+' <span class="tg n" style="margin:0">Baru</span></span><select data-sc="'+sc+'" data-in="rcode"><option value="">Pilih kode alasan\u2026</option>'+KODE.map(function(k){return'<option value="'+k[0]+'"'+(d.rcode===k[0]?" selected":"")+'>'+k[0]+' \u00b7 '+k[1]+'</option>'}).join("")+'</select><span class="hint">PEN-xx adalah kode baru (jenis Penerimaan di Pengaturan Umum \u203a Kode Alasan). QC-xx sudah ada di ERP.</span></label><label class="f"><span>Catatan tambahan (opsional)</span><textarea data-sc="'+sc+'" data-in="reason" style="height:70px">'+esc(d.reason)+'</textarea></label>'}
 function vBuat(){
   if(!UI.f)UI.f={d:newDraft(),edit:null};
   var f=UI.f,d=f.d,okC=can("catat"),okH=can("hitung"),lock=d.locked,dis=!okC||!okH||lock,p=d.tipe==="PO"?po(d.poId):null;
-  var h=hd(f.edit?"Lanjutkan draf "+f.edit:"Buat Penerimaan","Catat barang yang turun dari kendaraan, lalu kirim ke manager agar disahkan dan masuk karantina QC.",'<button class="btn" data-act="demoFill"'+(dis?" disabled":"")+'>Isi contoh</button><button class="btn" data-act="saveDraf"'+(okC?"":" disabled")+'>Simpan draf</button><button class="btn pri" data-act="kirim"'+(okC&&lock?"":" disabled")+'>Kirim untuk disahkan</button>');
+  var h=hd(f.edit?"Lanjutkan draf "+f.edit:"Buat Penerimaan","Catat barang yang turun dari kendaraan, lalu kirim ke manager agar disahkan dan masuk karantina QC.",'<button class="btn" data-act="demoFill"'+(dis?" disabled":"")+'>Isi contoh</button><button class="btn" data-act="saveDraf"'+(okC?"":" disabled")+'>Simpan draf</button><button class="btn pri" data-act="kirim"'+(okC&&lock?"":" disabled")+'>Kirim ke manager</button>');
   if(!okC)h+=noAccess("catat","Jabatan "+roleShort(UI.role)+" tidak boleh mencatat penerimaan.");
   h+=errBox(d.errs);
   h+='<div class="grid g2"><div>';
   h+=card("Dokumen",'<div class="chips"><button class="chip" data-act="tipe" data-v="PO" aria-pressed="'+(d.tipe==="PO")+'"'+(lock?" disabled":"")+'><i></i>PO</button><button class="chip" data-act="tipe" data-v="Buta" aria-pressed="'+(d.tipe!=="PO")+'"'+(lock?" disabled":"")+'><i></i>Buta</button></div>'
-    +(d.tipe==="PO"?'<label class="f"><span>Purchase Order *</span><select data-sc="f" data-in="poId"'+(lock||!okC?" disabled":"")+'><option value="">Pilih Purchase Order\u2026</option>'+openPOs().map(function(x){return'<option value="'+x.id+'"'+(d.poId===x.id?" selected":"")+'>'+esc(x.no)+' \u00b7 '+esc(x.sup)+'</option>'}).join("")+'</select></label>':'<label class="f"><span>Nama produk *</span><input data-sc="f" data-in="prod" value="'+esc(d.prod)+'"'+(lock?" disabled":"")+'></label><div class="hint">Penerimaan buta tidak punya PO: alasan wajib dan selisih dihitung dari 0.</div>')+(p?'<div class="note" style="margin-bottom:0">Ini penerimaan <b>termin ke-'+(entries(p).length+1)+'</b>'+((p.plan||[])[entries(p).length]?' (jadwal '+fd(p.plan[entries(p).length].tgl)+')':' (di luar jadwal)')+'. Sudah datang '+sah0(p)+' kali'+(lastCome(p)?', terakhir '+fd(lastCome(p)):"")+'. <button class="btn sm" data-act="poRiw" data-v="'+p.id+'" style="margin-left:6px">Lihat riwayat PO</button></div>':""));
+    +(d.tipe==="PO"?'<label class="f"><span>Purchase Order *</span><select data-sc="f" data-in="poId"'+(lock||!okC?" disabled":"")+'><option value="">Pilih PO\u2026</option>'+openPOs().map(function(x){return'<option value="'+x.id+'"'+(d.poId===x.id?" selected":"")+'>'+esc(x.no)+' \u00b7 '+esc(x.sup)+'</option>'}).join("")+'</select></label>':'<label class="f"><span>Nama produk *</span><input data-sc="f" data-in="prod" value="'+esc(d.prod)+'"'+(lock?" disabled":"")+'></label><div class="hint">Penerimaan tanpa PO wajib diberi alasan. Selisihnya dihitung dari 0.</div>')+(p?'<div class="note" style="margin-bottom:0">Ini penerimaan <b>termin ke-'+(entries(p).length+1)+'</b>'+((p.plan||[])[entries(p).length]?' (jadwal '+fd(p.plan[entries(p).length].tgl)+')':' (di luar jadwal)')+'. Sudah datang '+sah0(p)+' kali'+(lastCome(p)?', terakhir '+fd(lastCome(p)):"")+'. <button class="btn sm" data-act="poRiw" data-v="'+p.id+'" style="margin-left:6px">Lihat riwayat PO</button></div>':""));
   h+=card("Pengiriman",fieldHtml("f",d,dis)+'<div class="row"><label class="f"><span>Nama pengirim</span><input data-sc="f" data-in="sender" value="'+esc(d.sender)+'"'+(dis?" disabled":"")+'></label><label class="f"><span>Foto surat jalan dan barang</span><input type="file" accept="image/*" multiple data-sc="f" data-in="foto"'+(dis?" disabled":"")+'><span class="hint">'+d.fotoN+' foto dipilih (hanya dicatat jumlahnya di prototipe ini)</span></label></div>',N);
-  h+=card("Checklist kedatangan",ckHtml("f",d,dis)+'<div class="hint">Tiga butir ini usulan. Menu Checklist Pengecekan tidak ditemukan di ERP test, jadi daftar butirnya perlu ditentukan. Bila ada yang tidak dicentang, kode alasan wajib.</div>',N);
+  h+=card("Checklist kedatangan",ckHtml("f",d,dis)+'<div class="hint">Tiga butir ini usulan, karena menu Checklist Pengecekan tidak ditemukan di ERP test. Daftar akhirnya perlu ditentukan. Kalau ada yang tidak dicentang, kode alasan wajib diisi.</div>',N);
   h+=card("Baris Penerimaan",'<div class="mut" style="margin-bottom:8px">Produk: <b style="color:var(--ink)">'+esc(p?p.prod:(d.prod||"-"))+'</b> \u00b7 Diharapkan: '+(lock?(can("selisih")?'<b style="color:var(--ink)">'+fmt(dSisa(d))+' pcs</b>':"disembunyikan"):"<i>disembunyikan sampai hitungan dikunci</i>")+'</div>'+btHtml("f",d,dis)
     +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'+(dis?'<span></span>':'<button class="btn sm" data-act="addBt" data-sc="f">+ Tambah batch</button>')+'<div>Total diterima <b id="tot-f">'+fmt(dTotal(d))+'</b> pcs</div></div>'
-    +'<div style="margin-top:12px">'+(lock?'<button class="btn" data-act="unlock">Ubah hitungan</button>':'<button class="btn pri" data-act="lock"'+(okC&&okH?"":" disabled")+'>Kunci hitungan dan lihat selisih</button>')+'</div>',U);
+    +'<div style="margin-top:12px">'+(lock?'<button class="btn" data-act="unlock">Ubah hitungan</button>':'<button class="btn pri" data-act="lock"'+(okC&&okH?"":" disabled")+'>Kunci hitungan</button>')+'</div>',U);
   h+='</div><div>';
-  h+=card("Ringkasan",lock?diffBlock(d)+reasonBox("f",d):'<div class="mut">Selisih muncul setelah hitungan dikunci. Ini menjaga hitungan petugas tidak dipengaruhi qty PO (hitung buta).</div>',U,"pop");
+  h+=card("Ringkasan",lock?diffBlock(d)+reasonBox("f",d):'<div class="mut">Selisih muncul setelah hitungan dikunci, supaya petugas tidak terpengaruh qty PO (hitung buta).</div>',U,"pop");
   h+=card("Alur dokumen",alur("draf"))+'</div></div>';
   return h}
-
-/* ---------- Detail P4 ---------- */
 function vDetail(){
-  var r=rec(UI.sel);if(!r)return hd("Detail Penerimaan","Pilih penerimaan dari daftar.")+'<button class="btn" data-go="pantau">Ke Pantau Barang Datang</button>';
+  var r=rec(UI.sel);if(!r)return hd("Detail Penerimaan","Pilih penerimaan dari daftar.")+'<button class="btn" data-go="pantau">Buka Pantau Barang Datang</button>';
   var seeNum=can("selisih"),df=r.diff;
   var act="";
-  if(r.status==="draf")act='<button class="btn pri" data-act="editDraf" data-v="'+r.code+'"'+(can("catat")?"":" disabled")+'>Lanjutkan di form</button>';
+  if(r.status==="draf")act='<button class="btn pri" data-act="editDraf" data-v="'+r.code+'"'+(can("catat")?"":" disabled")+'>Lanjutkan draf</button>';
   if(r.status==="pin")act='<button class="btn pri" data-act="pinDlg" data-v="'+r.code+'"'+(can("sahkan")?"":" disabled")+'>Sahkan</button>';
   if(r.status==="qc")act='<button class="btn pri" data-go="qc">Isi hasil QC</button>';
   var h=hd(r.code,"Detail penerimaan: barang, batch, selisih, siapa mencatat dan mengesahkan.",act);
   h+='<label class="f" style="max-width:460px"><span>Dokumen yang ditampilkan</span><select data-in="sel">'+S.receipts.slice().reverse().map(function(x){return'<option value="'+x.code+'"'+(x.code===r.code?" selected":"")+'>'+x.code+' \u00b7 '+esc(x.no)+' \u00b7 '+STL[x.status][0]+'</option>'}).join("")+'</select></label>';
   if(r.status==="pin"&&!can("sahkan"))h+=noAccess("sahkan","Hanya jabatan Manager (Pengesah dokumen) yang bisa mengesahkan.");
-  if(r.status==="pin"&&can("sahkan")&&r.by===UI.role)h+='<div class="note w">Anda yang mencatat penerimaan ini. Aturan pemisahan tugas: pencatat tidak boleh mengesahkan penerimaan yang sama.</div>';
+  if(r.status==="pin"&&can("sahkan")&&r.by===UI.role)h+='<div class="note w">Anda yang mencatat penerimaan ini, jadi pengesahannya harus oleh orang lain.</div>';
   h+='<div class="grid g2"><div>';
   h+=card("Dokumen",'<div class="kv"><span>Kode</span><b>'+r.code+'</b><span>Status</span><span>'+bdg(STL[r.status])+'</span><span>Purchase Order</span><span><b>'+esc(r.no)+'</b>'+(r.poId?' <button class="btn sm" data-act="poRiw" data-v="'+r.poId+'">Riwayat PO</button>':"")+'</span><span>Termin ke</span><span>'+(function(){var q=po(r.poId);if(!q)return"-";var i=entries(q).filter(function(y){return y.ref===r.code})[0];return i?i.ke:"-"})()+' '+tag(N)+'</span><span>Supplier</span><span>'+esc(r.sup)+'</span><span>No. surat jalan</span><span>'+esc(r.sj)+' '+tag(N)+'</span><span>Kendaraan</span><span>'+esc(r.nopol)+' '+tag(N)+'</span><span>Pengirim</span><span>'+esc(r.sender||"-")+'</span><span>Dicatat oleh</span><span>'+esc(roleName(r.by))+' \u00b7 '+r.time+' '+tag(U)+'</span></div>',U);
   h+=card("Baris penerimaan",'<div class="tbl"><table><thead><tr><th>Produk</th><th>No. batch</th><th>Kedaluwarsa</th><th class="n">Diterima</th>'+(r.status==="done"?'<th class="n">Rusak</th>':"")+'</tr></thead><tbody>'+r.bt.map(function(b,i){return'<tr><td>'+esc(r.prod)+'</td><td>'+esc(b.no)+'</td><td>'+esc(b.ed)+'</td><td class="n">'+fmt(b.qty)+'</td>'+(r.status==="done"?'<td class="n">'+fmt((r.rusak||{})[i]||0)+'</td>':"")+'</tr>'}).join("")+'</tbody></table></div><div style="margin-top:8px">Total diterima <b>'+fmt(r.counted)+'</b> pcs'+(seeNum?' \u00b7 sisa PO saat dicatat '+fmt(r.sisa):"")+'</div>',U);
@@ -556,8 +532,6 @@ function vDetail(){
   h+=card("Alur dokumen",alur(r.status),U);
   h+=card("Jejak pencatat",r.audit.slice().reverse().map(function(a){return'<div style="font-size:13px;padding:4px 0"><span class="mut">'+a.t+'</span> \u00b7 <b>'+esc(roleShort(a.who))+'</b><br>'+esc(a.x)+'</div>'}).join(""),N);
   h+='</div></div>';return h}
-
-/* ---------- QC ---------- */
 function vQc(){
   var qs=S.receipts.filter(function(r){return r.status==="qc"||r.status==="done"}).reverse();
   var h=hd("Quality Control","Inspeksi baris penerimaan yang sudah Diposting sebelum stok dinyatakan layak jual. Isi Normal atau Rusak tiap batch; Normal masuk Siap Jual, Rusak dibuatkan draf RTV. Halaman ini sudah ada di ERP dan tidak diubah.");
@@ -573,19 +547,15 @@ function vQc(){
     h+=card(r.code+" "+bdg(STL[r.status]),body)});
   if(S.retur.length)h+=card("Draf RTV (dibuat otomatis dari QC Rusak; menu RTV di ERP: Draf, Terkirim, Disetujui, Selesai)",'<div class="tbl"><table><thead><tr><th>Kode</th><th>Supplier</th><th class="n">Qty rusak</th><th>Asal</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+S.retur.map(function(t){return'<tr><td><b>'+t.id+'</b></td><td>'+esc(t.sup)+'</td><td class="n">'+fmt(t.qty)+'</td><td>'+t.code+'</td><td>'+bdg(t.status==="draf"?["Draf","b-warn"]:["Terkirim","b-ok"])+'</td><td>'+(t.status==="draf"?'<button class="btn sm" data-act="kirimRetur" data-v="'+t.id+'"'+(can("retur")?"":" disabled")+'>Kirim ke supplier</button>':"")+'</td></tr>'}).join("")+'</tbody></table></div>',N);
   return h}
-
-/* ---------- P5 Jabatan dan izin ---------- */
 function vPeran(){
-  var h=hd("Jabatan dan Izin Penerimaan","Usulan siapa boleh melakukan apa di alur barang datang. Klik sel untuk mengubah (hanya jabatan dengan izin Atur jabatan). Perubahan langsung berlaku di prototipe ini.",'<button class="btn" data-act="resetMx">Kembalikan usulan awal</button>');
+  var h=hd("Jabatan dan Izin Penerimaan","Usulan siapa boleh melakukan apa di alur barang datang. Klik sel untuk mengubah (hanya jabatan dengan izin Atur jabatan). Perubahan langsung berlaku di prototipe ini.",'<button class="btn" data-act="resetMx">Kembalikan ke usulan awal</button>');
   h+=!can("atur")?noAccess("atur","Mode lihat saja. Untuk mengubah matriks, ganti jabatan ke Gudang Admin."):"";
-  h+='<div class="note">Yang terbaca dari ERP: nama jabatan, jumlah anggota, dan penanda Pengesah dokumen. Halaman izin per jabatan tidak terlihat oleh akun yang dipakai membaca, jadi isi matriks ini adalah <b>usulan</b> dan perlu dicocokkan dengan pengaturan izin yang sebenarnya.</div>';
+  h+='<div class="note">Nama jabatan, jumlah anggota, dan penanda Pengesah dokumen diambil dari ERP. Akun yang dipakai membaca tidak bisa melihat halaman izin per jabatan, jadi isi matriks ini <b>usulan</b> dan perlu dicocokkan dengan pengaturan izin di ERP.</div>';
   h+=card("Jabatan di ERP (dari Anggota Gudang, 13 anggota PUSAT)",'<div class="grid g3">'+[["Gudang Admin","3",""],["Admin Scan Gudang","8",""],["Manager","1",'<span class="badge b-info">Pengesah dokumen</span>'],["Gudang Picker","1",""]].map(function(x){return'<div class="pl"><b>'+x[0]+'</b><div class="hint">'+x[1]+' orang</div>'+x[2]+'</div>'}).join("")+'</div><div class="hint" style="margin-top:6px">Pilihan jabatan lain yang tersedia tetapi belum dipakai: Admin, Gudang - Manager, Gudang Manager, Packer, Picker.</div>',U);
   var me=roleIdx();
-  h+=card("Matriks izin (usulan)",'<div class="tbl"><table class="mx"><thead><tr><th>Aksi / halaman</th>'+ROLES.map(function(r,i){return'<th'+(i===me?' class="me"':"")+'>'+r[1].replace(" (Pengesah dokumen)","")+(i===me?"<br>(Anda)":"")+'</th>'}).join("")+'</tr></thead><tbody>'+ACTS.map(function(a){return'<tr><td>'+a[1]+'</td>'+S.matrix[a[0]].map(function(v,i){return'<td'+(i===me?' class="me"':"")+'><button class="cell '+v+'" data-act="cell" data-v="'+a[0]+'|'+i+'"'+(can("atur")?"":" disabled")+' aria-label="'+esc(a[1]+" untuk "+ROLES[i][1]+": "+(v==="y"?"boleh":v==="r"?"hanya baca":"tidak"))+'">'+(v==="y"?"\u2713 boleh":v==="r"?"baca":"\u2014")+'</button></td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div><p class="hint">Sahkan dengan PIN selalu butuh penanda Pengesah dokumen, selain izin di sini. Pencatat tidak boleh mengesahkan penerimaan yang sama.</p>',N);
+  h+=card("Matriks izin (usulan)",'<div class="tbl"><table class="mx"><thead><tr><th>Aksi / halaman</th>'+ROLES.map(function(r,i){return'<th'+(i===me?' class="me"':"")+'>'+r[1].replace(" (Pengesah dokumen)","")+(i===me?"<br>(Anda)":"")+'</th>'}).join("")+'</tr></thead><tbody>'+ACTS.map(function(a){return'<tr><td>'+a[1]+'</td>'+S.matrix[a[0]].map(function(v,i){return'<td'+(i===me?' class="me"':"")+'><button class="cell '+v+'" data-act="cell" data-v="'+a[0]+'|'+i+'"'+(can("atur")?"":" disabled")+' aria-label="'+esc(a[1]+" untuk "+ROLES[i][1]+": "+(v==="y"?"boleh":v==="r"?"hanya baca":"tidak"))+'">'+(v==="y"?"\u2713 boleh":v==="r"?"baca":"-")+'</button></td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div><p class="hint">Sahkan dengan PIN selalu butuh penanda Pengesah dokumen, selain izin di sini. Pencatat tidak boleh mengesahkan penerimaan yang sama.</p>',N);
   h+=card("Aturan pemisahan tugas",'<ul style="margin:0;padding-left:18px;line-height:1.8"><li>Orang yang mencatat penerimaan tidak boleh mengesahkan penerimaan yang sama.</li><li>PIN hanya diterima dari pengguna bertanda Pengesah dokumen; tiga kali salah dicatat di log.</li><li>Setiap perubahan status mencatat jabatan pengguna (di ERP saat ini riwayat PO masih menampilkan "pengguna tidak dikenal").</li></ul>',N);
   return h}
-
-/* ---------- HP petugas ---------- */
 function vHp(){
   var H=UI.hp||(UI.hp={screen:"list",d:null,last:null}),sc="h",d=H.d,body="",foot="";
   if(!can("catat"))body='<div class="note w">Jabatan '+esc(roleShort(UI.role))+' tidak boleh mencatat penerimaan. Ganti jabatan ke Admin Scan Gudang.</div>';
@@ -596,7 +566,7 @@ function vHp(){
     var p=po(d.poId);
     body='<button class="btn sm" data-act="hpList" style="align-self:flex-start">\u2039 Kembali</button><div><b style="font-size:16px">'+esc(p.no)+'</b><div class="hint">'+esc(p.sup)+' \u00b7 '+esc(p.prod)+'</div></div>'+errBox(d.errs)+fieldHtml(sc,d,false)+'<div class="pl" style="padding:2px 12px">'+ckHtml(sc,d,false)+'</div>'+btHtml(sc,d,false)
       +'<div style="display:flex;justify-content:space-between;align-items:center"><button class="btn sm" data-act="addBt" data-sc="h">+ Tambah batch</button><span>Total <b id="tot-h">'+fmt(dTotal(d))+'</b> pcs</span></div>';
-    foot='<button class="btn" data-act="hpFill" style="flex:0 0 auto">Isi contoh</button><button class="btn pri" data-act="hpSave">Simpan hitungan</button>';
+    foot='<button class="btn" data-act="hpFill" style="flex:0 0 auto">Isi contoh</button><button class="btn pri" data-act="hpSave">Kunci hitungan</button>';
   }else if(H.screen==="diff"){
     body='<button class="btn sm" data-act="hpCount" style="align-self:flex-start">\u2039 Ubah hitungan</button><h2 style="margin:0">Selisih dan kirim</h2><div class="pl">'+diffBlock(d)+'</div>'+(dDiff(d)>0?'<div class="alertbox">Lebih kirim: manager akan melihat peringatan sebelum mengesahkan.</div>':"")+errBox(d.errs)+reasonBox(sc,d)+'<div class="hint">Setelah dikirim, manager gudang mengesahkan dengan PIN, lalu QC terbit otomatis.</div>';
     foot='<button class="btn pri" data-act="hpSend">Kirim ke manager</button>';
@@ -605,12 +575,10 @@ function vHp(){
     body='<div style="text-align:center;margin-top:30px"><div style="font-size:48px;color:var(--acc)">\u2713</div><h2 style="margin:6px 0">Terkirim ke manager</h2><b>'+esc(H.last)+'</b></div><div class="pl"><div class="hint">Status saat ini</div><b style="color:var(--acc)">'+(st==="pin"?"Menunggu PIN manager gudang":st==="qc"?"Disahkan, masuk karantina QC":"QC selesai, stok siap jual")+'</b></div><div class="hint">Status berubah saat Manager mengesahkan di halaman Barang Datang (ganti jabatan, lalu kembali ke halaman ini).</div>';
     foot='<button class="btn pri" data-act="hpList">Terima PO lain</button>';
   }
-  return hd("HP Petugas","Tampilan seluler untuk petugas penerimaan: pilih PO, hitung, lihat selisih, kirim. Memakai data dan aturan yang sama dengan form web.")+'<div class="phone"><div class="ph"><span class="logo" style="width:30px;height:30px;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-weight:700">N</span><div style="line-height:1.2"><b>PUSAT</b> <span class="badge b-mut">GD-01</span><div class="hint">WMS \u203a Penerimaan</div></div></div><div class="pb" id="pbody">'+body+'</div><div class="pf">'+foot+'</div></div>'}
-
-/* ---------- peta halaman ---------- */
+  return hd("HP Petugas","Tampilan HP untuk petugas penerimaan. Pilih PO, hitung barang, lihat selisih, lalu kirim. Data dan aturannya sama dengan form web.")+'<div class="phone"><div class="ph"><span class="logo" style="width:30px;height:30px;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-weight:700">N</span><div style="line-height:1.2"><b>PUSAT</b> <span class="badge b-mut">GD-01</span><div class="hint">WMS \u203a Penerimaan</div></div></div><div class="pb" id="pbody">'+body+'</div><div class="pf">'+foot+'</div></div>'}
 function vPeta(){
   var c=petaCount(),tab=UI.ptab;
-  var h=hd("Peta halaman penerimaan: baru dan diubah","Hanya halaman yang baru dan yang diubah. Menu ERP lain tidak diubah, jadi tidak ditampilkan. Klik nama halaman untuk membukanya.");
+  var h=hd("Peta halaman penerimaan: baru dan diubah","Berisi halaman yang baru dan yang diubah. Menu ERP lain tetap seperti sekarang. Klik nama halaman untuk membukanya.");
   h+='<div class="tiles">'+tile("Halaman baru",c.n,1,"var(--info)")+tile("Diubah",c.u,0,"var(--warn)")+'</div>';
   h+='<div class="seg"><button data-act="ptab" data-v="peta" aria-pressed="'+(tab==="peta")+'">Daftar halaman</button><button data-act="ptab" data-v="banding" aria-pressed="'+(tab==="banding")+'">ERP sekarang vs usulan</button></div>';
   if(tab==="banding"){
@@ -619,20 +587,15 @@ function vPeta(){
   PETA.forEach(function(g){var rows=g[1].filter(function(r){return r[1]!==T});if(!rows.length)return;h+=card(esc(g[0]),rows.map(function(r){var b=r[1]===N?'<span class="badge b-info">Baru</span>':r[1]===U?'<span class="badge b-warn">Diubah</span>':'<span class="badge b-mut">Tidak diubah</span>';
     return'<div class="pg">'+b+'<div><button data-go="'+esc(r[3])+'" style="font-weight:'+(r[1]===T?400:600)+'">'+esc(r[0])+'</button>'+(r[2]?'<div class="hint">'+esc(r[2])+'</div>':"")+'</div></div>'}).join(""))});
   return h}
-/* ---------- Kode Alasan (jenis Penerimaan) ---------- */
 function vKode(){
-  var h=hd("Kode Alasan","Master Kode Alasan sudah ada di ERP. Yang diubah: ditambah jenis Penerimaan supaya alasan selisih seragam dan bisa dilaporkan.");
+  var h=hd("Kode Alasan","Master Kode Alasan sudah ada di ERP. Usulannya menambah jenis Penerimaan supaya alasan selisih seragam dan bisa dilaporkan.");
   h+=card("Kode baru jenis Penerimaan",'<div class="tbl"><table><thead><tr><th>Kode</th><th>Alasan</th><th>Jenis</th><th class="n">Dipakai</th></tr></thead><tbody>'+KODE.filter(function(k){return k[2]}).map(function(k){return'<tr><td><b>'+k[0]+'</b></td><td>'+esc(k[1])+'</td><td>Penerimaan</td><td class="n">'+S.receipts.filter(function(r){return r.rcode===k[0]}).length+'</td></tr>'}).join("")+'</tbody></table></div><p class="hint">Dipakai = jumlah penerimaan di prototipe ini yang memilih kode tersebut. Kode PEN masih usulan dan belum ada di ERP. Kode jenis lain, termasuk QC-01 dan QC-02 yang ikut muncul di form penerimaan, tidak diubah.</p><button class="btn" data-go="buat">Coba di Buat Penerimaan</button>',N);
   return h}
-
-/* ---------- dialog ---------- */
 function dlgHtml(){
   var d=UI.dlg;if(!d)return"";
   if(d.t==="pin"){var r=rec(d.v);return'<div class="ovl" data-act="dlgClose"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt" data-stop="1"><h2 id="dt">Sahkan penerimaan</h2><div class="hint" style="margin-bottom:10px">'+esc(r.code)+' \u00b7 '+esc(r.no)+' \u00b7 '+fmt(r.counted)+' pcs'+(r.diff!==0&&can("selisih")?' \u00b7 selisih '+(r.diff>0?"+":"\u2212")+fmt(Math.abs(r.diff))+' pcs':"")+'</div>'+(r.reason?'<div class="note w">Alasan petugas: '+esc(r.reason)+'</div>':"")+'<label class="f"><span>PIN manager gudang</span><input id="pinin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-describedby="dlgerr"></label><div id="dlgerr" role="alert" style="color:var(--bad);min-height:20px;font-size:13px"></div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn" data-act="dlgClose">Batal</button><button class="btn pri" data-act="doPin" data-v="'+r.code+'">Sahkan</button></div><div class="hint" style="margin-top:8px">PIN demo: 1234</div></div></div>'}
   if(d.t==="tutup"){var p=po(d.v);return'<div class="ovl" data-act="dlgClose"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt" data-stop="1"><h2 id="dt">Tutup sisa PO</h2><div class="hint" style="margin-bottom:10px">'+esc(p.no)+' \u00b7 sisa '+fmt(sisa(p))+' pcs \u00b7 umur '+p.age+' hari</div><label class="f"><span>Alasan penutupan (wajib)</span><textarea id="tutupwhy" style="height:80px" aria-describedby="dlgerr"></textarea></label><div id="dlgerr" role="alert" style="color:var(--bad);min-height:20px;font-size:13px"></div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn" data-act="dlgClose">Batal</button><button class="btn pri" data-act="doTutup" data-v="'+p.id+'">Tutup sisa</button></div></div></div>'}
   return""}
-
-/* ---------- render ---------- */
 function viewHtml(){
   var p=UI.page;
   if(p==="alur")return vAlur();if(p==="pantau")return vPantau();if(p==="poriwayat")return vPoRiwayat();if(p==="buat")return vBuat();if(p==="detail")return vDetail();if(p==="kode")return vKode();if(p==="qc")return vQc();if(p==="peran")return vPeran();if(p==="hp")return vHp();if(p==="peta")return vPeta();
@@ -652,8 +615,6 @@ function render(){
 function persist(){
   var snap={S:S,UI:{page:UI.page,tab:UI.tab,role:UI.role,th:UI.th,chip:UI.chip,rchip:UI.rchip,per:UI.per,pr:UI.pr,fz:UI.fz,q:UI.q,f:UI.f,hp:UI.hp,sel:UI.sel,rusak:UI.rusak,ptab:UI.ptab,open:UI.open}};
   try{localStorage.setItem(KEY,JSON.stringify(snap))}catch(e){}}
-
-/* ---------- aksi ---------- */
 function draftOf(sc){return sc==="h"?(UI.hp&&UI.hp.d):(UI.f&&UI.f.d)}
 function sync(sc){var el=$("tot-"+sc),d=draftOf(sc);if(el&&d)el.textContent=fmt(dTotal(d))}
 var A={
@@ -676,7 +637,7 @@ var A={
   demoFill:function(){demoFill(UI.f.d);UI.f.d.errs=[]},
   lock:function(){var d=UI.f.d,e=vCount(d);d.errs=e;if(!e.length)d.locked=true},
   unlock:function(){UI.f.d.locked=false;UI.f.d.errs=[]},
-  saveDraf:function(){var d=UI.f.d;if(d.tipe==="PO"&&!d.poId){d.errs=["Pilih Purchase Order dulu sebelum menyimpan draf"];return}
+  saveDraf:function(){var d=UI.f.d;if(d.tipe==="PO"&&!d.poId){d.errs=["Pilih PO dulu sebelum menyimpan draf"];return}
     var r=saveRec(d,"draf",UI.f.edit);UI.f=null;UI.sel=r.code;UI.page="detail";toast("Draf "+r.code+" tersimpan")},
   kirim:function(){var d=UI.f.d,e=vCount(d);if(!e.length&&needReason(d)&&!d.rcode)e.push("Kode alasan wajib dipilih karena ada selisih atau pengecekan yang tidak sesuai");
     d.errs=e;if(e.length)return;var r=saveRec(d,"kirim",UI.f.edit);UI.f=null;UI.sel=r.code;UI.page="detail";toast(r.code+" dikirim, menunggu PIN manager")},
@@ -743,8 +704,6 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Enter"){var gg=e.target.closest&&e.target.closest("g[data-go]");if(gg){go(gg.getAttribute("data-go"));return}}
   if(e.key==="Escape"&&UI.dlg){UI.dlg=null;render()}
   if(e.key==="Enter"&&UI.dlg&&e.target.id==="pinin"){var b=document.querySelector('[data-act="doPin"]');if(b)b.click()}});
-
-/* ---------- mulai ---------- */
 function start(d){
   var saved=null;try{var raw=localStorage.getItem(KEY);if(raw)saved=JSON.parse(raw)}catch(x){}
   var src=(d&&d.S)?d:saved;
